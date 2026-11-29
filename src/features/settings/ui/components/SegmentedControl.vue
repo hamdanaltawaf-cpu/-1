@@ -73,15 +73,17 @@ function handleKeydown(event: KeyboardEvent, currentIndex: number) {
 
   event.preventDefault()
   const position = Math.max(0, enabledIndexes.indexOf(currentIndex))
+  const group = groupElement.value!
   let nextIndex: number
   if (event.key === 'Home') nextIndex = enabledIndexes[0]
   else if (event.key === 'End') nextIndex = enabledIndexes.at(-1)!
   else {
-    const offset = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1
+    const rtl = group.ownerDocument.documentElement.dir === 'rtl'
+    const advances = event.key === 'ArrowDown' || (rtl ? event.key === 'ArrowLeft' : event.key === 'ArrowRight')
+    const offset = advances ? 1 : -1
     nextIndex = enabledIndexes[(position + offset + enabledIndexes.length) % enabledIndexes.length]
   }
   const value = props.options[nextIndex].value
-  const group = groupElement.value!
   const focusRoot = group.getRootNode() as Document | ShadowRoot
   const origin = event.currentTarget
   // 原生键盘监听已挂在固定 group 的按钮上；按值重查，避免父级重排后复用旧 index。

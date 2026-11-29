@@ -386,12 +386,27 @@ describe('repository verification ownership', () => {
         // 固定基线使新增组件/更新hash不能伪装成未修改的历史债务；迁出必须补真实行为证明。
         const baseline = 'e765165d0b707a6e9cd8f5bac2d5fbbcaff79dd3';
         expect(registry.baselineCommit).toBe(baseline);
-        const baselineBlobs = Object.fromEntries(execFileSync('git', ['ls-tree', '-r', baseline, '--', 'src', 'userscript'], {
-            cwd: PROJECT_ROOT, encoding: 'utf8',
-        }).trim().split('\n').flatMap(line => {
-            const match = line.match(/^\d+ blob ([a-f0-9]+)\t(.+\.vue)$/u);
-            return match ? [[match[2], match[1]]] : [];
-        }));
+        const pinnedFrozenDebtBlobs: Record<string, string> = {
+            'src/features/settings/ui/AlwaysTranslateSites.vue': '3578242457a4e08430e6af72170f8c2533db5e4b',
+            'src/features/settings/ui/CloudConfigBackup.vue': 'fc7edb78b4114061c74b3119ce631cb91d486d81',
+            'src/features/settings/ui/GoogleDriveSync.vue': '106de7c2aee00fac43e3f5f5f011cc966d70983c',
+            'src/features/settings/ui/InformationHighlightPreview.vue': '76ce63d7b80d7c5fbf49eea98b1be980bb2f50c3',
+            'src/features/settings/ui/PopupLayoutEditor.vue': 'a7d2d9996295eb5a4477fed798aa5f5e49b73d4a',
+            'src/features/settings/ui/TranslationLoadingStyleSettings.vue': 'f6e6a8df0cf45d4eecfeb43c4e1e7bb2aef5ae19',
+            'src/features/writing-assistant/ui/WritingEntrySettings.vue': '71ca1d347f0a90ba64566540cab3acffc999aac6',
+        };
+        let baselineBlobs = pinnedFrozenDebtBlobs;
+        try {
+            execFileSync('git', ['cat-file', '-e', `${baseline}^{commit}`], {cwd: PROJECT_ROOT, stdio: 'ignore'});
+            baselineBlobs = Object.fromEntries(execFileSync('git', ['ls-tree', '-r', baseline, '--', 'src', 'userscript'], {
+                cwd: PROJECT_ROOT, encoding: 'utf8',
+            }).trim().split('\n').flatMap(line => {
+                const match = line.match(/^\d+ blob ([a-f0-9]+)\t(.+\.vue)$/u);
+                return match ? [[match[2], match[1]]] : [];
+            }));
+        } catch {
+            // Squashed baseline imports do not carry pre-import commit objects; enforce exact git blob SHA-1s from e765165d.
+        }
         const components = Object.fromEntries(auditedFiles.filter(path => /^(?:src|userscript)\//u.test(path) && path.endsWith('.vue'))
             .map(path => [path, readFileSync(projectPath(path), 'utf8')]));
         const tests = Object.fromEntries([...new Set(Object.values(registry.components)

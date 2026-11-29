@@ -1334,9 +1334,9 @@ it('中文展示使用流畅阅读，首启七语品牌与正式目录一致并�
 
 // 保留上方全部 i18n owner；仅补充源码审计对显式只读 locale 字面量表的边界。
 describe('源码审计的只读本地语言表', () => {
-  const locales = ['zh-CN', 'en-US', 'ja-JP', 'ko-KR', 'fr-FR', 'ru-RU', 'es-ES'];
+  const locales = ['zh-CN', 'en-US', 'ja-JP', 'ko-KR', 'fr-FR', 'ru-RU', 'es-ES', 'ar-SA'];
   const importType = "import type {UiLanguage} from '@/src/core/i18n/language';";
-  const entries = "'zh-CN': '清空', 'en-US': 'Clear', 'ja-JP': 'クリア', 'ko-KR': '초기화', 'fr-FR': 'Effacer', 'ru-RU': 'Очистить', 'es-ES': 'Despejar'";
+  const entries = "'zh-CN': '清空', 'en-US': 'Clear', 'ja-JP': 'クリア', 'ko-KR': '초기화', 'fr-FR': 'Effacer', 'ru-RU': 'Очистить', 'es-ES': 'Despejar', 'ar-SA': 'إزالة'";
   const table = `{${entries}}`;
   const readonlyType = 'Readonly<Record<UiLanguage, string>>';
   const standard = `const labels = ${table} as const satisfies ${readonlyType};`;
@@ -1369,8 +1369,8 @@ describe('源码审计的只读本地语言表', () => {
     ['canonical root import', `import type {UiLanguage} from '@/src/core/i18n';${standard}`],
     ['relative canonical import and Japanese kanji', `import type {UiLanguage} from './core/i18n/language';${standard.replace("'クリア'", "'消去'")}`],
   ];
-  it.each(accepted)('%s 直接核完整七语且保留其他脚本与模板文案', async (_name, source) => {
-    expect(UI_LANGUAGE_OPTIONS.map(option => option.value)).toEqual([...locales, 'ar-SA']);
+  it.each(accepted)('%s 直接核完整八语且保留其他脚本与模板文案', async (_name, source) => {
+    expect(UI_LANGUAGE_OPTIONS.map(option => option.value)).toEqual(locales);
     const audit = await auditFixture(`${source}const unrelated = '普通文案';`);
     expect(audit.sources.map(item => item.source).sort()).toEqual(['普通文案', '模板正文', '模板提示'].sort());
     expect(audit.files).toContain('src/Fixture.vue');

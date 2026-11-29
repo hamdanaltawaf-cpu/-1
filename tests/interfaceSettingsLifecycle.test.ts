@@ -237,6 +237,11 @@ describe('实际界面字体设置与所属确认', () => {
     state.handleSkinKeydown(key('ArrowRight'));expect(props.config.interfaceSkin).toBe(options[0].value)
     state.handleSkinKeydown(key('End'));expect(props.config.interfaceSkin).toBe(options.at(-1)!.value)
     state.handleSkinKeydown(key('Escape'));expect(preventDefault).toHaveBeenCalledTimes(7)
+    document.documentElement.dir = 'rtl'
+    state.handleSkinKeydown(key('Home'));expect(props.config.interfaceSkin).toBe(options[0].value)
+    state.handleSkinKeydown(key('ArrowLeft'));expect(props.config.interfaceSkin).toBe(options[1].value)
+    state.handleSkinKeydown(key('ArrowRight'));expect(props.config.interfaceSkin).toBe(options[0].value)
+    document.documentElement.dir = 'ltr'
   })
   it('皮肤控件失活或离开所属分类时不改配置、不抢焦点，恢复后仍可选择', async () => {
     const focus = vi.fn(), preventDefault = vi.fn()

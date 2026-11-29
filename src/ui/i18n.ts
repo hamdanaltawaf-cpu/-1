@@ -312,7 +312,9 @@ export function createUiI18nPlugin(options: UiI18nPluginOptions = {}): Plugin {
                 targetDocument.documentElement.lang = actualLanguage;
                 targetDocument.documentElement.dir = isUiLanguageRtl(actualLanguage) ? 'rtl' : 'ltr';
                 if (options.documentTitleKey) {
-                    targetDocument.title = context.t(options.documentTitleKey);
+                    const translated = context.t(options.documentTitleKey);
+                    targetDocument.title = translated === options.documentTitleKey
+                        ? context.translateLegacy(options.documentTitleKey) : translated;
                 }
             };
             try {

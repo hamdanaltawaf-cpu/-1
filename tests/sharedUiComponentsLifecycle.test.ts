@@ -144,6 +144,7 @@ import Korean from 'element-plus/es/locale/lang/ko';
 import French from 'element-plus/es/locale/lang/fr';
 import Russian from 'element-plus/es/locale/lang/ru';
 import Spanish from 'element-plus/es/locale/lang/es';
+import Arabic from 'element-plus/es/locale/lang/ar';
 import {translate, registerUiLanguageBundle, type UiLanguage, type TranslationParams} from '@/src/core/i18n';
 import {registerAllUiLanguageBundles, UI_LANGUAGE_BUNDLES} from './helpers/uiLanguageBundles';
 import {FOCUS_AFTER_TRAPPED, FOCUS_AFTER_TRAPPED_OPTS, FOCUS_AFTER_RELEASED} from 'element-plus/es/components/focus-trap/index';
@@ -258,6 +259,13 @@ describe('shared UI actual client SFC lifecycle', () => {
       expect(dom.document.activeElement!.textContent).toBe(value === 3 ? 'Three' : 'Alpha');
       expect(buttons().filter(button => button.getAttribute('tabindex') === '0')).toHaveLength(1);
     }
+    dom.document.documentElement.dir = 'rtl';
+    for (const [from, name, value] of [[0, 'ArrowLeft', 3], [2, 'ArrowRight', 'a']] as const) {
+      buttons()[from].focus();const pressed = key(buttons()[from], name);await settle();dom.flush();
+      expect(pressed.defaultPrevented).toBe(true);expect(mounted.props.modelValue).toBe(value);
+      expect(dom.document.activeElement!.textContent).toBe(value === 3 ? 'Three' : 'Alpha');
+    }
+    dom.document.documentElement.dir = 'ltr';
     update.mockClear();expect(key(buttons()[0], 'Tab').defaultPrevented).toBe(false);expect(update).not.toHaveBeenCalled();expect(dom.frames.size).toBe(0);
     mounted.props.disabled = true;await settle();expect(key(buttons()[0], 'ArrowRight').defaultPrevented).toBe(false);expect(update).not.toHaveBeenCalled();
     mounted.props.disabled = false;mounted.props.options.forEach((option: any) => {option.disabled = true;});await settle();
@@ -451,7 +459,14 @@ describe('shared UI actual client SFC lifecycle', () => {
       expect(pressed.defaultPrevented).toBe(true);expect(mounted.props.modelValue).toBe(expected);expect(update).toHaveBeenLastCalledWith(expected);
       expect(dom.document.activeElement?.getAttribute('data-color')).toBe(expected || null);expect(radios().filter(radio => radio.getAttribute('tabindex') === '0')).toHaveLength(1);
     }
-    expect(update).toHaveBeenCalledTimes(7);update.mockClear();
+    expect(update).toHaveBeenCalledTimes(7);
+    dom.document.documentElement.dir = 'rtl';
+    for (const [from, keyName, expected] of [[2, 'ArrowLeft', ''], [0, 'ArrowRight', '#0000ff'], [2, 'ArrowRight', '#ff0000'], [1, 'ArrowRight', '']] as const) {
+      radios()[from].focus();const pressed = key(radios()[from], keyName);await settle();dom.flush();
+      expect(pressed.defaultPrevented).toBe(true);expect(mounted.props.modelValue).toBe(expected);
+      expect(dom.document.activeElement?.getAttribute('data-color')).toBe(expected || null);
+    }
+    dom.document.documentElement.dir = 'ltr';update.mockClear();
     const ignored = key(radios()[0], 'Tab');expect(ignored.defaultPrevented).toBe(false);
     expect(update).not.toHaveBeenCalled();radios()[0].focus();
     for (let index = 0; index < 100; index++) key(radios()[0], 'ArrowRight');
@@ -999,7 +1014,7 @@ function vendorLocaleProbe(capture: (context: ReturnType<typeof useLocale>) => v
 }
 const colorLanguages = [
   ['zh-CN', Chinese], ['en-US', English], ['ja-JP', Japanese], ['ko-KR', Korean],
-  ['fr-FR', French], ['ru-RU', Russian], ['es-ES', Spanish],
+  ['fr-FR', French], ['ru-RU', Russian], ['es-ES', Spanish], ['ar-SA', Arabic],
 ] as const;
 describe('ColorField local public locale ownership', () => {
   it.each(colorLanguages)('uses locked clear and existing core confirm in the actual ColorField child, language=%s', async (language, vendor) => {

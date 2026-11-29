@@ -8,7 +8,11 @@
     "noUnusedParameters": false
   },
   "files": [
-    ".wxt/wxt.d.ts",
+    "userscript/globals.d.ts",
+    "src/features/document-translation/core/pdfReaderBidi.d.ts",
+    "src/services/translation/context/turndown.d.ts",
+    "src/app/document-translation/downloadCopy.ts",
+    "src/app/sidepanel/index.ts",
     "src/core/config/catalog.ts",
     "src/core/config/writing.ts",
     "src/core/harness/promptLocales.ts",
@@ -36,10 +40,15 @@
     "src/core/i18n/types.ts",
     "src/features/settings/model/chatgptPlanMessages.ts",
     "src/features/settings/model/sharedVideoModelText.ts",
+    "src/features/settings/ui/InterfaceSettings.vue",
+    "src/features/settings/ui/components/SegmentedControl.vue",
     "src/features/settings/ui/components/TranslationColorField.vue",
     "src/ui/components/UiLanguageOnboarding.vue",
+    "src/ui/components/UiLanguageSelector.vue",
     "src/ui/i18n.ts",
-    "wxt.config.ts"
+    "tests/rtlUiSurfaces.test.ts",
+    "wxt.config.ts",
+    ".wxt/wxt.d.ts"
   ],
   "include": []
 }

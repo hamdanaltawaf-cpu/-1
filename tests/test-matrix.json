@@ -933,6 +933,7 @@
       "tests/translationSidepanel.test.ts",
       "tests/sidepanelBootstrap.test.ts",
       "tests/sidepanelApp.test.ts",
+      "tests/rtlUiSurfaces.test.ts",
       "tests/imageMatteAvailability.test.ts",
       "tests/videoCourseFrame.test.ts",
       "tests/youtubeEmbedFrameRuntime.test.ts",

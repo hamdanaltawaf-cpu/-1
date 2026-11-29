@@ -13,7 +13,7 @@ import {config, configReady, getConfigHydrationStatus} from '@/src/services/conf
 import {createUiI18nPlugin} from '@/src/ui/i18n';
 import {ensureUiLanguageBundle} from '@/src/platform/i18n/uiLanguageBundles';
 import {prepareInterfaceFont} from '@/src/ui/interfaceAppearance';
-import {translate} from '@/src/core/i18n';
+import {DEFAULT_UI_LANGUAGE, hasUiLanguageBundle, isUiLanguageRtl, translate} from '@/src/core/i18n';
 
 /** 页面退出撤销挂载资格；已挂载页面同步卸载，取消所属翻译请求。 */
 export async function mountTranslationSidepanel(selector: string): Promise<void> {
@@ -49,6 +49,9 @@ export async function mountTranslationSidepanel(selector: string): Promise<void>
         if (exited) return;
         exit();
         console.error('[FluentRead] Sidepanel startup failed', error);
+        const fallbackLanguage = hasUiLanguageBundle(config.uiLanguage) ? config.uiLanguage : DEFAULT_UI_LANGUAGE;
+        document.documentElement.lang = fallbackLanguage;
+        document.documentElement.dir = isUiLanguageRtl(fallbackLanguage) ? 'rtl' : 'ltr';
         const root = document.querySelector(selector)!;
         const message = document.createElement('p');
         message.setAttribute('role', 'alert');message.textContent = translate('sidepanel.startupError', config.uiLanguage);
