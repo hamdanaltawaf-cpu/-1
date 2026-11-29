@@ -1,0 +1,3 @@
+c378f398e899b9b07af760d4730c5d0b53c61b0b339d8415156c53a432ec961b  delivery/FluentRead-0.0.42-ar-SA-Release-Kit.zip
+80aef25edb9604ab89cd1053edcf3d1733319732b5bd87cd7b510a04dfc7b85b  delivery/INSTALL-ar.md
+8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b  delivery/LICENSE-GPL-3.0.txt
