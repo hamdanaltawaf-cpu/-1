@@ -1,0 +1,137 @@
+/**
+ * @file src/ui/styles/rtl.css
+ * 文件职责：为 FluentRead 自有扩展页面提供阿拉伯语 RTL 方向和主要布局镜像。
+ * 主要内容：镜像设置页导航、弹窗菜单、侧边栏、文档阅读器和选择翻译窗口；将输入控件文字与常用按钮对齐切换至行首，并翻转需要镜像的方向图标。
+ * 模块边界：所有规则都以扩展自有页面根类及 html[dir="rtl"] 为限定条件，不触碰宿主网页内容，也不改写翻译文本的方向。
+ */
+html[dir="rtl"] .settings-app,
+html[dir="rtl"] .popup-shell,
+html[dir="rtl"] .sidepanel-shell,
+html[dir="rtl"] .document-app,
+html[dir="rtl"] .native-pdf-selection-page {
+  direction: rtl;
+}
+
+html[dir="rtl"] .settings-app .sidebar {
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+html[dir="rtl"] .settings-app .sidebar nav button,
+html[dir="rtl"] .settings-app .nav-group-toggle,
+html[dir="rtl"] .settings-app .search-results button,
+html[dir="rtl"] .settings-app .settings-page-tabs button {
+  text-align: start;
+}
+
+html[dir="rtl"] .settings-app .nav-chevron {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .settings-app .nav-chevron.open {
+  transform: rotate(90deg);
+}
+
+html[dir="rtl"] .settings-app input,
+html[dir="rtl"] .settings-app textarea,
+html[dir="rtl"] .settings-app select,
+html[dir="rtl"] .settings-app .el-input__inner,
+html[dir="rtl"] .settings-app .el-textarea__inner {
+  direction: rtl;
+  text-align: start;
+}
+
+html[dir="rtl"] .popup-shell button:not(.translate-button):not(.section-translate-button):not(.donation-button):not(.sidebar-translation-entry):not(.donation-close):not(.donation-qr-frame),
+html[dir="rtl"] .sidepanel-shell button,
+html[dir="rtl"] .document-app button:not(.open-file-button):not(.translate-document-button):not(.download-button):not(.mode-buttons button),
+html[dir="rtl"] .native-pdf-selection-page button {
+  text-align: start;
+}
+
+html[dir="rtl"] .popup-shell input,
+html[dir="rtl"] .popup-shell textarea,
+html[dir="rtl"] .popup-shell select,
+html[dir="rtl"] .popup-shell .el-input__inner,
+html[dir="rtl"] .popup-shell .el-textarea__inner,
+html[dir="rtl"] .sidepanel-shell input,
+html[dir="rtl"] .sidepanel-shell textarea,
+html[dir="rtl"] .sidepanel-shell select,
+html[dir="rtl"] .document-app input,
+html[dir="rtl"] .document-app textarea,
+html[dir="rtl"] .document-app select {
+  direction: rtl;
+  text-align: start;
+}
+
+html[dir="rtl"] .popup-shell .chevron {
+  right: auto;
+  left: 14px;
+}
+
+html[dir="rtl"] .popup-shell .donation-close {
+  right: auto;
+  left: 10px;
+}
+
+html[dir="rtl"] .popup-shell .donation-card h2 {
+  padding-right: 0;
+  padding-left: 44px;
+}
+
+html[dir="rtl"] .popup-shell .provider-summary-icons {
+  padding-left: 0;
+  padding-right: 6px;
+}
+
+html[dir="rtl"] .popup-shell .provider-avatar {
+  margin-left: 0;
+  margin-right: -6px;
+}
+
+html[dir="rtl"] .popup-shell .provider-summary-chevron,
+html[dir="rtl"] .popup-shell .service-picker-more small,
+html[dir="rtl"] .popup-shell .wordbook-shortcut em {
+  margin-left: 0;
+  margin-right: 7px;
+}
+
+html[dir="rtl"] .popup-shell .credential-warning strong {
+  margin-right: 0;
+  margin-left: 4px;
+}
+
+html[dir="rtl"] .popup-shell .diagnostic-trigger {
+  right: auto;
+  left: 6px;
+}
+
+html[dir="rtl"] .settings-app .el-dialog,
+html[dir="rtl"] .settings-app .el-message-box,
+html[dir="rtl"] .popup-shell .el-dialog,
+html[dir="rtl"] .popup-shell .el-message-box,
+html[dir="rtl"] .sidepanel-shell .el-dialog,
+html[dir="rtl"] .document-app .el-dialog {
+  direction: rtl;
+}
+
+html[dir="rtl"] .document-app .document-sidebar {
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+html[dir="rtl"] .document-app .header-actions {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+html[dir="rtl"] .native-pdf-selection-source small,
+html[dir="rtl"] .native-pdf-selection-source p,
+html[dir="rtl"] .native-pdf-selection-status {
+  text-align: start;
+}
+
+html[dir="rtl"] .document-app .language-arrow,
+html[dir="rtl"] .popup-shell .provider-summary-chevron,
+html[dir="rtl"] .settings-app .section-navigation-chevron {
+  transform: scaleX(-1);
+}

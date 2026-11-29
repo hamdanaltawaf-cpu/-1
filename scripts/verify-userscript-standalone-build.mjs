@@ -1,0 +1,45 @@
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const artifact = resolve(root, '.output/userscript-standalone/fluent-read.user.js');
+const source = readFileSync(artifact, 'utf8');
+const metadataEnd = source.indexOf('// ==/UserScript==');
+if (metadataEnd < 0) throw new Error('Standalone userscript metadata is missing');
+const metadata = source.slice(0, metadataEnd);
+const {userscriptVersion} = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
+const {version: vueVersion} = JSON.parse(readFileSync(resolve(root, 'node_modules/vue/package.json'), 'utf8'));
+const {version: elementPlusVersion} = JSON.parse(readFileSync(resolve(root, 'node_modules/element-plus/package.json'), 'utf8'));
+const assertions = [
+    [source.startsWith('// ==UserScript==\n'), 'Metadata must be the first bytes'],
+    [metadata.includes(`// @version      ${userscriptVersion}`), 'Standalone version is stale'],
+    [metadata.includes('// @inject-into  content'), 'GM APIs require content-world injection'],
+    [metadata.includes('// @grant        GM.xmlHttpRequest'), 'Safari request grant is missing'],
+    [metadata.includes('// @grant        GM_xmlhttpRequest'), 'Classic request grant is missing'],
+    [metadata.includes('// @grant        GM.openInTab') && metadata.includes('// @grant        GM_openInTab'), 'Settings tab grants are missing'],
+    [!/^\/\/ @require\s/gmu.test(metadata), 'Standalone installation must not need remote JavaScript'],
+    [source.includes('fluentread-userscript-settings'), 'Full Options route is missing'],
+    [!source.includes('fluent-read-writing-assistant'), 'Writing assistant runtime must be excluded'],
+    [!source.includes('data-fr-slot'), 'Extension-only image context protocol must be excluded'],
+    [source.includes('__FLUENTREAD_BROWSER_CAPABILITY_BUILD__:userscript:mv2__'), 'Userscript browser capability marker is missing'],
+    [source.includes('pako 2.1.0 —'), 'Bundled gzip fallback or license notice is missing'],
+    [source.includes(`@vue/runtime-dom ${vueVersion} — MIT`), 'Bundled Vue or license notice is missing'],
+    [source.includes(`element-plus ${elementPlusVersion} — MIT`), 'Bundled UI or license notice is missing'],
+];
+for (const [passed, message] of assertions) {
+    if (!passed) throw new Error(message);
+}
+const bytes = Buffer.byteLength(source);
+// Full Options adds its navigation, settings forms, and CSS to the direct-install build.
+// This build is hosted outside Greasy Fork, whose separate rules cap scripts at 2 MB.
+// Current main f9ca5ec6f builds to 3,685,253 bytes; provider-default migration adds 2,968 bytes.
+// Raise this cap by the measured 3 kB and retain 1,779 bytes of headroom; Greasy Fork and compact-build limits stay unchanged.
+// Current local-main locale corrections, with eight obsolete rows removed, add 3,742 bytes to
+// the 1963a380f release candidate (3,688,936 → 3,692,678); use the existing headroom first.
+// Add only the remaining rounded 3 kB for text; dependencies, model assets and compact-build limits stay unchanged.
+// Integrating #1353 adds 751 bytes (3,692,678 → 3,693,429) with no new dependency or model asset.
+// Use the existing 322-byte headroom, then add only the remaining rounded 1 kB.
+const maxBytes = 3_694_000;
+if (bytes > maxBytes) throw new Error(`Standalone userscript grew past ${maxBytes.toLocaleString('en-US')} bytes: ${bytes}`);
+console.log(`Verified ${artifact} (${bytes.toLocaleString()} bytes; no @require)`);
