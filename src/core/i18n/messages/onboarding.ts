@@ -47,16 +47,16 @@ export const onboardingEnglishMessages: Readonly<Record<OnboardingMessageKey, st
 };
 
 
-/** Save failures are shown in the language the user selected, including before the full catalogue loads. */
+/** 首启保存失败不能指向尚不可用的设置页；静态反馈按所选语言就地提示重试，不等待完整语言资源，也不展示存储异常正文。 */
 export const onboardingSaveFailureMessages: Readonly<Record<UiLanguage, string>> = {
-    'zh-CN': '未能切换界面语言，请重试。',
-    'en-US': 'Could not change the interface language. Try again.',
-    'ja-JP': 'インターフェース言語を変更できませんでした。もう一度お試しください。',
-    'ko-KR': '인터페이스 언어를 변경하지 못했습니다. 다시 시도해 주세요.',
-    'fr-FR': 'Impossible de changer la langue de l’interface. Réessayez.',
-    'ru-RU': 'Не удалось изменить язык интерфейса. Повторите попытку.',
-    'es-ES': 'No se pudo cambiar el idioma de la interfaz. Inténtalo de nuevo.',
-    'ar-SA': 'تعذر تغيير لغة الواجهة. حاول مرة أخرى.',
+    'zh-CN': '无法确认语言已保存，请再次确认重试。',
+    'en-US': 'Could not confirm the language was saved. Confirm again to retry.',
+    'ja-JP': '言語が保存されたことを確認できませんでした。もう一度確認して再試行してください。',
+    'ko-KR': '언어가 저장되었는지 확인할 수 없습니다. 다시 확인하여 재시도하세요.',
+    'fr-FR': 'Impossible de confirmer l’enregistrement de la langue. Confirmez à nouveau pour réessayer.',
+    'ru-RU': 'Не удалось подтвердить сохранение языка. Подтвердите ещё раз, чтобы повторить попытку.',
+    'es-ES': 'No se pudo confirmar que se guardara el idioma. Confirma de nuevo para reintentarlo.',
+    'ar-SA': 'تعذر التأكد من حفظ اللغة. أكّد مرة أخرى لإعادة المحاولة.',
 };
 
 /** 引导切换失败仍使用同一中英文呈现，不依赖尚未加载的主菜单目录。 */

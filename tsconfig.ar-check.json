@@ -18,7 +18,11 @@
     "src/core/i18n/language.ts",
     "src/core/i18n/messages/aiRequestTimeout.ts",
     "src/core/i18n/messages/ar-SA.ts",
+    "src/core/i18n/messages/ar-SA/legacy-patterns.d.json.ts",
+    "src/core/i18n/messages/ar-SA/legacyText.d.json.ts",
+    "src/core/i18n/messages/ar-SA/messages.d.json.ts",
     "src/core/i18n/messages/legacy-corrections.ts",
+    "src/core/i18n/messages/legacy-overrides.ts",
     "src/core/i18n/messages/legacy-patterns.ts",
     "src/core/i18n/messages/mimoRetirement.ts",
     "src/core/i18n/messages/onboarding.ts",
@@ -28,11 +32,14 @@
     "src/core/i18n/messages/sectionTranslationRulesLegacy.ts",
     "src/core/i18n/messages/selectionDictionary.ts",
     "src/core/i18n/messages/siteRules.ts",
+    "src/core/i18n/serviceLabels.ts",
+    "src/core/i18n/types.ts",
     "src/features/settings/model/chatgptPlanMessages.ts",
     "src/features/settings/model/sharedVideoModelText.ts",
     "src/features/settings/ui/components/TranslationColorField.vue",
     "src/ui/components/UiLanguageOnboarding.vue",
-    "src/ui/i18n.ts"
+    "src/ui/i18n.ts",
+    "wxt.config.ts"
   ],
   "include": []
 }

@@ -197,7 +197,7 @@ function classifyModule(path: string): ModuleClassification {
 }
 
 function isTypeOnlyModule(path: string): boolean {
-    if (path.endsWith('.d.ts')) return true;
+    if (path.endsWith('.d.ts') || /\.d\.[^./]+\.ts$/u.test(path)) return true;
     return path.endsWith('.ts') && classifyModule(path).typeOnly;
 }
 
@@ -218,6 +218,7 @@ const BUILD_ONLY_SRC_ALLOWLIST = new Set([
     // i18n 资源和 Vue 文案适配由纯资源测试、扩展双浏览器构建与隔离 UI 回归共同验证。
     'src/core/i18n/index.ts',
     'src/core/i18n/language.ts',
+    'src/core/i18n/messages/ar-SA.ts',
     'src/core/i18n/messages/en-US.ts',
     'src/core/i18n/messages/es-ES.ts',
     'src/core/i18n/messages/fr-FR.ts',

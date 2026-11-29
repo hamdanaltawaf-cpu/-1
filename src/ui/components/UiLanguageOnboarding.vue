@@ -160,6 +160,7 @@ async function confirm(): Promise<void> {
   } catch {
     if (current()) {
       document.documentElement.lang = language.value;
+      document.documentElement.dir = isUiLanguageRtl(language.value) ? 'rtl' : 'ltr';
       errorMessage.value = onboardingSaveFailureMessages[submittedLanguage];
     }
   } finally {
