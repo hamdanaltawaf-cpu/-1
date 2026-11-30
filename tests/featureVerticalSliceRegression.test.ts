@@ -57,8 +57,9 @@ describe('划词、圈选和图片翻译纵向切片回归', () => {
         expect(source('entrypoints/offscreen/main.ts')).toContain("@/src/app/offscreen/runtime");
         expect(source('src/app/offscreen/runtime.ts')).toContain("from './imageTranslation'");
         expect(existsSync(resolve(projectRoot, 'entrypoints/offscreen/imageTranslation.ts'))).toBe(false);
-        expect(source('src/app/offscreen/imageTranslation.ts')).toContain("@/src/features/image-translation/services/ocrRuntime");
-        expect(source('src/app/offscreen/imageTranslation.ts')).toContain("@/src/features/image-translation/services/offscreenRuntime");
+        expect(source('src/app/offscreen/imageTranslation.ts')).toContain("import('./imageTranslationRuntime')");
+        expect(source('src/app/offscreen/imageTranslationRuntime.ts')).toContain("@/src/features/image-translation/services/ocrRuntime");
+        expect(source('src/app/offscreen/imageTranslationRuntime.ts')).toContain("@/src/features/image-translation/services/offscreenRuntime");
         const offscreenImageRuntime = source('src/features/image-translation/services/offscreenRuntime.ts');
         expect(offscreenImageRuntime).toContain("from '@/src/features/area-translation/protocol'");
         expect(offscreenImageRuntime).not.toContain("from '@/src/features/area-translation/public'");

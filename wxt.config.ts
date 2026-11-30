@@ -172,6 +172,7 @@ export function configureExtensionUiChunks(entrypoints: readonly {type: string}[
         target.codeSplitting = {groups: [
             {name: 'vue-runtime', test: /[\\/]node_modules[\\/](?:@vue[\\/](?:reactivity|runtime-core|runtime-dom|shared)|vue)[\\/]/u},
             {name: 'domain-parser', test: /[\\/]node_modules[\\/](?:tldts|tldts-core)[\\/]/u},
+            {name: 'i18n-catalog', test: /[\\/]src[\\/]core[\\/]i18n[\\/]/u},
         ]};
     }
 }

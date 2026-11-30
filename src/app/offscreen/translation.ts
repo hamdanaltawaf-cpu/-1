@@ -5,11 +5,11 @@
  * 模块边界：这里不读取扩展配置、不选择第三方 provider，也不监听 runtime 消息；调用协议由 offscreen/messageRouter 管理，宿主能力是否开放由 browser capability 层决定。
  */
 import {normalizeChineseLanguageCode} from '@/src/core/language/chinese';
-import {detectChineseScript, MIN_CHROME_LANGUAGE_CONFIDENCE} from '@/src/core/language/detect';
+import {MIN_CHROME_LANGUAGE_CONFIDENCE} from '@/src/core/language/confidence';
 import {localModelIdleMs} from '@/src/shared/onnx/modelResidency';
 
 // 保留既有导出，同时让设置页与 offscreen 共用单一阈值。
-export {MIN_CHROME_LANGUAGE_CONFIDENCE} from '@/src/core/language/detect';
+export {MIN_CHROME_LANGUAGE_CONFIDENCE} from '@/src/core/language/confidence';
 
 /** Chrome Translation API 在 Offscreen Document 中暴露的最小能力。 */
 export interface ChromeTranslationEnvironment {
@@ -571,8 +571,9 @@ function closeStream(iterator: AsyncIterator<unknown>): void {
 }
 
 /** 检测器确认中文后才用字形精化；通用 zh 和共用汉字不能自行推定为简体。 */
-function refineDetectedChineseLanguage(language: string, text: string): string {
+async function refineDetectedChineseLanguage(language: string, text: string): Promise<string> {
     if (language.toLowerCase() !== 'zh') return normalizeChineseLanguageCode(language);
+    const {detectChineseScript} = await import('@/src/core/language/detect');
     const script = detectChineseScript(text);
     return script ? `zh-${script}` : 'zh';
 }
@@ -617,7 +618,7 @@ export async function detectChromeLanguage(
                 signal, reporter,
             );
             const detected = detectedLanguageFrom(result);
-            if (detected) return refineDetectedChineseLanguage(detected, text);
+            if (detected) return await refineDetectedChineseLanguage(detected, text);
         } else if (typeof environment.translation?.createDetector === 'function') {
             detector = await acquireAbortableResource(environment.translation.createDetector(), signal);
             throwIfAborted(signal);
@@ -625,7 +626,7 @@ export async function detectChromeLanguage(
                 await awaitWithAbort(detector.detect(text), signal),
                 false,
             );
-            if (detected) return refineDetectedChineseLanguage(detected, text);
+            if (detected) return await refineDetectedChineseLanguage(detected, text);
         }
     } catch (error) {
         if (isAbortError(error)) throw error;

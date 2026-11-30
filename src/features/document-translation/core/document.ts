@@ -7,7 +7,7 @@
 import {hasDistinctTranslation} from '@/src/core/translation/result';
 import {decodeTextareaHtml} from '@/src/shared/text/htmlEntities';
 // 归一规则与服务候选验证共用，避免导出与免费线路接受不同的编号标签写法。
-import {normalizeDocumentInlineMarkers} from '@/src/core/translation/public';
+import {normalizeDocumentInlineMarkers} from '@/src/core/translation/documentInlineMarkerSyntax';
 export const DOCUMENT_MAX_BYTES = 10 * 1024 * 1024;
 /** 带插图的论文与扫描件常超过 10 MB；PDF 按页解析、译文量只取决于文字，单独放宽上限。 */
 export const PDF_MAX_BYTES = 50 * 1024 * 1024;

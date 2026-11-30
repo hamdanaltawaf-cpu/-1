@@ -17,7 +17,8 @@ import {hasCompositeTranslationAIContext} from '@/src/core/config/compositeTrans
 import {isTranslationServiceDisabled, TRANSLATION_SERVICE_DISABLED_MESSAGE} from '@/src/core/config/serviceAvailability';
 import {isModelThinkingEnabled} from '@/src/core/config/modelThinking';
 import {isNativeTranslationBatchEnabled} from '@/src/core/config/nativeBatch';
-import {normalizeAiRequestTimeoutMs} from '@/src/core/config/aiRequestTimeout';
+import {getTranslationTimeout, TRANSLATION_RESPONSE_GRACE_MS} from '@/src/services/translation/timeout';
+export {getTranslationTimeout} from '@/src/services/translation/timeout';
 import {buildGlossaryRevision} from '@/src/core/glossary';
 import {SUBTITLE_CONTEXT_LIMIT} from '@/src/core/translation/subtitleContext';
 import {getMissingCredentialMessage} from '@/src/core/config/validation';
@@ -57,9 +58,6 @@ const VIDEO_COUNT_SAVE_INTERVAL = 10_000;
 const TRANSLATION_COUNT_SAVE_INTERVAL = 500;
 const COUNT_SAVE_RETRY_INTERVAL = 1_000;
 const COUNT_SAVE_MAX_AUTOMATIC_RETRIES = 3;
-const DEFAULT_TRANSLATION_TIMEOUT_MS = 45_000;
-const DEFAULT_CHROME_TRANSLATION_TIMEOUT_MS = 300_000;
-const TRANSLATION_RESPONSE_GRACE_MS = 1_000;
 let translationRequestSequence = 0;
 const translationRequestNonce = (() => {
   try {
@@ -76,15 +74,6 @@ function createTranslationClientRequestId(): string {
   if (randomUuid) return `translation-${randomUuid}`;
   translationRequestSequence += 1;
   return `translation-${translationRequestNonce}-${translationRequestSequence}`;
-}
-
-/** 设置秒数属于后台 AI 预算；页面额外等待一秒收取后台超时结果。批量 Chrome 沿用 45 秒，单条允许模型准备；显式 timeout 保留既有总等待语义。 */
-export function getTranslationTimeout(service: string, explicitTimeout?: number, batch = false): number {
-  if (explicitTimeout !== undefined) return explicitTimeout;
-  if (service === services.chromeTranslator) return batch ? DEFAULT_TRANSLATION_TIMEOUT_MS : DEFAULT_CHROME_TRANSLATION_TIMEOUT_MS;
-  return servicesType.isAI(service)
-    ? normalizeAiRequestTimeoutMs(config.aiRequestTimeoutMs) + TRANSLATION_RESPONSE_GRACE_MS
-    : DEFAULT_TRANSLATION_TIMEOUT_MS;
 }
 
 function assertTranslationServiceEnabled(service: string): void {

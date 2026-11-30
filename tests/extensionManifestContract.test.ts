@@ -1436,13 +1436,13 @@ describe('extension manifest capability contract', () => {
         }
     });
 
-    it('只为扩展页面拆分 Vue 与域名算法，不覆盖显式分包配置', () => {
+    it('只为扩展页面拆分 Vue、域名算法与 i18n 目录，不覆盖显式分包配置', () => {
         const config: InlineConfig = {};
         configureExtensionUiChunks([{type: 'popup'}, {type: 'options'}, {type: 'unlisted-page'}, {type: 'sidepanel'}], config);
         const output = config.build!.rolldownOptions!.output!;
         expect(Array.isArray(output)).toBe(false);
         const groups = (output as {codeSplitting: {groups: {name: string; test: RegExp}[]}}).codeSplitting.groups;
-        expect(groups.map(group => group.name)).toEqual(['vue-runtime', 'domain-parser']);
+        expect(groups.map(group => group.name)).toEqual(['vue-runtime', 'domain-parser', 'i18n-catalog']);
         const choose = (id: string) => groups.find(group => group.test.test(id))?.name;
         expect(choose('/app/node_modules/vue/dist/vue.runtime.esm-bundler.js')).toBe('vue-runtime');
         expect(choose('/app/node_modules/.pnpm/@vue+shared@3.5.45/node_modules/@vue/shared/dist/shared.esm-bundler.js')).toBe('vue-runtime');
@@ -1450,7 +1450,9 @@ describe('extension manifest capability contract', () => {
         expect(choose('/app/node_modules/tldts/dist/es6/src/data/trie.js')).toBe('domain-parser');
         expect(choose('/app/node_modules/tldts-core/dist/es6/index.js')).toBe('domain-parser');
         expect(choose('/app/node_modules/vue-router/index.js')).toBeUndefined();
-        expect(choose('/app/src/core/i18n/index.ts')).toBeUndefined();
+        expect(choose('/app/src/core/i18n/index.ts')).toBe('i18n-catalog');
+        expect(choose(String.raw`C:\app\src\core\i18n\messages\zh-CN.ts`)).toBe('i18n-catalog');
+        expect(choose('/app/src/core/config/model.ts')).toBeUndefined();
         const explicit: InlineConfig = {build: {rolldownOptions: {output: [{codeSplitting: false}, {}]}}};
         configureExtensionUiChunks([{type: 'options'}], explicit);
         const outputs = explicit.build!.rolldownOptions!.output as {codeSplitting?: unknown}[];

@@ -57,6 +57,16 @@
     </div>
   </section>
 </template>
+<script lang="ts">
+let resolvedTranslateText: typeof import('@/src/services/translation/client').translateText | undefined;
+let translationClientPromise: Promise<typeof import('@/src/services/translation/client')> | undefined;
+function loadTranslationClient() {
+  return (translationClientPromise ??= import('@/src/services/translation/client').then(mod => {
+    resolvedTranslateText = mod.translateText;
+    return mod;
+  }));
+}
+</script>
 <script setup lang="ts">
 import {computed, nextTick, onMounted, onUnmounted, reactive, ref} from 'vue';
 import browser from 'webextension-polyfill';
@@ -72,7 +82,6 @@ import {getMissingCredentialMessage} from '@/src/core/config/validation';
 import {getCustomOpenAIProvider, getCustomOpenAIProviderModels, isConfiguredCustomOpenAIProvider, type CustomOpenAIProvider, withCustomOpenAIServiceOptions} from '@/src/core/config/customOpenAI';
 import {getCompositeTranslationConfigFingerprint, isCompositeTranslationProviderId, withCompositeTranslationServiceOptions} from '@/src/core/config/compositeTranslation';
 import {config, configReady, requestConfigPatch, subscribeConfig} from '@/src/services/config/store';
-import {translateText} from '@/src/services/translation/client';
 import {TranslationRequestError} from '@/src/services/translation/errors';
 import {createComparisonSession, isComparisonStale, MAX_COMPARISON_TEXT_LENGTH, type ComparisonCard, type ComparisonState} from '../model/comparison';
 
@@ -144,6 +153,7 @@ const settledCount = computed(() => currentTaskCards.value.filter(card => card.s
 const shortcutLabel = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ ↵' : 'Ctrl ↵';
 const session = createComparisonSession(state, async (service, input, signal) => {
   try {
+    const translateText = resolvedTranslateText ?? (await loadTranslationClient()).translateText;
     return await translateText(input.text, 'FluentRead 翻译中心', {
   maxRetries: 0, useCache: false, serviceOverride: service,
   sourceLanguage: input.sourceLanguage, targetLanguage: input.targetLanguage, modelOverride: input.model || undefined, signal,
@@ -310,6 +320,7 @@ async function copyText(text: string, key: string) {
 function copyResult(card: ComparisonCard) {void copyText(card.result, card.service);}
 function copyAllResults() {void copyText(successfulCards.value.map(card => serviceLabel(card.service) + '\n' + card.result).join('\n\n'), 'all');}
 onMounted(async () => {
+  void loadTranslationClient();
   await configReady; if (disposed) return; hydrateTranslationCenterConfig(); configHydrated.value = true;
   unsubscribeConfig = subscribeConfig(nextConfig => {if (configHydrated.value && !disposed) hydrateTranslationCenterConfig(nextConfig);});
   document.addEventListener('pointerdown', closeServicePicker); document.addEventListener('focusin', closePickerOnFocus);

@@ -6,4 +6,4 @@
  */
 export {createSelectionTtsContentController} from '../content/selectionTtsContentController';
 export {createSelectionTtsClientRequestId} from '../protocol';
-export {normalizeSpeechLanguage} from '../core';
+export {normalizeSpeechLanguage} from './language';

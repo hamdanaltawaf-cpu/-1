@@ -8,8 +8,7 @@
 import type {SpeechCue} from '@/src/core/tts/speechProgress';
 import {isModelCacheSource} from '@/src/platform/http/modelDownloads';
 import {forceSingleThreadInference, localWasmThreads, paceLocalInference, paceLocalInitialization} from '@/src/shared/onnx/resources';
-import {KokoroTTS, env as kokoroEnv} from '@uzen/kokoro-js';
-import {env as kokoroTransformersEnv} from '@huggingface/transformers-kokoro';
+import type {KokoroTTS} from '@uzen/kokoro-js';
 import {
     LOCAL_TTS_MODEL_DTYPE,
     LOCAL_TTS_MODEL_FILE_NAME,
@@ -94,8 +93,10 @@ async function localCacheFetch(
     throw new Error(`本地 TTS 缓存缺少模型文件：${url}`);
 }
 
+type KokoroRuntimeModule = typeof import('./kokoroRuntime');
+
 /** @remarks @uzen/kokoro-js 没有 revision 参数；模型 URL 只允许读取固定版本的本地缓存。 */
-function installLocalOnlyFetch(): void {
+function installLocalOnlyFetch(kokoroTransformersEnv: KokoroRuntimeModule['kokoroTransformersEnv']): void {
     if (fetchPatched) return;
     fetchPatched = true;
     const nativeFetch = globalThis.fetch.bind(globalThis);
@@ -104,8 +105,11 @@ function installLocalOnlyFetch(): void {
     kokoroTransformersEnv.fetch = offlineFetch;
 }
 
-function configureRuntime(): void {
-    installLocalOnlyFetch();
+function configureRuntime(
+    kokoroEnv: KokoroRuntimeModule['kokoroEnv'],
+    kokoroTransformersEnv: KokoroRuntimeModule['kokoroTransformersEnv'],
+): void {
+    installLocalOnlyFetch(kokoroTransformersEnv);
     kokoroEnv.allowLocalModels = false;
     kokoroTransformersEnv.allowLocalModels = false;
     // Transformers.js uses the remote model namespace as the Cache Storage key;
@@ -130,7 +134,8 @@ function configureRuntime(): void {
 }
 
 async function createModel(device: LocalTtsDevice): Promise<KokoroTTS> {
-    configureRuntime();
+    const {KokoroTTS, kokoroEnv, kokoroTransformersEnv} = await import('./kokoroRuntime');
+    configureRuntime(kokoroEnv, kokoroTransformersEnv);
     const create = () => KokoroTTS.from_pretrained(LOCAL_TTS_MODEL_REPOSITORY, {
         dtype: LOCAL_TTS_MODEL_DTYPE,
         device,

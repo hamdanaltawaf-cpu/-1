@@ -45,6 +45,7 @@
       "tests/backgroundVisionProbe.test.ts",
       "tests/requestHeaderRuntime.test.ts",
       "tests/extensionSizeBudget.test.ts",
+      "tests/firstLoadPerformanceBoundaries.test.ts",
       "tests/chatgptPlanBridgeClient.test.ts",
       "tests/testConfiguration.test.ts"
     ],

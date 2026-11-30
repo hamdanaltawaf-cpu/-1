@@ -5,7 +5,7 @@
  * 主要内容：按固定服务和模型提供文档默认批量、可关闭的翻译流程，注入客户端原有单次超时和文档总预算，不改写全局 AI 多段开关；为扫描版 PDF 组装“渲染页面 → 文字识别 → 换算坐标”的页面识别器，图形候选按序串行复核，文字、图形边界与区域读数共同回映到页面；为默认原版导出注入 JPEG 绘制器，为显式重排导出注入可复制文字与图表端口，并持有、释放本次导出的 PDF.js 租约。
  * 模块边界：本文件是 app adapter，不解析源文件、不维护页面进度，也不实现 PDF/EPUB/DOCX 编码；业务算法归 document-translation feature，网络请求归 translation client。
  */
-import {getTranslationTimeout, translateText, translateTextBatch} from '@/src/services/translation/client';
+import {getTranslationTimeout} from '@/src/services/translation/timeout';
 import {resolveConfiguredModel, services, servicesType} from '@/src/core/config/catalog';
 import {buildGlossaryRevision} from '@/src/core/glossary';
 import {hasDistinctTranslation} from '@/src/core/translation/result';
@@ -24,13 +24,18 @@ import type {
     ParsedDocument,
 } from '@/src/features/document-translation/core/document';
 
+let translationClientPromise: Promise<typeof import('@/src/services/translation/client')> | undefined;
+const loadTranslationClient = () => (translationClientPromise ??= import('@/src/services/translation/client'));
+
 /** WXT 组合根：把运行时配置和翻译 API 注入纯文档业务服务。 */
 export const translateDocumentSegments = createDocumentSegmentTranslator({
     getGlossaryOptions: () => ({
         glossaryIds: config.documentGlossaryIds,
         glossaryRevision: buildGlossaryRevision(config.glossaryLibraries, config.glossaryEnabled),
     }),
-    waitUntilReady: () => configReady,
+    waitUntilReady: async () => {
+        await Promise.all([configReady, loadTranslationClient()]);
+    },
     getDefaultService: () => config.service,
     getDefaultModel: (service) => resolveConfiguredModel(config.model?.[service], config.customModel?.[service]),
     supportsSubtitleContext: (service, model) => servicesType.isUseAIContext(service, model)
@@ -38,8 +43,8 @@ export const translateDocumentSegments = createDocumentSegmentTranslator({
     getRequestTimeout: (service, batch) => getTranslationTimeout(service, undefined, batch),
     supportsBatch: (service) => service === services.freeTranslation || supportsNativeTranslationBatch(service),
     supportsAIMultiSegment: (service, model) => servicesType.isUseAIContext(service, model),
-    translateText,
-    translateTextBatch,
+    translateText: async (...args) => (await loadTranslationClient()).translateText(...args),
+    translateTextBatch: async (...args) => (await loadTranslationClient()).translateTextBatch(...args),
 });
 
 /**

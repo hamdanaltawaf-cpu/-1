@@ -51,6 +51,9 @@ vi.mock('@/src/services/config/store', () => ({
 }));
 vi.mock('@/src/platform/browser/capabilities', () => ({browserCapabilities: {browser: 'chrome'}}));
 vi.mock('@/src/ui/i18n', () => ({useUiI18n: () => ({language: runtime.ref('zh-CN'), t: (key: string) => key})}));
+vi.mock('@/src/features/vocabulary/ui/book/public', () => ({
+  VocabularyBook: {render: () => runtime.h('section', {'data-saved-pane': ''}, 'Saved pane')},
+}));
 vi.mock('@/src/features/vocabulary/ui/public', async () => {
   const component = (await import('@/src/features/vocabulary/ui/MaterialWorkspace.vue')).default;
   return {
