@@ -25,7 +25,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_DIR = ROOT / 'assets/interface-fonts'
 TARGET_DIR = ROOT / 'assets/interface-font-previews'
-LANGUAGES = ('zh-CN', 'en-US', 'ja-JP', 'ko-KR', 'fr-FR', 'es-ES', 'ru-RU')
+LANGUAGES = ('zh-CN', 'en-US', 'ja-JP', 'ko-KR', 'fr-FR', 'es-ES', 'ru-RU', 'ar-SA')
 SAMPLE_LATIN = 'Aa Bb Cc · 0123456789'
 # The CSS alias identifies the option, while the internal names identify a
 # modified font. Avoid the Reserved Font Names Source and Plex internally.
@@ -108,9 +108,15 @@ def collect_text():
     messages = {}
     message_keys = None
     for language in LANGUAGES:
-        path = ROOT / 'src/core/i18n/messages' / f'{language}.ts'
-        values = {match['key']: ast.literal_eval(match['literal'])
-                  for match in pattern.finditer(path.read_text())}
+        json_path = ROOT / 'src/core/i18n/messages' / language / 'messages.json'
+        path = json_path if json_path.exists() else ROOT / 'src/core/i18n/messages' / f'{language}.ts'
+        if json_path.exists():
+            raw = json.loads(json_path.read_text())
+            key_pattern = re.compile(r'^settings\.interface\.font\.(?:options\.[A-Za-z0-9]+\.(?:label|description)|preview)$')
+            values = {k: v for k, v in raw.items() if key_pattern.match(k) and isinstance(v, str)}
+        else:
+            values = {match['key']: ast.literal_eval(match['literal'])
+                      for match in pattern.finditer(path.read_text())}
         if len(values) != 21:
             raise ValueError(f'{path}: expected 20 option strings and one sample, found {len(values)}')
         if message_keys is None:
@@ -385,7 +391,7 @@ The generator verifies every source's existing SHA-256 before processing it.
 No network download is used during regeneration.
 
 Each weight-700 face contains only the source glyphs needed by that font option's
-own title in zh-CN, en-US, ja-JP, ko-KR, fr-FR, es-ES and ru-RU. Each weight-400
+own title in zh-CN, en-US, ja-JP, ko-KR, fr-FR, es-ES, ru-RU and ar-SA. Each weight-400
 face contains its own descriptions, the localized bottom preview and
 `Aa Bb Cc · 0123456789`. Noto Sans SC additionally supplies source-supported
 characters missing from the other fonts' titles/descriptions at the same weight.

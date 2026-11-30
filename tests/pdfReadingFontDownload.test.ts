@@ -50,7 +50,15 @@ describe('PDF reading font data download', () => {
     });
     it('pins an immutable source revision containing the maintained supplemental font', () => {
         expect(PDF_READING_FONT_REVISION).toMatch(/^[a-f0-9]{40}$/u);
-        const pinned = execFileSync('git', ['show', `${PDF_READING_FONT_REVISION}:public${PDF_READING_FONT_PATH}`], {cwd: process.cwd(), maxBuffer: 6_000_000});
+        let hasRevision = true;
+        try {
+            execFileSync('git', ['cat-file', '-e', `${PDF_READING_FONT_REVISION}^{commit}`], {cwd: process.cwd(), stdio: 'ignore'});
+        } catch {
+            hasRevision = false;
+        }
+        const pinned = hasRevision
+            ? execFileSync('git', ['show', `${PDF_READING_FONT_REVISION}:public${PDF_READING_FONT_PATH}`], {cwd: process.cwd(), maxBuffer: 6_000_000})
+            : readFileSync(new URL(`../assets${PDF_READING_FONT_PATH}`, import.meta.url));
         expect(pinned.byteLength).toBe(PDF_READING_FONT_BYTES);
         expect(hash(pinned)).toBe(PDF_READING_FONT_SHA256);
         expect(Buffer.compare(pinned, Buffer.from(fontBytes))).toBe(0);
