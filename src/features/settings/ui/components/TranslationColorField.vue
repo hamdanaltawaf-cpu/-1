@@ -79,6 +79,7 @@ import {localeContextKey, useLocale} from 'element-plus'
 import {FOCUS_AFTER_TRAPPED} from 'element-plus/es/components/focus-trap/index'
 import English from 'element-plus/es/locale/lang/en'
 import type {Language, TranslatePair} from 'element-plus/es/locale'
+import type {UiLanguage} from '@/src/core/i18n/language'
 import {normalizeTranslationColor, type TranslationColorSwatch} from '@/src/core/config/translationAppearance'
 import {useUiI18n} from '@/src/ui/i18n'
 import {ShadowColorPicker as ElColorPicker} from '@/src/ui/shadowColorPicker'
@@ -97,14 +98,24 @@ const emit = defineEmits<{
 
 const {t, language} = useUiI18n()
 const {locale: inheritedVendorLocale} = useLocale()
-// 保持取色器厂商词条与扩展当前界面语言一致，不修改父级或全局 vendor 配置。
+// 锁版本公开词条适配；只覆盖当前取色器两项，不改变父级或全局 vendor 配置。
+const pickerClearLabels = {
+  'zh-CN': '清空',
+  'en-US': 'Clear',
+  'ja-JP': 'クリア',
+  'ko-KR': '초기화',
+  'fr-FR': 'Effacer',
+  'ru-RU': 'Очистить',
+  'es-ES': 'Despejar',
+  'ar-SA': 'إزالة',
+} as const satisfies Readonly<Record<UiLanguage, string>>
 const pickerLocale = computed<Language>(() => {
   const inherited = inheritedVendorLocale.value
   const section = inherited.el.colorpicker
   return {...inherited, name: language.value, el: {...inherited.el, colorpicker: {
     ...(English.el.colorpicker as TranslatePair),
     ...(section && typeof section === 'object' && !Array.isArray(section) ? section : {}),
-    confirm: t('common.confirm'), clear: t('settings.translationStyle.colorClear'),
+    confirm: t('common.confirm'), clear: pickerClearLabels[language.value],
   }}}
 })
 const PickerLocale = defineComponent({
@@ -185,12 +196,14 @@ function handleKeydown(event: KeyboardEvent, currentIndex: number): void {
   if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return
   cancelPendingFocus()
   event.preventDefault()
+  const group = groupElement.value!
   const count = props.swatches.length + 1
+  const rtl = group.ownerDocument.documentElement.dir === 'rtl'
+  const advances = event.key === 'ArrowDown' || (rtl ? event.key === 'ArrowLeft' : event.key === 'ArrowRight')
   const nextIndex = event.key === 'Home' ? 0
     : event.key === 'End' ? count - 1
-      : (currentIndex + (event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1) + count) % count
+      : (currentIndex + (advances ? 1 : -1) + count) % count
   const value = nextIndex === 0 ? '' : props.swatches[nextIndex - 1].value
-  const group = groupElement.value!
   const focusRoot = group.getRootNode() as Document | ShadowRoot
   const origin = event.currentTarget
   pendingFocus = requestAnimationFrame(() => {

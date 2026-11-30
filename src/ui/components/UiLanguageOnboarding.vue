@@ -22,7 +22,7 @@
         <strong>{{ confirming || committed ? messageZh('common.loading') : messageZh('language.onboardingConfirm') }}</strong>
         <small>{{ confirming || committed ? messageEn('common.loading') : messageEn('language.onboardingConfirm') }}</small>
       </button>
-      <p v-if="errorMessage" class="onboarding-error" role="alert" :lang="selectedLanguage">{{ errorMessage }}</p>
+      <p v-if="errorMessage" class="onboarding-error" role="alert" :lang="selectedLanguage" :dir="isUiLanguageRtl(selectedLanguage) ? 'rtl' : 'ltr'">{{ errorMessage }}</p>
     </div>
   </section>
 </template>

@@ -349,8 +349,10 @@ function handleSkinKeydown(event: KeyboardEvent): void {
   const focusedIndex = radios.indexOf(event.target as HTMLButtonElement)
   const selectedIndex = radios.findIndex(button => button.dataset.skin === props.config.interfaceSkin)
   const current = Math.max(0, focusedIndex >= 0 ? focusedIndex : selectedIndex)
+  const rtl = document.documentElement.dir === 'rtl'
+  const advances = event.key === 'ArrowDown' || (rtl ? event.key === 'ArrowLeft' : event.key === 'ArrowRight')
   const next = event.key === 'Home' ? 0 : event.key === 'End' ? radios.length - 1
-    : (current + (event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1) + radios.length) % radios.length
+    : (current + (advances ? 1 : -1) + radios.length) % radios.length
   selectInterfaceSkin(radios[next].dataset.skin || '')
   radios[next].focus()
 }

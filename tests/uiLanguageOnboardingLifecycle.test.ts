@@ -288,7 +288,32 @@ describe('UiLanguageOnboarding 实际保存与生命周期', () => {
   it.each(languageRules.UI_LANGUAGE_OPTIONS)('$value 保存失败只显示可就地重试的本地文案，不泄露异常或指向设置页', async ({value}) => {
     await mount({initialLanguage: value});const pending = confirmAction()();requests[0].gate.reject(new Error('private-token https://secret.invalid'));await pending;await settle()
     const error = button('[role="alert"]');expect(error.getAttribute('lang')).toBe(value)
+    expect(error.getAttribute('dir')).toBe(value === 'ar-SA' ? 'rtl' : 'ltr')
     expect(error.textContent).not.toMatch(/private-token|secret.invalid|设置页|Reopen settings/u)
     expect(error.textContent!.length).toBeGreaterThan(10);expect(button('.onboarding-confirm').hasAttribute('disabled')).toBe(false)
+  })
+  it('阿拉伯语保存失败时回滚 html 方向并保留 RTL 错误提示，从阿拉伯语切走失败时回滚到 RTL', async () => {
+    stored = 'en-US';language.value = 'en-US'
+    await mount({initialLanguage: 'en-US'});await languageStep()
+    choose('ar-SA')();await settle()
+    expect(document.documentElement.lang).toBe('ar-SA');expect(document.documentElement.dir).toBe('rtl')
+    const failToAr = confirmAction()();requests[0].gate.reject(new Error('disk full'));await failToAr;await settle()
+    expect(document.documentElement.lang).toBe('en-US');expect(document.documentElement.dir).toBe('ltr')
+    const arAlert = button('[role="alert"]')
+    expect(arAlert.getAttribute('lang')).toBe('ar-SA');expect(arAlert.getAttribute('dir')).toBe('rtl')
+    expect(arAlert.textContent).toContain('تعذر التأكد من حفظ اللغة')
+    const succeedToAr = confirmAction()();requests[1].gate.resolve();await succeedToAr;await settle()
+    expect(stored).toBe('ar-SA');expect(confirmed).toHaveBeenCalledWith('ar-SA')
+
+    invalidate('unmount');await settle();requests = []
+    stored = 'ar-SA';language.value = 'ar-SA'
+    await mount({initialLanguage: 'ar-SA'});await languageStep()
+    expect(document.documentElement.lang).toBe('ar-SA');expect(document.documentElement.dir).toBe('rtl')
+    choose('en-US')();await settle()
+    expect(document.documentElement.lang).toBe('en-US');expect(document.documentElement.dir).toBe('ltr')
+    const failToEn = confirmAction()();requests[0].gate.reject(new Error('disk full'));await failToEn;await settle()
+    expect(document.documentElement.lang).toBe('ar-SA');expect(document.documentElement.dir).toBe('rtl')
+    const enAlert = button('[role="alert"]')
+    expect(enAlert.getAttribute('lang')).toBe('en-US');expect(enAlert.getAttribute('dir')).toBe('ltr')
   })
 })

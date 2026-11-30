@@ -31,7 +31,8 @@ export type RegisteredUiLanguage = Exclude<UiLanguage, 'zh-CN'>;
 export interface LocalizedLegacyPattern {
     readonly pattern: string;
     readonly localizedCaptures: readonly number[];
-    readonly messages: Partial<Readonly<Record<Exclude<RegisteredUiLanguage, 'en-US'>, string>>> & {readonly 'en-US'?: string};
+    readonly messages: Readonly<Record<Exclude<RegisteredUiLanguage, 'en-US' | 'ar-SA'>, string>>
+        & {readonly 'en-US'?: string; readonly 'ar-SA'?: string};
 }
 
 /** 除中文默认目录外，每种界面语言的完整资源包；构建期序列化为 JSON，运行时按需注册。 */

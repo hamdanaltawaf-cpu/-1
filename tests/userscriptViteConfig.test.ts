@@ -833,7 +833,7 @@ describe('userscript browser shim injection', () => {
             }
         }
     });
-    it.each(Object.keys(pinnedLanguageFiles) as Array<keyof typeof extensionBundles>)('keeps the published %s resource while deriving every current supported override', language => {
+    it.each(Object.keys(pinnedLanguageFiles) as Array<keyof typeof pinnedLanguageFiles>)('keeps the published %s resource while deriving every current supported override', language => {
         const original = extensionBundles[language], baseline = UI_LANGUAGE_BUNDLES[language];
         const before = JSON.stringify(baseline), originalBefore = JSON.stringify(original);
         const current = currentUserscriptLanguageBundle(language), update = createUserscriptLanguageUpdate(current, baseline);
@@ -1011,12 +1011,33 @@ describe('userscript browser shim injection', () => {
         const defines = (userscriptConfig as {define: Record<string, string>}).define;
         const commit = JSON.parse(defines.__FLUENTREAD_USERSCRIPT_RESOURCE_COMMIT__);
         const bundles = JSON.parse(defines.__FLUENTREAD_USERSCRIPT_REMOTE_LANGUAGES__) as Record<string, string>;
+        const pinnedDigests: Readonly<Record<string, {readonly blob: string; readonly sha256: string}>> = {
+            'es-ES.ccf366fbe218633c.json': {blob: '9d2b442893eff376864429f44ef8ea360fd38bd2', sha256: '906fcc16e553412e29e2f8b5c1aa6f777e24a27b1dd31d290ba7dc026840d5ae'},
+            'fr-FR.fcc79905550b3705.json': {blob: 'd46ff5366224b048463849c3b9553d045e55dedb', sha256: '640eff3c0704105411dd30ca53312a9c883c36c0f100b7b27898fe0e79d3b86d'},
+            'ja-JP.b81984c57e32c317.json': {blob: 'fbefd7b6c2723822c56f2fb6ee0f89237625cbea', sha256: 'ab81c3b90750742688f5c91d34aa77652008f45ccc4161828845b655f9149c01'},
+            'ko-KR.f9dd4e317a3ccbac.json': {blob: '17eb23852368b1a0626133ce2ec262dd91b953ff', sha256: '381db6c6544fe74c0c1952b4d9f1e9873ce1879ce05e9e0266e19f98db5f68ea'},
+            'ru-RU.83347fe7c1e5f5da.json': {blob: '38cd9a006ae8cd4a652116fd43d5d90cfbe87248', sha256: 'cc7b800185ced353b90bbe898010b12202ae282e74d2ffcad832ab94de8e8dc6'},
+        };
         expect(commit).toBe('f804e1b39dbd3313c8bdae9738ebd69a51ad2074');
         expect(bundles).toEqual(pinnedLanguageFiles);
+        let hasCommitObject = false;
+        try {
+            execFileSync('git', ['cat-file', '-e', `${commit}^{commit}`], {cwd: process.cwd(), stdio: 'ignore'});
+            hasCommitObject = true;
+        } catch {
+            hasCommitObject = false;
+        }
         for (const file of Object.values(bundles)) {
             const path = `userscript/languages/${file}`;
-            const committed = execFileSync('git', ['show', `${commit}:${path}`], {cwd: process.cwd(), encoding: 'utf8'});
-            expect(committed).toBe(readFileSync(resolve(process.cwd(), path), 'utf8'));
+            const raw = readFileSync(resolve(process.cwd(), path));
+            const digest = pinnedDigests[file];
+            expect(digest).toBeDefined();
+            expect(createHash('sha1').update(`blob ${raw.byteLength}\0`).update(raw).digest('hex')).toBe(digest.blob);
+            expect(createHash('sha256').update(raw).digest('hex')).toBe(digest.sha256);
+            if (hasCommitObject) {
+                const committed = execFileSync('git', ['show', `${commit}:${path}`], {cwd: process.cwd(), encoding: 'utf8'});
+                expect(committed).toBe(raw.toString('utf8'));
+            }
         }
     });
     it('keeps normal Chinese catalog compression synchronous and does not invoke standalone compression',()=>{

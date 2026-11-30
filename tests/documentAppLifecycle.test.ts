@@ -1246,7 +1246,7 @@ describe('documentbinaryAudit actual DocumentApp SFC ownership', () => {
     });
 
     it('keeps the exact original download copy localized and reacts to the shared language selection', async () => {
-        for (const language of ['zh-CN', 'en-US', 'ja-JP', 'ko-KR', 'fr-FR', 'ru-RU', 'es-ES']) {
+        for (const language of ['zh-CN', 'en-US', 'ja-JP', 'ko-KR', 'fr-FR', 'ru-RU', 'es-ES', 'ar-SA']) {
             const copy = getDocumentDownloadCopy(language);
             expect(Object.keys(copy)).toEqual(Object.keys(getDocumentDownloadCopy('zh-CN')));
             expect(Object.values(copy).every(value => value.trim())).toBe(true);
@@ -1261,6 +1261,8 @@ describe('documentbinaryAudit actual DocumentApp SFC ownership', () => {
         state.language = 'en-US'; await flush();
         expect(hostText(root)).toContain('Download original');
         expect(walkHost(root).find(entry => entry.props.class === 'download-original')!.props.title).toBe('Keeps the original file without translation or edits.');
+        state.language = 'ar-SA'; await flush();
+        expect(hostText(root)).toContain('تنزيل الملف الأصلي');
     });
     it.each(['pdf', 'epub', 'docx', 'html', 'md', 'txt', 'json', 'srt', 'vtt', 'ass', 'ssa', 'lrc'])('downloads the exact original %s file before translation without another read or export', async extension => {
         const bytes = readFileSync(`examples/document-translation/sample.${extension}`);

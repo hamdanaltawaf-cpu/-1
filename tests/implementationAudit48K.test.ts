@@ -60,7 +60,7 @@ import {createLearningContentFeatures} from '@/src/app/content/learningFeatures'
 import {createContentFeatureRegistry, type ContentFeatureRegistry} from '@/src/app/content/featureRegistry';
 import {resolveBrowserCapabilities} from '@/src/platform/browser/capabilities';
 import {mountVocabularyReencounter, unmountVocabularyReencounter} from '@/src/features/vocabulary/content/public';
-import {registerUiLanguageBundle, translate, translateLegacyText, type RegisteredUiLanguage} from '@/src/core/i18n';
+import {registerUiLanguageBundle, translate, translateLegacyText} from '@/src/core/i18n';
 import * as i18n from '@/src/core/i18n';
 import * as onboardingMessages from '@/src/core/i18n/messages/onboarding';
 import brandTaglines from '@/src/core/i18n/messages/brand-taglines.json';
@@ -307,7 +307,7 @@ describe('48K 轻量资源经实际运行时消费者', () => {
         ['ko-KR', '사이트 설정', 'CSS 선택자'], ['fr-FR', 'Préférences par site', 'Sélecteur CSS'],
         ['ru-RU', 'Настройки сайтов', 'CSS-селектор'], ['es-ES', 'Preferencias por sitio', 'Selector CSS'],
     ] as const)('%s 资源经校正目录、注册与旧文案翻译保留空白和用户输入', (language, title, selector) => {
-        const legacyText = createLegacyCorrectionText(language as RegisteredUiLanguage);
+        const legacyText = createLegacyCorrectionText(language);
         registerUiLanguageBundle(language, {messages: {}, legacyText, legacyPatterns: {early: [], late: []}});
         expect(translateLegacyText(' \n网站偏好\t', language)).toBe(` \n${title}\t`);
         expect(translateLegacyText('CSS 选择器', language)).toBe(selector);

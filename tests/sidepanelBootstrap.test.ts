@@ -1,6 +1,8 @@
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {parseHTML} from 'linkedom';
 import {mountTranslationSidepanel} from '@/src/app/sidepanel';
+import {registerUiLanguageBundle} from '@/src/core/i18n';
+import {UI_LANGUAGE_BUNDLES} from '@/src/core/i18n/bundles';
 
 const ports = vi.hoisted(() => ({
     config: {uiLanguage: 'zh-CN', interfaceFont: 'system'}, ready: Promise.resolve(), hydration: 'ready',
@@ -69,5 +71,23 @@ describe('translation sidepanel bootstrap ownership', () => {
         window.dispatchEvent(new Event('pagehide'));reject(new Error('late failure'));await pending;
         expect(error).not.toHaveBeenCalled();expect(document.querySelector('[role="alert"]')).toBeNull();error.mockRestore();
     });
+    it('synchronizes RTL or fallback LTR document metadata when startup fails under ar-SA', async () => {
+        const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+        ports.config.uiLanguage = 'ar-SA';
+        ports.hydration = 'blocked';
+        await mountTranslationSidepanel('#app');
+        expect(document.documentElement.lang).toBe('zh-CN');
+        expect(document.documentElement.dir).toBe('ltr');
+        expect(document.querySelector('[role="alert"]')?.textContent).toContain('加载失败');
 
+        registerUiLanguageBundle('ar-SA', UI_LANGUAGE_BUNDLES['ar-SA']);
+        ports.hydration = 'ready';
+        ports.bundle.mockImplementationOnce(async () => {ports.hydration = 'blocked';});
+        await mountTranslationSidepanel('#app');
+        expect(document.documentElement.lang).toBe('ar-SA');
+        expect(document.documentElement.dir).toBe('rtl');
+        expect(document.querySelector('[role="alert"]')?.textContent).toBe('تعذر تحميل لوحة الترجمة. يرجى إعادة التحميل.');
+        expect(document.querySelector('button')?.textContent).toBe('أعد تجربة هذه الخدمة');
+        error.mockRestore();
+    });
 });

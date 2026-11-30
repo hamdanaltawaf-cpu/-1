@@ -32,11 +32,11 @@ html[dir="rtl"] .settings-app .nav-chevron.open {
   transform: rotate(90deg);
 }
 
-html[dir="rtl"] .settings-app input,
-html[dir="rtl"] .settings-app textarea,
-html[dir="rtl"] .settings-app select,
-html[dir="rtl"] .settings-app .el-input__inner,
-html[dir="rtl"] .settings-app .el-textarea__inner {
+html[dir="rtl"] .settings-app input:not([dir="ltr"]):not([type="url"]):not([type="email"]):not([type="number"]),
+html[dir="rtl"] .settings-app textarea:not([dir="ltr"]),
+html[dir="rtl"] .settings-app select:not([dir="ltr"]),
+html[dir="rtl"] .settings-app .el-input__inner:not([dir="ltr"]):not([type="url"]):not([type="email"]):not([type="number"]),
+html[dir="rtl"] .settings-app .el-textarea__inner:not([dir="ltr"]) {
   direction: rtl;
   text-align: start;
 }
@@ -48,19 +48,38 @@ html[dir="rtl"] .native-pdf-selection-page button {
   text-align: start;
 }
 
-html[dir="rtl"] .popup-shell input,
-html[dir="rtl"] .popup-shell textarea,
-html[dir="rtl"] .popup-shell select,
-html[dir="rtl"] .popup-shell .el-input__inner,
-html[dir="rtl"] .popup-shell .el-textarea__inner,
-html[dir="rtl"] .sidepanel-shell input,
-html[dir="rtl"] .sidepanel-shell textarea,
-html[dir="rtl"] .sidepanel-shell select,
-html[dir="rtl"] .document-app input,
-html[dir="rtl"] .document-app textarea,
-html[dir="rtl"] .document-app select {
+html[dir="rtl"] .popup-shell input:not([dir="ltr"]):not([type="url"]):not([type="email"]):not([type="number"]),
+html[dir="rtl"] .popup-shell textarea:not([dir="ltr"]),
+html[dir="rtl"] .popup-shell select:not([dir="ltr"]),
+html[dir="rtl"] .popup-shell .el-input__inner:not([dir="ltr"]):not([type="url"]):not([type="email"]):not([type="number"]),
+html[dir="rtl"] .popup-shell .el-textarea__inner:not([dir="ltr"]),
+html[dir="rtl"] .sidepanel-shell input:not([dir="ltr"]):not([type="url"]):not([type="email"]):not([type="number"]),
+html[dir="rtl"] .sidepanel-shell textarea:not([dir="ltr"]),
+html[dir="rtl"] .sidepanel-shell select:not([dir="ltr"]),
+html[dir="rtl"] .document-app input:not([dir="ltr"]):not([type="url"]):not([type="email"]):not([type="number"]),
+html[dir="rtl"] .document-app textarea:not([dir="ltr"]),
+html[dir="rtl"] .document-app select:not([dir="ltr"]) {
   direction: rtl;
   text-align: start;
+}
+
+html[dir="rtl"] :is(.settings-app, .popup-shell, .sidepanel-shell, .document-app, .native-pdf-selection-page) :is(input[type="url"], input[type="email"], input[type="number"], [dir="ltr"], kbd, .hotkey-text, .area-hotkey, .brand-version) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .popup-shell .translate-hotkey {
+  max-width: none;
+}
+
+html[dir="rtl"] .sidepanel-shell .translation-center.is-sidebar .translation-editor textarea:not([dir="ltr"]) {
+  padding-right: 12px;
+  padding-left: 36px;
+}
+
+html[dir="rtl"] .sidepanel-shell .translation-center.is-sidebar .sidebar-clear-button {
+  right: auto;
+  left: 5px;
 }
 
 html[dir="rtl"] .popup-shell .chevron {

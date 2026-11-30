@@ -235,7 +235,7 @@ describe('localized Harness defaults', () => {
   it('retains original Chinese defaults and safely resolves unknown languages', () => {
     expect(getDefaultHarnessPrompt('system', undefined)).toBe(DEFAULT_HARNESS_SYSTEM_PROMPT)
     for (const {id} of HARNESS_ACTIONS) expect(getDefaultHarnessPrompt(id, 'unknown')).toBe(DEFAULT_HARNESS_ACTION_PROMPTS[id])
-    for (const kind of kinds) expect(new Set(UI_LANGUAGE_OPTIONS.map(({value}) => getDefaultHarnessPrompt(kind, value))).size).toBe(7)
+    for (const kind of kinds) expect(new Set(UI_LANGUAGE_OPTIONS.map(({value}) => getDefaultHarnessPrompt(kind, value))).size).toBe(8)
   })
 })
 
@@ -345,7 +345,10 @@ it('groups meaningful phrases in the built-in grammar prompt and upgrades only e
   const oldFormat = '\n\nFor grammar analysis, after the backbone explanation include one compact Markdown table with exactly these four headers: Text | POS | Role | Meaning. Each Text cell must quote a contiguous fragment from the selection verbatim, in source order. Never add invented words or reuse overlapping fragments. Use common English POS codes (article, noun, verb, adjective, adverb, pronoun, preposition, conjunction, determiner, auxiliary, numeral, phrase); distinguish part of speech from syntactic role such as subject or object. Write Role and Meaning in the requested target language. Include articles and other function words for a short sentence; for long selections use at most 40 meaningful fragments. If uncertain, use unknown rather than inventing a classification. The four fixed headers are a rendering contract; all explanatory content follows the target language. This compact table is allowed even when large tables are discouraged.';
   for (const {value: locale} of UI_LANGUAGE_OPTIONS) {
     const next = getDefaultHarnessPrompt('grammar', locale);
-    const body = next.slice(0, next.indexOf('\n\nFor grammar analysis'));
+    const suffixMarker = locale === 'ar-SA' ? '\n\nفي تحليل القواعد' : '\n\nFor grammar analysis';
+    const suffixStart = next.indexOf(suffixMarker);
+    expect(suffixStart).toBeGreaterThan(0);
+    const body = next.slice(0, suffixStart);
     expect(resolveHarnessPrompt(body + oldFormat, 'grammar', locale)).toBe(next);
     expect(resolveHarnessPrompt('My custom instructions' + oldFormat, 'grammar', locale)).toBe('My custom instructions' + oldFormat);
   }

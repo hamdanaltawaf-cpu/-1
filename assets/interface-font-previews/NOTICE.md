@@ -14,7 +14,7 @@ The generator verifies every source's existing SHA-256 before processing it.
 No network download is used during regeneration.
 
 Each weight-700 face contains only the source glyphs needed by that font option's
-own title in zh-CN, en-US, ja-JP, ko-KR, fr-FR, es-ES and ru-RU. Each weight-400
+own title in zh-CN, en-US, ja-JP, ko-KR, fr-FR, es-ES, ru-RU and ar-SA. Each weight-400
 face contains its own descriptions, the localized bottom preview and
 `Aa Bb Cc · 0123456789`. Noto Sans SC additionally supplies source-supported
 characters missing from the other fonts' titles/descriptions at the same weight.
@@ -58,6 +58,6 @@ When card copy or its 400/700 rendering roles change, regenerate and review the
 new coverage and hashes.
 
 The 18 checked-in WOFF2 faces total 197,480 bytes. Requests
-are drawn from a corpus of 383 distinct Unicode
+are drawn from a corpus of 414 distinct Unicode
 characters and trimmed by font option and weight, retaining each source font's
 real outlines and supported mappings.
