@@ -58,8 +58,8 @@
   </section>
 </template>
 <script lang="ts">
-let resolvedTranslateText!: typeof import('@/src/services/translation/client').translateText;
-const translationClientReady = import('@/src/services/translation/client').then(mod => {
+let resolvedTranslateText!: typeof import('@/src/services/translation/textClient').translateText;
+const translationClientReady = import('@/src/services/translation/textClient').then(mod => {
   resolvedTranslateText = mod.translateText;
 });
 </script>

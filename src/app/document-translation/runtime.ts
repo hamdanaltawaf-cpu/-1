@@ -24,8 +24,8 @@ import type {
     ParsedDocument,
 } from '@/src/features/document-translation/core/document';
 
-let translationClientPromise: Promise<typeof import('@/src/services/translation/client')> | undefined;
-const loadTranslationClient = () => (translationClientPromise ??= import('@/src/services/translation/client'));
+let translationClientPromise: Promise<typeof import('@/src/services/translation/textClient')> | undefined;
+const loadTranslationClient = () => (translationClientPromise ??= import('@/src/services/translation/textClient'));
 
 /** WXT 组合根：把运行时配置和翻译 API 注入纯文档业务服务。 */
 export const translateDocumentSegments = createDocumentSegmentTranslator({
