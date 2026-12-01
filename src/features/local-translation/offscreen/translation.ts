@@ -12,7 +12,7 @@ import {
     normalizeLocalTranslationModel,
     type LocalTranslationModelId,
 } from '@/src/core/config/localTranslation';
-import {resolveLocalTranslationLanguageCode} from '@/src/core/language/localTranslation';
+import {resolveLocalTranslationLanguageCodeWithDetector} from '@/src/core/language/localTranslationCodes';
 import {createLocalTranslationDownloadManager} from './downloads';
 import type {LocalTranslationDownloadSnapshot} from '@/src/core/config/localTranslation';
 import {readWorkerRequestId} from '@/src/core/messaging/validation';
@@ -243,8 +243,17 @@ export async function translateLocalText(
         const model = normalizeLocalTranslationModel(request.model);
         const detectionText = typeof request.sourceLanguageDetectionText === 'string'
             && request.sourceLanguageDetectionText.trim() ? request.sourceLanguageDetectionText : request.text;
-        const sourceLanguage = resolveLocalTranslationLanguageCode(model, request.sourceLanguage, detectionText);
-        const targetLanguage = resolveLocalTranslationLanguageCode(model, request.targetLanguage);
+        const rawSourceLanguage = typeof request.sourceLanguage === 'string' ? request.sourceLanguage.trim() : '';
+        const detectSourceLanguage = !rawSourceLanguage || rawSourceLanguage.toLowerCase() === 'auto'
+            ? (await import('@/src/core/language/detect')).detectlang
+            : undefined;
+        const sourceLanguage = resolveLocalTranslationLanguageCodeWithDetector(
+            model,
+            request.sourceLanguage,
+            detectionText,
+            detectSourceLanguage,
+        );
+        const targetLanguage = resolveLocalTranslationLanguageCodeWithDetector(model, request.targetLanguage);
         if (sourceLanguage === targetLanguage) return request.text;
         const state = await readStatus(signal, lifetime);
         if (generation !== cancellationGeneration || signal?.aborted) throw createAbortError();

@@ -664,6 +664,7 @@ describe('ar-SA RTL across onboarding, settings, popup, and sidepanel', () => {
     });
 
     it('sidepanel: localizes title to مركز الترجمة, handles mixed BiDi text/links/numbers/shortcuts, and preserves service URLs', async () => {
+        await import('@/src/services/translation/textClient');
         const {createUiI18nPlugin} = await import('@/src/ui/i18n');
         const SidepanelApp = (await import('@/src/app/sidepanel/SidepanelApp.vue')).default;
 

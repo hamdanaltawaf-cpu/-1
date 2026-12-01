@@ -25,7 +25,7 @@
 </template>
 <script setup lang="ts">
 import {computed, defineAsyncComponent, h, onActivated, onBeforeUnmount, onDeactivated, ref, watch} from 'vue'
-import {VocabularyBook} from '@/src/features/vocabulary/ui/public'
+import {VocabularyBook} from '@/src/features/vocabulary/ui/book/public'
 import {useUiI18n} from '@/src/ui/i18n'
 import SegmentedControl from './components/SegmentedControl.vue'
 import UiIcon from '@/src/ui/components/UiIcon.vue'

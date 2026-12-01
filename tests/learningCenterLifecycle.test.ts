@@ -87,6 +87,7 @@ async function mountLearning(initialTab?: string, options: {listGate?: Tab; brow
   vi.doMock('../src/ui/i18n', () => i18n)
   vi.doMock('../src/services/config/store', () => store)
   vi.doMock('../src/platform/browser/capabilities', () => ({browserCapabilities: {browser: options.browser ?? 'chrome'}}))
+  vi.doMock('../src/features/vocabulary/ui/book/public', () => ({VocabularyBook: saved}))
   vi.doMock('../src/features/vocabulary/ui/public', () => ({VocabularyBook: saved, MaterialWorkspace: material}))
   vi.doMock('../src/features/reading-assistant/public', () => client)
   vi.doMock('element-plus/es/components/message-box/style/css', () => ({}))

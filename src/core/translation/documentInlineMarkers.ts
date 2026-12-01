@@ -5,6 +5,8 @@
  * 模块边界：纯文本协议，不读取配置或调用服务；只由文档入口启用，不评价一般语义质量，也无法识别两个结构相同槽的正文被交换。
  */
 import {isLikelyUntranslatedInlineResponse} from './resultValidation';
+import {normalizeDocumentInlineMarkers} from './documentInlineMarkerSyntax';
+export {normalizeDocumentInlineMarkers} from './documentInlineMarkerSyntax';
 
 export interface DocumentInlineValidationContext {
     targetLanguage: string;
@@ -28,12 +30,6 @@ export class DocumentInlineMarkerError extends Error {
         super('翻译服务未完整保留文档行内格式，请重试或切换翻译服务');
         this.name = 'DocumentInlineMarkerError';
     }
-}
-
-/** 只规范编号标签，不解码或改写正文中的其他实体。 */
-export function normalizeDocumentInlineMarkers(text: string): string {
-    return text.replace(/(?:&(?:lt|#0*60|#x0*3c);|[<＜〈（(])\s*([\/／]?)\s*[gＧｇ]\s*([0-9０-９]+)\s*([\/／]?)\s*(?:&(?:gt|#0*62|#x0*3e);|[>＞〉）)])/giu,
-        (_, open: string, id: string, close: string) => `<${open ? '/' : ''}g${id.replace(/[０-９]/gu, value => String(value.charCodeAt(0) - 0xff10))}${close ? '/' : ''}>`);
 }
 
 /** Canonical 内部语法从术语正文匹配中排除，用户的同名短词仍可匹配标签之间的文字。 */

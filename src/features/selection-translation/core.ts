@@ -6,8 +6,10 @@
  */
 import {getElementTagName, isDocumentSurfaceNoTranslateShell, isTopLevelApplicationShell} from '@/src/core/translation/dom';
 import {getChineseScript, normalizeChineseLanguageCode} from '@/src/core/language/chinese';
-import {isLanguageCodeMatch, normalizeDetectedLanguageCode} from '@/src/core/language/codes';
+import {isLanguageCodeMatch} from '@/src/core/language/codes';
 import {isTextInLanguage, shouldSkipChineseSelection} from '@/src/core/language/detect';
+export {summarizeSelectionContext} from './contextSummary';
+export {normalizeSpeechLanguage} from './speech/language';
 
 export interface SelectionRect {
     top: number;
@@ -155,38 +157,6 @@ export function normalizeSelectionText(value: string): string {
         .replace(/[ \t]+/g, ' ')
         .replace(/\n[ \t]+/g, '\n')
         .trim();
-}
-
-export function summarizeSelectionContext(
-    containerText: string,
-    selectedText: string,
-    maxLength = 500,
-    selectedIndex?: number,
-): string {
-    const normalized = String(containerText || '').replace(/\s+/gu, ' ').trim();
-    const selected = String(selectedText || '').trim();
-    if (!normalized || !selected || maxLength < 16) return '';
-    if (normalized.length <= maxLength) return normalized;
-    const normalizedLower = normalized.toLocaleLowerCase();
-    const selectedLower = selected.toLocaleLowerCase();
-    const firstIndex = normalizedLower.indexOf(selectedLower);
-    if (firstIndex < 0) return `${normalized.slice(0, Math.max(0, maxLength - 1)).trimEnd()}…`;
-    let matchedIndex = firstIndex;
-    if (typeof selectedIndex === 'number' && Number.isFinite(selectedIndex)) {
-        const preferredIndex = Math.max(0, Math.min(normalized.length, selectedIndex));
-        const leftIndex = normalizedLower.lastIndexOf(selectedLower, preferredIndex);
-        const rightIndex = normalizedLower.indexOf(selectedLower, preferredIndex);
-        if (leftIndex < 0) matchedIndex = rightIndex;
-        else if (rightIndex < 0) matchedIndex = leftIndex;
-        else matchedIndex = preferredIndex - leftIndex <= rightIndex - preferredIndex ? leftIndex : rightIndex;
-    }
-    const contentLength = Math.max(1, maxLength - 2);
-    const selectedCenter = matchedIndex + selected.length / 2;
-    const start = Math.max(0, Math.min(normalized.length - contentLength, Math.round(selectedCenter - contentLength / 2)));
-    const end = Math.min(normalized.length, start + contentLength);
-    const prefix = start > 0 ? '…' : '';
-    const suffix = end < normalized.length ? '…' : '';
-    return `${prefix}${normalized.slice(start, end).trim()}${suffix}`.slice(0, maxLength);
 }
 
 // 只把有明确渲染器身份的数学子树视为原子，不能放开普通 aria-hidden/SVG 控件。
@@ -597,41 +567,6 @@ export function calculateSelectionPopupPosition(
         placement,
         ...(height < popup.height ? {maxHeight: height} : {}),
     };
-}
-
-export function normalizeSpeechLanguage(language: string | undefined, fallback = 'en-US'): string {
-    let normalized = String(language ?? '').trim().replace(/_/g, '-');
-    // 词书导入和语言检测可能保存 ISO 639-3（如 eng、jpn）；只归一化主语言子标签，
-    // 再拼回原来的脚本和地区，避免 zho-Hant 被扩展成 zh-Hant-Hant。
-    if (/^[a-z]{3}(?:-|$)/iu.test(normalized)) {
-        const [primary, ...subtags] = normalized.split('-');
-        const canonical = normalizeDetectedLanguageCode(primary);
-        if (canonical) normalized = [canonical, ...subtags].join('-');
-    }
-    const lower = normalized.toLowerCase();
-    if (!normalized || ['auto', 'detect', 'unknown', 'und'].includes(lower)) return fallback;
-
-    const script = getChineseScript(normalized);
-    if (script) return script === 'Hans' ? 'zh-CN' : 'zh-TW';
-
-    const aliases: Record<string, string> = {
-        // 只选择普通话朗读音色，不据此推断原文的简繁或跳过翻译。
-        'cmn': 'zh-CN',
-        'zho': 'zh-CN',
-        'chi': 'zh-CN',
-        'en': 'en-US',
-        'ja': 'ja-JP',
-        'ko': 'ko-KR',
-        'fr': 'fr-FR',
-        'de': 'de-DE',
-        'es': 'es-ES',
-        'it': 'it-IT',
-        'pt': 'pt-BR',
-        'ru': 'ru-RU',
-    };
-
-    if (Object.hasOwn(aliases, lower)) return aliases[lower];
-    return /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i.test(normalized) ? normalized : fallback;
 }
 
 function clamp(value: number, min: number, max: number): number {

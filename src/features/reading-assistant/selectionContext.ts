@@ -4,7 +4,7 @@
  * 主要内容：排除表单、交互控件、隐藏内容、代码及扩展译文，在节点与原始字符总预算内迭代读取段落，按选区位置裁剪上下文，避免双击相同单词时关联错误句子。
  * 模块边界：不扫描整页、不读取网址、标题或存储，也不发送模型请求；只返回当前操作使用的纯文本快照。
  */
-import {summarizeSelectionContext} from '@/src/features/selection-translation/core/public';
+import {summarizeSelectionContext} from '@/src/features/selection-translation/context/public';
 import type {ReadingSelection} from './types';
 import {truncateUtf16} from '@/src/shared/function/truncateUtf16';
 

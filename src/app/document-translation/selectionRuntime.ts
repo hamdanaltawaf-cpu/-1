@@ -9,7 +9,7 @@ import browser from 'webextension-polyfill';
 import {addRuntimeMessageListener} from '@/src/platform/browser/runtimeMessages';
 import {config, configReady, subscribeConfig} from '@/src/services/config/store';
 import {createUiI18nPlugin} from '@/src/ui/i18n';
-import {summarizeSelectionContext} from '@/src/features/selection-translation/core';
+import {summarizeSelectionContext} from '@/src/features/selection-translation/contextSummary';
 import {sentenceAroundSelection} from '@/src/features/reading-assistant/selectionContext';
 import type {ReadingSelection} from '@/src/features/reading-assistant/public';
 import type {MaterialSelection} from '@/src/features/vocabulary/material/protocol';
