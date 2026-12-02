@@ -85,7 +85,7 @@ onBeforeUnmount(() => {
         </a>
         <span aria-hidden="true">·</span>
         <a
-          href="https://github.com/FluentRead/FluentRead/releases/latest"
+          href="https://github.com/Nutqo/Nutqo/releases/latest"
           target="_blank"
           rel="noopener noreferrer"
         >

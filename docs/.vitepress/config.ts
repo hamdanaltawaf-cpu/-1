@@ -131,11 +131,11 @@ const theme = (en = false): DefaultTheme.Config => ({
     message: en
       ? `${brandTaglines['en-US']} · <a href="/en/guide/privacy">Privacy policy</a>`
       : `${brandTaglines['zh-CN']} · <a href="/guide/privacy">隐私政策</a>`,
-    copyright: '© FluentRead · GPL-3.0',
+    copyright: '© Nutqo · GPL-3.0',
   },
 })
 export default defineConfig({
-  title: '流畅阅读',
+  title: 'Nutqo',
   description: `${brandTaglines['zh-CN']} 一款开源的浏览器双语翻译插件。`,
   lang: 'zh-CN',
   appearance: false,
@@ -182,7 +182,7 @@ export default defineConfig({
     'free-translation-apis.md',
   ],
   head: [
-    ['meta', { name: 'theme-color', content: '#b8214e' }],
+    ['meta', { name: 'theme-color', content: '#3B4FD9' }],
     ['link', { rel: 'icon', href: '/brand-icon.webp' }],
   ],
   locales: {
@@ -190,22 +190,22 @@ export default defineConfig({
     root: {
       label: '',
       lang: 'zh-CN',
-      title: '流畅阅读',
-      head: [['meta', { property: 'og:site_name', content: '流畅阅读' }]],
+      title: 'Nutqo',
+      head: [['meta', { property: 'og:site_name', content: 'Nutqo' }]],
       themeConfig: theme(),
     },
     en: {
       label: '',
       lang: 'en',
-      title: 'FluentRead',
-      head: [['meta', { property: 'og:site_name', content: 'FluentRead' }]],
+      title: 'Nutqo',
+      head: [['meta', { property: 'og:site_name', content: 'Nutqo' }]],
       description: `${brandTaglines['en-US']} An open-source browser extension for bilingual translation.`,
       themeConfig: theme(true),
     },
   },
   themeConfig: {
     logo: '/brand-icon.webp',
-    siteTitle: '流畅阅读',
+    siteTitle: 'Nutqo',
     socialLinks: [{ icon: 'github', link: 'https://github.com/FluentRead/FluentRead' }],
     search: {
       provider: 'local',

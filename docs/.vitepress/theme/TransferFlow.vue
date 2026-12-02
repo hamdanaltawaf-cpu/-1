@@ -102,7 +102,7 @@ const destination = computed(() =>
   width: 48px;
   height: 44px;
   fill: #faf1f5;
-  stroke: #b92252;
+  stroke: #3B4FD9;
   stroke-width: 1.5;
   stroke-linejoin: round;
 }
