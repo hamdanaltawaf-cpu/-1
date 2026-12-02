@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nutqo — نُطقُو | النافذة المنبثقة</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--page:#E9ECF7;--pagefg:#17203F}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0A0F26;--pagefg:#EEF0FA}}
+:root[data-theme="dark"]{--page:#0A0F26;--pagefg:#EEF0FA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--pagefg);font-family:"Readex Pro",system-ui,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:36px 20px 70px}
+h1{font-size:24px;margin:0 0 6px}
+.sub{font-size:14px;opacity:.75;margin:0 0 28px;max-width:60ch}
+.pair{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.pop{width:340px;max-width:100%;border-radius:20px;padding:14px;font-size:13px;box-shadow:0 24px 48px rgba(23,32,63,.18);border:1px solid var(--line)}
+.light{--bg:#F6F7FC;--card:#fff;--fg:#17203F;--mut:#5B6482;--line:#DDE1F0;--act:#3B4FD9;--onact:#fff;--tint:#FFEDE7;--on:#2DA57E;--off:#B7BDD6;--chipbg:#EEF0FA;background:var(--bg);color:var(--fg)}
+.dark{--bg:#0E1430;--card:#17203F;--fg:#EEF0FA;--mut:#A3ABCB;--line:#2B3566;--act:#7C8CFF;--onact:#0E1430;--tint:#3A2530;--on:#5FD3AB;--off:#56608F;--chipbg:#222C5C;background:var(--bg);color:var(--fg)}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:18px;line-height:1.2;display:block}.brand small{color:var(--mut);font-size:11px;display:block;direction:ltr;text-align:right}
+.tools{display:flex;gap:6px}
+.ib{background:var(--card);border:1px solid var(--line);border-radius:10px;height:34px;min-width:34px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-size:12px}
+.ib svg,.ic svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.langs{display:grid;grid-template-columns:1fr 18px 1fr;gap:6px;align-items:end;margin-bottom:10px}
+.langs label{display:block;font-size:11px;color:var(--mut);margin-bottom:3px}
+.sel{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 12px;display:flex;justify-content:space-between;font-size:13px}
+.arr{text-align:center;color:var(--mut);padding-bottom:7px}
+.svc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.svc small{display:block;color:var(--mut);font-size:11px}.svc b{font-weight:500}
+.go{display:grid;grid-template-columns:1fr 62px;gap:8px;margin-bottom:10px}
+.btn{background:var(--act);color:var(--onact);border-radius:14px;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px}
+.btn small{font-weight:400;font-size:12px;opacity:.85;direction:ltr}
+.reg{background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;gap:2px}
+.reg svg{width:18px;height:18px;stroke:var(--act);fill:none;stroke-width:1.8;stroke-linecap:round}
+.chips{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.chip{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:3px 12px;font-size:12px;border:1px solid var(--line);background:var(--bg)}
+.chip.t{background:var(--tint);border-color:transparent}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--off)}.dot.on{background:var(--on)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.f .ic{width:34px;height:34px;border-radius:10px;background:var(--chipbg);color:var(--act);display:grid;place-items:center;flex:none}
+.f b{display:block;font-weight:500;font-size:13px;line-height:1.3}
+.f span{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:5px}
+.ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11px;color:var(--mut);padding:0 4px}
+.ft .gh{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px;color:var(--fg)}
+.cap{text-align:center;font-size:12px;opacity:.7;margin-top:10px}
+h2{font-size:17px;margin:40px 0 8px}
+ul{margin:0;padding-inline-start:20px;font-size:14px;max-width:68ch}li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#3B4FD9"/><path d="M22 52C24 82 78 84 78 28" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/><circle cx="46" cy="28" r="9" fill="#FF7A59"/></symbol>
+<symbol id="gear"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="panel"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></symbol>
+<symbol id="trash"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="sel"><path d="M8 4H5v3M16 4h3v3M8 20H5v-3M16 20h3v-3M10 9h4M12 9v7"/></symbol>
+<symbol id="cur"><path d="M6 4l12 7-5 1.5L11 18z"/></symbol>
+<symbol id="doc"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></symbol>
+<symbol id="img"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol>
+<symbol id="scr"><path d="M4 8V5h3M17 5h3v3M4 16v3h3M20 16v3h-3M8 12h8"/></symbol>
+</svg>
+<main>
+<h1>النافذة المنبثقة بهوية نُطقُو</h1>
+<p class="sub">الترتيب نفسه الذي في نافذتك الحالية: الشريط العلوي، اللغتان، الخدمة، زر الترجمة، الخيارات السريعة، أربع أدوات، والتذييل. الذي تغيّر هو الهوية فقط.</p>
+
+<div class="pair">
+<div>
+<div class="pop light">
+<div class="hd">
+<div class="brand"><svg width="40" height="40"><use href="#m"/></svg><div><b>نُطقُو</b><small>v0.0.42</small></div></div>
+<div class="tools"><span class="ib"><svg><use href="#trash"/></svg></span><span class="ib"><svg><use href="#panel"/></svg></span><span class="ib"><svg><use href="#gear"/></svg>الإعدادات</span></div>
+</div>
+<div class="box">
+<div class="langs">
+<div><label>لغة المصدر</label><div class="sel"><span>الكشف التلقائي</span><span>⌄</span></div></div>
+<div class="arr">←</div>
+<div><label>اللغة المستهدفة</label><div class="sel"><span>العربية</span><span>⌄</span></div></div>
+</div>
+<div class="svc"><div><small>خدمة الترجمة</small><b>الخدمة المجانية</b></div><span style="color:var(--mut)">‹</span></div>
+<div class="go"><div class="btn">ترجم الصفحة <small>Alt+T</small></div><div class="reg"><svg viewBox="0 0 24 24"><use href="#scr"/></svg>منطقة</div></div>
+<div class="chips"><span class="chip t"><i class="dot on"></i>ترجم هذا الموقع دائمًا</span><span class="chip"><i class="dot"></i>عطّل الإضافة على هذا الموقع</span></div>
+</div>
+<div class="grid">
+<div class="f"><div class="ic"><svg viewBox="0 0 24 24"><use href="#sel"/></svg></div><div><b>ترجمة التحديد</b><span><i class="dot"></i>متوقفة</span></div></div>
+<div class="f"><div class="ic"><svg viewBox="0 0 24 24"><use href="#cur"/></svg></div><div><b>الترجمة بالتمرير</b><span><i class="dot on"></i>Ctrl</span></div></div>
+<div class="f"><div class="ic"><svg viewBox="0 0 24 24"><use href="#doc"/></svg></div><div><b>ترجمة المستندات</b><span>PDF · Word ↗</span></div></div>
+<div class="f"><div class="ic"><svg viewBox="0 0 24 24"><use href="#img"/></svg></div><div><b>ترجمة الصور</b><span><i class="dot on"></i>Shift+Z</span></div></div>
+</div>
+<div class="ft"><span>0 ترجمة</span><span class="gh">مفتوح المصدر ↗</span><span>امسح الذاكرة المؤقتة</span></div>
+</div>
+<div class="cap">الوضع الفاتح</div>
+</div>
+
+<div>
+<div class="pop dark">
+<div class="hd">
+<div class="brand"><svg width="40" height="40"><use href="#m"/></svg><div><b>نُطقُو</b><small>v0.0.42</small></div></div>
+<div class="tools"><span class="ib"><svg><use href="#trash"/></svg></span><span class="ib"><svg><use href="#panel"/></svg></span><span class="ib"><svg><use href="#gear"/></svg>الإعدادات</span></div>
+</div>
+<div class="box">
+<div class="langs">
+<div><label>لغة المصدر</label><div class="sel"><span>الكشف التلقائي</span><span>⌄</span></div></div>
+<div class="arr">←</div>
+<div><label>اللغة المستهدفة</label><div class="sel"><span>العربية</span><span>⌄</span></div></div>
+</div>
+<div class="svc"><div><small>خدمة الترجمة</small><b>الخدمة المجانية</b></div><span style="color:var(--mut)">‹</span></div>
+<div class="go"><div class="btn">ترجم الصفحة <small>Alt+T</small></div><div class="reg"><svg viewBox="0 0 24 24"><use href="#scr"/></svg>منطقة</div></div>
+<div class="chips"><span class="chip t"><i class="dot on"></i>ترجم هذا الموقع دائمًا</span><span class="chip"><i class="dot"></i>عطّل الإضافة على هذا الموقع</span></div>
+</div>
+<div class="grid">
+<div class="f"><div class="ic"><svg viewBox="0 0 24 24"><use href="#sel"/></svg></div><div><b>ترجمة التحديد</b><span><i class="dot"></i>متوقفة</span></div></div>
+<div class="f"><div class="ic"><svg viewBox="0 0 24 24"><use href="#cur"/></svg></div><div><b>الترجمة بالتمرير</b><span><i class="dot on"></i>Ctrl</span></div></div>
+<div class="f"><div class="ic"><svg viewBox="0 0 24 24"><use href="#doc"/></svg></div><div><b>ترجمة المستندات</b><span>PDF · Word ↗</span></div></div>
+<div class="f"><div class="ic"><svg viewBox="0 0 24 24"><use href="#img"/></svg></div><div><b>ترجمة الصور</b><span><i class="dot on"></i>Shift+Z</span></div></div>
+</div>
+<div class="ft"><span>0 ترجمة</span><span class="gh">مفتوح المصدر ↗</span><span>امسح الذاكرة المؤقتة</span></div>
+</div>
+<div class="cap">الوضع الداكن</div>
+</div>
+</div>
+
+<h2>ما الذي تغيّر عن النافذة الحالية</h2>
+<ul>
+<li><b>الوردي صار لازورديًا.</b> زر الترجمة وأيقونات الأدوات بلون الإجراء، والمرجاني اختفى من الأزرار لأنه محجوز للترجمة نفسها.</li>
+<li><b>الشعار والاسم:</b> أيقونة نُطقُو بدل أيقونة FluentRead مع رقم الإصدار كما هو.</li>
+<li><b>النقاط الخضراء</b> (مفعّل) و<b>الرمادية</b> (متوقف) بقيت لأنها واضحة، لكن الأخضر من لون النجاح في الهوية.</li>
+<li><b>خيار «ترجم هذا الموقع دائمًا»</b> أخذ خلفية الترجمة الدافئة، لأنه يتعلق بسلوك الترجمة نفسه، أما «عطّل الإضافة» فمحايد.</li>
+<li><b>نصوص أُعيدت صياغتها</b> لتبدو أقرب للعربية الطبيعية: «تحوم الترجمة» صارت «الترجمة بالتمرير»، و«القسم» صارت «منطقة»، و«مسح ذاكرة التخزين المؤقت» صارت «امسح الذاكرة المؤقتة». «ترجمة المستندات» بدون «…» الناقصة.</li>
+<li><b>اللغتان والخدمة:</b> أبقيت ترتيب لغة المصدر ثم المستهدفة مع السهم، وبطاقة الخدمة تحتهما كما هي.</li>
+</ul>
+</main>
+</body>
+</html>

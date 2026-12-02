@@ -2187,7 +2187,7 @@
   "select.searchService": "بحث في خدمات الترجمة",
   "select.noMatch": "لا توجد خيارات مطابقة",
   "select.noData": "لا توجد خيارات متاحة",
-  "common.brand": "FluentRead",
+  "common.brand": "Nutqo",
   "userscript.toggleUnconfirmed": "لا يمكن تأكيد إعداد التمكين. تحقق من الإعدادات وحاول مرة أخرى.",
   "floatingBall.mountPending": "الزر العائم لا يزال قيد التحميل. إذا لم تظهر، قم بتحديث هذه الصفحة وحاول مرة أخرى.",
   "fullPage.progress.mountPending": "لا تزال لوحة تقدم الترجمة قيد التحميل. إذا لم تظهر، قم بتحديث هذه الصفحة وحاول مرة أخرى.",
