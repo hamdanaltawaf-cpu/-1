@@ -113,7 +113,7 @@ const actions = computed(() => {
 input, select { box-sizing: border-box; width: 100%; min-width: 0; min-height: var(--fr-service-control-height, 40px); padding: 8px 12px; border: 1px solid var(--line, #dfe3eb); border-radius: 8px; background: var(--surface, #fff); color: inherit; font: inherit; font-size: 13px; line-height: 1.5; }
 select { max-width: 360px; }
 input:hover:not(:disabled), select:hover:not(:disabled) { border-color: var(--brand); }
-input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--brand, #ef4776); outline-offset: 2px; }
+input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--brand, #3B4FD9); outline-offset: 2px; }
 input[aria-invalid='true'] { border-color: var(--el-color-danger, #d9345e); }
 .setting-description { margin: 0; color: var(--muted, #737c8f); font-size: 12px; line-height: 1.6; }
 .field-error { color: var(--el-color-danger, #c52f58); font-size: 12px; }

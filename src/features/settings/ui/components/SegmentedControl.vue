@@ -139,5 +139,5 @@ function handleKeydown(event: KeyboardEvent, currentIndex: number) {
   box-shadow: 0 2px 7px rgba(31, 40, 61, .09);
 }
 .segmented-control button:disabled { cursor: not-allowed; opacity: .55; }
-.segmented-control button:focus-visible { outline: 2px solid rgba(239, 71, 118, .28); outline-offset: 1px; }
+.segmented-control button:focus-visible { outline: 2px solid rgba(59, 79, 217, .28); outline-offset: 1px; }
 </style>

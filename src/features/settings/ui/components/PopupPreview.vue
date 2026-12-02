@@ -286,7 +286,7 @@ const featureStatus = (id: string) => isQuickFeatureId(id) ? sampleStatus[id] : 
 .preview-action-row { display: flex; align-items: stretch; gap: 7px; }
 .preview-action {
   display: flex; min-width: 0; min-height: 40px; flex: 1 1 auto; align-items: center; justify-content: center; gap: 6px; padding: 8px;
-  border-radius: 14px; color: #fff; background: linear-gradient(135deg, #f35482, #e93267);
+  border-radius: 14px; color: #fff; background: linear-gradient(135deg, #3B4FD9, #2E3FB4);
   box-shadow: 0 6px 16px rgba(233, 50, 103, .16);
 }
 .preview-action > b { flex: none; font-size: 9px; font-weight: 850; }
@@ -322,7 +322,7 @@ const featureStatus = (id: string) => isQuickFeatureId(id) ? sampleStatus[id] : 
 .preview-feature-icon { display: grid; width: 26px; height: 28px; place-items: center; border-radius: 9px; }
 .preview-feature-icon svg { width: 19px; height: 19px; }
 /* 未被皮肤统一着色时，五个入口沿用菜单栏各自的图标色调。 */
-.preview-feature-icon.rose { color: #e73a6c; background: #fff0f4; }
+.preview-feature-icon.rose { color: #e73a6c; background: #EEF0FA; }
 .preview-feature-icon.violet { color: #6f55d9; background: #f1edff; }
 .preview-feature-icon.blue { color: #2678c9; background: #eaf4ff; }
 .preview-feature-icon.amber { color: #a75f16; background: #fff4df; }
@@ -391,7 +391,7 @@ const featureStatus = (id: string) => isQuickFeatureId(id) ? sampleStatus[id] : 
 /* 紧凑：对应 compact.css——压缩间距与控件高度，文字不缩到难以辨认。 */
 .preview-popup[data-preview-kind="compact"] {
   padding: 8px 12px 4px;
-  background: radial-gradient(circle at 92% 0, rgba(239, 71, 118, .12), transparent 30%), linear-gradient(180deg, var(--surface) 0, var(--surface-soft) 165px);
+  background: radial-gradient(circle at 92% 0, rgba(59, 79, 217, .12), transparent 30%), linear-gradient(180deg, var(--surface) 0, var(--surface-soft) 165px);
 }
 .preview-popup[data-preview-kind="compact"] .preview-header { margin-bottom: 5px; }
 .preview-popup[data-preview-kind="compact"] .preview-brand { gap: 7px; }
