@@ -461,7 +461,7 @@ describe('ar-SA RTL across onboarding, settings, popup, and sidepanel', () => {
 
         expect(doc.documentElement.lang).toBe('ar-SA');
         expect(doc.documentElement.dir).toBe('rtl');
-        expect(doc.querySelector('.onboarding-brand strong')?.textContent).toBe('FluentRead');
+        expect(doc.querySelector('.onboarding-brand strong')?.textContent).toBe('Nutqo');
         const arRadio = doc.querySelector('[data-language="ar-SA"]')!;
         expect(arRadio.textContent).toContain('العربية');
         expect(arRadio.getAttribute('aria-checked')).toBe('true');
@@ -634,7 +634,7 @@ describe('ar-SA RTL across onboarding, settings, popup, and sidepanel', () => {
         expect(brandLink.getAttribute('href')).toBe('https://read.thinkstu.com');
         expect(brandLink.getAttribute('aria-label')).toBe(translate('options.aboutWebsite', 'ar-SA'));
         expect(doc.querySelector('[data-testid="popup-version"]')?.textContent).toBe('v0.0.42');
-        expect(doc.querySelector('.brand-tooltip-copy')?.textContent).toContain('FluentRead');
+        expect(doc.querySelector('.brand-tooltip-copy')?.textContent).toContain('Nutqo');
         expect(doc.querySelector('.brand-tooltip-copy')?.textContent).toContain('read.thinkstu.com');
 
         // Primary translate button embeds shortcut (Alt+T) with Arabic action label, and target language shows Arabic label.
