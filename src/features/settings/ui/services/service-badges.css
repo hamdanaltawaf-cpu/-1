@@ -25,7 +25,7 @@
 }
 .service-badge--default {
   flex-shrink: 0;
-  border-color: color-mix(in srgb, var(--brand, #ef4776) 35%, var(--line, #e4e7ef));
+  border-color: color-mix(in srgb, var(--brand, #3B4FD9) 35%, var(--line, #e4e7ef));
   color: var(--brand-strong, #bd2853);
-  background: var(--brand-soft, #fff0f4);
+  background: var(--brand-soft, #EEF0FA);
 }

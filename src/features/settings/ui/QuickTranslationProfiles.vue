@@ -729,7 +729,7 @@ function profileSwitchLabel(profile: QuickTranslationProfile): string {
 
 .profile-card:hover,
 .profile-card.is-expanded {
-  border-color: rgba(239, 71, 118, .34);
+  border-color: rgba(59, 79, 217, .34);
 }
 
 .profile-card.is-unavailable {
@@ -756,7 +756,7 @@ function profileSwitchLabel(profile: QuickTranslationProfile): string {
 .profile-summary:focus-visible,
 .delete-button:focus-visible,
 .hotkey-button:focus-visible {
-  outline: 2px solid rgba(239, 71, 118, .35);
+  outline: 2px solid rgba(59, 79, 217, .35);
   outline-offset: 2px;
 }
 
@@ -770,10 +770,10 @@ kbd {
   max-width: 96px;
   padding: 5px 8px;
   overflow: hidden;
-  border: 1px solid rgba(239, 71, 118, .2);
+  border: 1px solid rgba(59, 79, 217, .2);
   border-radius: 8px;
-  color: var(--brand-strong, #dc315f);
-  background: var(--brand-soft, #fff0f4);
+  color: var(--brand-strong, #2E3FB4);
+  background: var(--brand-soft, #EEF0FA);
   font-size: 10px;
   font-weight: 750;
   text-align: center;
@@ -913,11 +913,11 @@ kbd {
 }
 
 .hotkey-button:hover {
-  border-color: var(--brand, #ef4776);
+  border-color: var(--brand, #3B4FD9);
 }
 
 .hotkey-button kbd {
-  color: var(--brand-strong, #dc315f);
+  color: var(--brand-strong, #2E3FB4);
   font-size: 11px;
   font-weight: 750;
 }

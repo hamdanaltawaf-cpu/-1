@@ -17,22 +17,22 @@ const instructions = computed(
   () =>
     ({
       install: [
-        t('在 Chrome 应用商店打开流畅阅读的详情页', 'Open FluentRead in the Chrome Web Store'),
+        t('在 Chrome 应用商店打开Nutqo的详情页', 'Open Nutqo in the Chrome Web Store'),
         t('点击“添加至 Chrome”', 'Click “Add to Chrome”'),
         t('在浏览器提示中点击“添加扩展程序”', 'Confirm with “Add extension”'),
         t(
-          '安装完成后可以在扩展程序菜单中找到流畅阅读',
-          'Find FluentRead in the extensions menu after installation'
+          '安装完成后可以在扩展程序菜单中找到Nutqo',
+          'Find Nutqo in the extensions menu after installation'
         ),
       ],
       pin: [
         t('点击地址栏右侧的扩展程序图标', 'Click the extensions icon beside the address bar'),
-        t('找到流畅阅读并点击右侧的固定图标', 'Find FluentRead and click its pin icon'),
-        t('流畅阅读图标已显示在工具栏中', 'FluentRead now appears in the toolbar'),
-        t('点击工具栏中的流畅阅读图标打开菜单', 'Click FluentRead in the toolbar to open its menu'),
+        t('找到Nutqo并点击右侧的固定图标', 'Find Nutqo and click its pin icon'),
+        t('Nutqo图标已显示在工具栏中', 'Nutqo now appears in the toolbar'),
+        t('点击工具栏中的Nutqo图标打开菜单', 'Click Nutqo in the toolbar to open its menu'),
       ],
       'first-translation': [
-        t('打开外语文章并点击流畅阅读图标', 'Open an article and click FluentRead'),
+        t('打开外语文章并点击Nutqo图标', 'Open an article and click Nutqo'),
         t('首次打开时，直接选择界面语言', 'On first use, choose your interface language'),
         t('选择界面语言并点击“确认”', 'Choose your language and click “Confirm”'),
         t('确认目标语言和翻译服务', 'Check your target language and translation provider'),
@@ -55,7 +55,7 @@ const instructions = computed(
         t('点击扩展菜单中的“划词翻译”卡片', 'Open the Selection translation card'),
         t('在划词翻译设置中开启开关', 'Enable selection translation in its settings'),
         t('拖动鼠标选中需要翻译的文字', 'Drag to select the text you want to translate'),
-        t('点击选中文字旁的流畅阅读图标', 'Click FluentRead beside the selected text'),
+        t('点击选中文字旁的Nutqo图标', 'Click Nutqo beside the selected text'),
         t('在弹窗中查看译文或朗读结果', 'Read the translation or use the read-aloud controls'),
       ],
       'chrome-local': [
@@ -83,7 +83,7 @@ const title = computed(
   () =>
     ({
       install: t('安装浏览器扩展', 'Install the extension'),
-      pin: t('将扩展图标固定到工具栏', 'Pin FluentRead to the toolbar'),
+      pin: t('将扩展图标固定到工具栏', 'Pin Nutqo to the toolbar'),
       'first-translation': t('翻译网页并恢复原文', 'Translate a webpage and restore the original'),
       hover: t('悬浮段落翻译', 'Hover translation'),
       selection: t('划词翻译', 'Selection translation'),
@@ -102,10 +102,10 @@ const workflow = computed(
       pin: [
         t('打开扩展菜单', 'Open extensions'),
         t('固定图标', 'Pin the icon'),
-        t('打开流畅阅读', 'Open FluentRead'),
+        t('打开Nutqo', 'Open Nutqo'),
       ],
       'first-translation': [
-        t('打开扩展菜单', 'Open FluentRead'),
+        t('打开扩展菜单', 'Open Nutqo'),
         t('翻译网页', 'Translate'),
         t('恢复原文', 'Restore'),
       ],
@@ -200,7 +200,7 @@ const translation = computed(() =>
             kind === 'install'
               ? 'Chrome Web Store'
               : isLocalSettings
-              ? t('流畅阅读设置', 'FluentRead settings')
+              ? t('Nutqo设置', 'Nutqo settings')
               : t('阅读的乐趣', 'The joy of reading')
           }}
           <i>×</i>
@@ -215,7 +215,7 @@ const translation = computed(() =>
             kind === 'install'
               ? 'chromewebstore.google.com'
               : isLocalSettings
-              ? t('流畅阅读 · 设置', 'FluentRead · Settings')
+              ? t('Nutqo · 设置', 'Nutqo · Settings')
               : 'example.com/article'
           }}
         </span>
@@ -240,7 +240,7 @@ const translation = computed(() =>
               (kind === 'first-translation' && step === 0),
           }"
         >
-          <img :src="withBase('/brand-icon.webp')" width="22" height="22" :alt="t('流畅阅读', 'FluentRead')" />
+          <img :src="withBase('/brand-icon.webp')" width="22" height="22" :alt="t('Nutqo', 'Nutqo')" />
           <StepCallout
             v-if="kind === 'pin' && [2, 3].includes(step)"
             :number="step + 1"
@@ -253,7 +253,7 @@ const translation = computed(() =>
           <StepCallout
             v-if="kind === 'first-translation' && step === 0"
             :number="1"
-            :text="t('点击流畅阅读图标', 'Click FluentRead')"
+            :text="t('点击Nutqo图标', 'Click Nutqo')"
           />
         </span>
         <span aria-hidden="true">⋮</span>
@@ -266,7 +266,7 @@ const translation = computed(() =>
             <div class="bg-store-product">
               <img :src="withBase('/brand-icon.webp')" width="56" height="56" alt="" />
               <div>
-                <h3>{{ t('流畅阅读', 'FluentRead') }}</h3>
+                <h3>{{ t('Nutqo', 'Nutqo') }}</h3>
                 <p>
                   {{ t('网页双语翻译扩展', 'Bilingual translation for your browser') }}
                 </p>
@@ -302,7 +302,7 @@ const translation = computed(() =>
             </div>
           </div>
           <div v-if="step === 2" class="bg-dialog">
-            <strong>{{ t('要添加“流畅阅读”吗？', 'Add “FluentRead”?') }}</strong>
+            <strong>{{ t('要添加“Nutqo”吗？', 'Add “Nutqo”?') }}</strong>
             <p>
               {{ t('请核对浏览器列出的扩展权限。', 'Review the permissions shown by Chrome.') }}
             </p>
@@ -315,7 +315,7 @@ const translation = computed(() =>
             </div>
           </div>
           <div v-if="step === 3" class="bg-install-success">
-            ✓ {{ t('流畅阅读已安装', 'FluentRead is installed') }}
+            ✓ {{ t('Nutqo已安装', 'Nutqo is installed') }}
           </div>
         </template>
         <template v-else-if="isLocalSettings">
@@ -421,7 +421,7 @@ const translation = computed(() =>
                 />
               </span>
               <span v-if="kind === 'selection' && step === 3" class="bg-selection-icon bg-target">
-                <img :src="withBase('/brand-icon.webp')" width="24" height="24" :alt="t('流畅阅读', 'FluentRead')" />
+                <img :src="withBase('/brand-icon.webp')" width="24" height="24" :alt="t('Nutqo', 'Nutqo')" />
                 <StepCallout
                   :number="4"
                   :text="t('点击图标查看译文', 'Click to see the translation')"
@@ -454,7 +454,7 @@ const translation = computed(() =>
             <strong>{{ t('扩展程序', 'Extensions') }}</strong>
             <div>
               <img :src="withBase('/brand-icon.webp')" width="26" height="26" alt="" />
-              <b>{{ t('流畅阅读', 'FluentRead') }}</b>
+              <b>{{ t('Nutqo', 'Nutqo') }}</b>
               <span class="bg-pin-icon bg-target">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="m8 3 8 0-1 7 3 4v2H6v-2l3-4ZM12 16v6" />
@@ -658,7 +658,7 @@ const translation = computed(() =>
 .bg-target {
   position: relative;
   z-index: 2;
-  outline: 2px solid #b92252;
+  outline: 2px solid #3B4FD9;
   outline-offset: 4px;
 }
 .bg-action :deep(.sc-end),
@@ -822,7 +822,7 @@ const translation = computed(() =>
   margin-inline: -10px;
   padding-inline: 10px;
   border-radius: 4px;
-  outline: 1px dashed #b92252;
+  outline: 1px dashed #3B4FD9;
   background: #fff9fb;
 }
 .bg-pointer {
@@ -841,7 +841,7 @@ const translation = computed(() =>
 }
 .bg-keypress kbd {
   padding: 4px 9px;
-  border: 1px solid #b92252;
+  border: 1px solid #3B4FD9;
   border-bottom-width: 3px;
   border-radius: 5px;
   background: #fff1f5;
@@ -1105,7 +1105,7 @@ const translation = computed(() =>
   display: block;
   width: 62%;
   height: 100%;
-  background: #b92252;
+  background: #3B4FD9;
 }
 .bg .bg-ready {
   color: #39796c;

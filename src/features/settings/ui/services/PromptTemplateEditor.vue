@@ -362,7 +362,7 @@ const actions = computed(() => {
 .prompt-template-textarea:focus {
   border-color: var(--brand);
   background: var(--surface);
-  box-shadow: 0 0 0 4px rgba(239, 71, 118, .1);
+  box-shadow: 0 0 0 4px rgba(59, 79, 217, .1);
 }
 
 .prompt-template-textarea::placeholder { color: #8992a5; }
@@ -406,7 +406,7 @@ const actions = computed(() => {
 }
 
 .prompt-token:focus-visible {
-  outline: 3px solid rgba(239, 71, 118, .18);
+  outline: 3px solid rgba(59, 79, 217, .18);
   outline-offset: 2px;
 }
 

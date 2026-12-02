@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="./assets/brand/icon-512.png" alt="FluentRead" width="96" />
+<img src="./assets/brand/icon-512.png" alt="Nutqo" width="96" />
 
-# FluentRead
+# Nutqo
 
 **Closer languages. A bigger world.**
 
@@ -12,13 +12,13 @@ An open-source browser extension for bilingual translation.
 
 </div>
 
-FluentRead displays translations alongside the original webpage and provides selection translation, AI reading assistance, image and document translation, and bilingual video subtitles. Its reading card provides contextual explanations and follow-up questions.
+Nutqo displays translations alongside the original webpage and provides selection translation, AI reading assistance, image and document translation, and bilingual video subtitles. Its reading card provides contextual explanations and follow-up questions.
 
-We began developing FluentRead in January 2024. Since then, FluentRead has remained open source and free to use.
+We began developing Nutqo in January 2024. Since then, Nutqo has remained open source and free to use.
 
 <div align="center">
 
-[![FluentRead introduction video](./docs/public/videos/fluentread-promo-en-poster.webp)](https://read.thinkstu.com/videos/fluentread-promo-en.mp4)
+[![Nutqo introduction video](./docs/public/videos/fluentread-promo-en-poster.webp)](https://read.thinkstu.com/videos/fluentread-promo-en.mp4)
 
 [▶ Watch the 56-second introduction](https://read.thinkstu.com/videos/fluentread-promo-en.mp4)
 
@@ -26,7 +26,7 @@ For a closer look, [watch the full official introduction (4+ minutes, in Chinese
 
 </div>
 
-[![FluentRead bilingual webpage translation](./docs/public/screenshots/en/translation.webp)](./docs/public/screenshots/en/translation.webp)
+[![Nutqo bilingual webpage translation](./docs/public/screenshots/en/translation.webp)](./docs/public/screenshots/en/translation.webp)
 
 ## Features
 
@@ -47,18 +47,18 @@ See the [user guide](https://read.thinkstu.com/en/guide/) for instructions and s
 [Chrome](https://chromewebstore.google.com/detail/djnlaiohfaaifbibleebjggkghlmcpcj) · [Edge](https://microsoftedge.microsoft.com/addons/detail/kakgmllfpjldjhcnkghpplmlbnmcoflp) · [Firefox](https://addons.mozilla.org/en-US/firefox/addon/%E6%B5%81%E7%95%85%E9%98%85%E8%AF%BB/) · [Userscript](https://greasyfork.org/en/scripts/482986)
 
 1. Install the extension and refresh the webpage.
-2. Open FluentRead and select a target language. The source language defaults to automatic detection and can also be selected manually.
+2. Open Nutqo and select a target language. The source language defaults to automatic detection and can also be selected manually.
 3. Choose “Translate page.” Enable selection translation and other tools in settings as needed.
 
 Store updates may arrive at different times. The userscript provides core webpage translation features. See the [installation guide](https://read.thinkstu.com/en/guide/getting-started) for browser and feature availability.
 
 ## Sponsorship
 
-The project is currently funded mainly out of pocket, with a few hundred US dollars spent each month on maintenance. We believe FluentRead can make the world a little better.
+The project is currently funded mainly out of pocket, with a few hundred US dollars spent each month on maintenance. We believe Nutqo can make the world a little better.
 
-Thank you to [**bilibili Index-Translate**](https://index-translate.bilibili.com/) for becoming FluentRead’s first sponsor.
+Thank you to [**bilibili Index-Translate**](https://index-translate.bilibili.com/) for becoming Nutqo’s first sponsor.
 
-[Become a sponsor](https://read.thinkstu.com/en/guide/support#sponsorship) · [Email us](mailto:a1914493943@gmail.com?subject=FluentRead%20sponsorship) · [Add on WeChat](https://read.thinkstu.com/support/wechat-contact.jpg)
+[Become a sponsor](https://read.thinkstu.com/en/guide/support#sponsorship) · [Email us](mailto:a1914493943@gmail.com?subject=Nutqo%20sponsorship) · [Add on WeChat](https://read.thinkstu.com/support/wechat-contact.jpg)
 
 ## Local development
 
@@ -80,7 +80,7 @@ Report bugs and propose changes through [Issues](https://github.com/FluentRead/F
 
 ## Support
 
-FluentRead is an open-source project whose continued development is made possible by the generous support of its community. Voluntary contributions are welcome through either service.
+Nutqo is an open-source project whose continued development is made possible by the generous support of its community. Voluntary contributions are welcome through either service.
 
 <table>
 <tr><th>WeChat Support</th><th>Ko-fi · International</th></tr>
@@ -92,7 +92,7 @@ FluentRead is an open-source project whose continued development is made possibl
 
 ## Acknowledgments
 
-FluentRead grows alongside a vibrant open-source community. We are grateful to the following projects and their contributors for their openness and generosity:
+Nutqo grows alongside a vibrant open-source community. We are grateful to the following projects and their contributors for their openness and generosity:
 
 - [Read Frog](https://github.com/mengxi-ream/read-frog)
 - [KISS Translator](https://github.com/fishjar/kiss-translator)
@@ -113,10 +113,10 @@ FluentRead grows alongside a vibrant open-source community. We are grateful to t
 </a>
 <!-- contributors:end -->
 
-Thank you to everyone who has contributed to FluentRead, including the many we couldn't name here, and to every user for embracing a product that is still far from perfect. We hope to keep building together with you, and to bring a little more good into the world.
+Thank you to everyone who has contributed to Nutqo, including the many we couldn't name here, and to every user for embracing a product that is still far from perfect. We hope to keep building together with you, and to bring a little more good into the world.
 
 ## License and privacy
 
-FluentRead is released under [GPL-3.0](./LICENSE). See [third-party notices](./public/third-party-notices/) for component attribution and licenses.
+Nutqo is released under [GPL-3.0](./LICENSE). See [third-party notices](./public/third-party-notices/) for component attribution and licenses.
 
 Settings and learning records stay local by default; cloud translation uses your selected provider. Optional cloud configuration backup supports Google Drive and [WebDAV](https://read.thinkstu.com/en/guide/webdav), including service credentials while excluding wordbooks, conversations, and usage statistics. See the [privacy policy](https://read.thinkstu.com/en/guide/privacy) for permissions, encryption, and deletion details.

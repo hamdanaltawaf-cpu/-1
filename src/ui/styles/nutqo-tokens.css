@@ -1,0 +1,124 @@
+/**
+ * @file src/ui/styles/nutqo-tokens.css
+ * 文件职责：把 Nutqo 品牌设计令牌接入扩展页面共享皮肤层，为 Popup、Options 与 Sidepanel 提供统一的品牌色、语义色与字体变量。
+ * 主要内容：引入本地打包的 Readex Pro Variable 与 Noto Naskh Arabic Variable 字体，定义 --nq-* 品牌/语义令牌（亮色与 .dark 暗色），并把既有 --fr-* 品牌别名、卡片与控件圆角映射到 Nutqo 色板与度量。
+ * 模块边界：本文件只声明变量与字体，不包含组件选择器或布局规则；翻译段落的珊瑚色呈现由后续批次在翻译展示样式中消费 --nq-translation-* 令牌，本层不改写任何皮肤的布局结构。
+ */
+/* Locally bundled variable fonts (Fontsource, OFL): only the Arabic + Latin subsets the UI needs. */
+@font-face {
+  font-family: 'Readex Pro Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 160 700;
+  src: url('../../../node_modules/@fontsource-variable/readex-pro/files/readex-pro-arabic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Readex Pro Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 160 700;
+  src: url('../../../node_modules/@fontsource-variable/readex-pro/files/readex-pro-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: 'Noto Naskh Arabic Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('../../../node_modules/@fontsource-variable/noto-naskh-arabic/files/noto-naskh-arabic-arabic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+:root {
+  /* Nutqo brand */
+  --nq-ink: #17203F;
+  --nq-lapis: #3B4FD9;
+  --nq-coral: #FF7A59;
+  --nq-mint: #CFF1E4;
+  --nq-paper: #F6F7FC;
+  --nq-slate: #5B6482;
+
+  /* Nutqo semantic (light) */
+  --nq-bg: #F6F7FC;
+  --nq-surface: #FFFFFF;
+  --nq-fg: #17203F;
+  --nq-fg-muted: #5B6482;
+  --nq-line: #DDE1F0;
+  --nq-action: #3B4FD9;
+  --nq-on-action: #FFFFFF;
+  --nq-translation-bg: #FFEDE7;
+  --nq-translation-bar: #FF7A59;
+  --nq-saved-bg: #CFF1E4;
+  --nq-saved-fg: #0E5A45;
+  --nq-error-fg: #A62440;
+  --nq-error-bg: #FDE8EC;
+  --nq-warn-fg: #7A4B00;
+  --nq-warn-bg: #FFF1D6;
+
+  /* Nutqo type */
+  --nq-font-ui: 'Readex Pro Variable', 'Readex Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --nq-font-read: 'Noto Naskh Arabic Variable', 'Noto Naskh Arabic', serif;
+  --nq-fs-read: 19px;
+  --nq-lh-read: 2;
+
+  /* Legacy semantic aliases remapped to Nutqo */
+  --fr-color-brand: #3B4FD9;
+  --fr-color-brand-strong: #2E3FB4;
+  --fr-color-brand-soft: #EEF0FA;
+  --fr-color-ink: #17203F;
+  --fr-color-muted: #5B6482;
+  --fr-color-line: #DDE1F0;
+  --fr-color-surface: #FFFFFF;
+  --fr-color-surface-soft: #F6F7FC;
+  --fr-focus-color: #3B4FD9;
+  --fr-success: #0E5A45;
+  --fr-success-soft: #CFF1E4;
+  --fr-warning: #7A4B00;
+  --fr-warning-soft: #FFF1D6;
+  --fr-danger: #A62440;
+  --fr-danger-soft: #FDE8EC;
+  --fr-info: #3B4FD9;
+  --fr-info-soft: #EEF0FA;
+
+  /* Nutqo shape scale on shared controls */
+  --fr-card-radius: 14px;
+  --fr-control-radius: 10px;
+  --fr-menu-radius: 14px;
+
+  /* UI font: Readex Pro first, user font choices still override via interface font service */
+  --interface-font-family: var(--nq-font-ui);
+}
+
+:root.dark {
+  --nq-bg: #0E1430;
+  --nq-surface: #17203F;
+  --nq-fg: #EEF0FA;
+  --nq-fg-muted: #A3ABCB;
+  --nq-line: #2B3566;
+  --nq-action: #7C8CFF;
+  --nq-on-action: #0E1430;
+  --nq-translation-bg: #3A2530;
+  --nq-error-fg: #FF9DB0;
+  --nq-error-bg: #3A1A26;
+  --nq-warn-fg: #F5BC55;
+  --nq-warn-bg: #3A2D12;
+
+  --fr-color-brand: #7C8CFF;
+  --fr-color-brand-strong: #93A5FF;
+  --fr-color-brand-soft: #222C5C;
+  --fr-color-ink: #EEF0FA;
+  --fr-color-muted: #A3ABCB;
+  --fr-color-line: #2B3566;
+  --fr-color-surface: #17203F;
+  --fr-color-surface-soft: #0E1430;
+  --fr-focus-color: #7C8CFF;
+  --fr-success: #5FD3AB;
+  --fr-success-soft: #1C342D;
+  --fr-warning: #F5BC55;
+  --fr-warning-soft: #3A2D12;
+  --fr-danger: #FF9DB0;
+  --fr-danger-soft: #3A1A26;
+  --fr-info: #7C8CFF;
+  --fr-info-soft: #222C5C;
+}

@@ -12,12 +12,12 @@
 
 @import "../../../ui/styles/rtl.css";
 :root {
-  --el-color-primary: #ef4776;
+  --el-color-primary: #3B4FD9;
   --el-color-primary-light-3: #f27da0;
   --el-color-primary-light-5: #f6a3bb;
   --el-color-primary-light-7: #fac9d7;
   --el-color-primary-light-8: #fce0e8;
-  --el-color-primary-light-9: #fff0f4;
+  --el-color-primary-light-9: #EEF0FA;
   --el-color-primary-dark-2: #cf315e;
   font-family: Inter, "SF Pro Display", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   color: #172033;
@@ -28,15 +28,15 @@
 }
 
 :root.dark {
-  --brand: #ff6f9a;
-  --brand-strong: #ff8aab;
-  --brand-soft: rgba(239, 71, 118, .16);
+  --brand: #7C8CFF;
+  --brand-strong: #93A5FF;
+  --brand-soft: rgba(59, 79, 217, .16);
   --ink: #f4f5f8;
   --muted: #b7bdc9;
   --line: #363a45;
   --surface: #252830;
   --surface-soft: #20232a;
-  --el-color-primary: #ef4776;
+  --el-color-primary: #3B4FD9;
   --el-bg-color: var(--surface);
   --el-bg-color-overlay: #2b2e37;
   --el-fill-color-blank: var(--surface);
@@ -62,7 +62,7 @@ html { height: 100%; overflow: hidden; }
 body { height: 100%; margin: 0; min-width: 0; overflow: hidden; background: #f5f6fa; }
 #app { height: 100%; min-height: 0; overflow: hidden; }
 button, input { font: inherit; }
-button:focus-visible, input:focus-visible { outline: 3px solid rgba(239, 71, 118, .2); outline-offset: 2px; }
+button:focus-visible, input:focus-visible { outline: 3px solid rgba(59, 79, 217, .2); outline-offset: 2px; }
 
 .settings-app { display: flex; width: 100%; height: 100vh; min-height: 0; overflow: hidden; color: var(--ink); background: #f5f6fa; }
 .sidebar {
@@ -74,7 +74,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(239, 71, 118
 .settings-app .brand { color: var(--ink); text-decoration: none; border-radius: 12px; }
 .settings-app .brand:hover strong { color: var(--brand-strong); }
 .settings-app .brand:focus-visible { outline: 2px solid var(--brand-strong); outline-offset: 3px; }
-.brand img { flex: none; width: 46px; height: 46px; border-radius: 14px; box-shadow: 0 10px 22px rgba(239, 71, 118, .22); }
+.brand img { flex: none; width: 46px; height: 46px; border-radius: 14px; box-shadow: 0 10px 22px rgba(59, 79, 217, .22); }
 .brand div, .sidebar nav button > span:last-child { display: flex; flex-direction: column; min-width: 0; }
 .brand-copy { flex: 1; gap: 2px; }
 .brand strong { font-size: 18px; }
@@ -164,7 +164,7 @@ h1 { margin-bottom: 6px; font-size: 26px; line-height: 1.25; letter-spacing: -.0
 .settings-card .el-select, .settings-card .el-input, .settings-card .el-input-number { max-width: 360px; }
 .settings-card .el-select,
 .settings-card .el-input,
-.settings-card .el-input-number { --el-border-color: #e2e6ef; --el-border-color-hover: #ef4776; width: 100%; }
+.settings-card .el-input-number { --el-border-color: #e2e6ef; --el-border-color-hover: #3B4FD9; width: 100%; }
 .settings-card .el-select:not(.fluentread-select) .el-select__wrapper,
 .settings-card .el-input__wrapper,
 .settings-card .el-input-number .el-input__wrapper {
@@ -181,7 +181,7 @@ h1 { margin-bottom: 6px; font-size: 26px; line-height: 1.25; letter-spacing: -.0
 .settings-card .el-select:not(.fluentread-select) .el-select__wrapper.is-focused,
 .settings-card .el-input__wrapper.is-focus,
 .settings-card .el-input-number .el-input__wrapper.is-focus {
-  border-color: var(--brand); background: #fff; box-shadow: 0 0 0 4px rgba(239, 71, 118, .1);
+  border-color: var(--brand); background: #fff; box-shadow: 0 0 0 4px rgba(59, 79, 217, .1);
 }
 .settings-card .el-select__selected-item,
 .settings-card .el-input__inner,

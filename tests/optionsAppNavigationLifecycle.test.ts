@@ -890,17 +890,17 @@ describe('OptionsApp actual client localized sidebar brand', () => {
     const bundles = await import('./helpers/uiLanguageBundles');
     bundles.registerAllUiLanguageBundles();
     const brand = () => h.host.querySelector<HTMLElement>('.brand-copy strong')!;
-    expect(brand().textContent).toBe('流畅阅读');
+    expect(brand().textContent).toBe('Nutqo');
     expect(brand().hasAttribute('data-i18n-ignore')).toBe(true);
     for (const language of ['en-US', 'ja-JP', 'ko-KR', 'fr-FR', 'ru-RU', 'es-ES'] as const) {
       h.language.value = language;
       await h.settle();
-      expect(brand().textContent).toBe('FluentRead');
+      expect(brand().textContent).toBe('Nutqo');
       expect(brand().textContent).toBe(h.t('common.brand'));
     }
     h.language.value = 'zh-CN';
     await h.settle();
-    expect(brand().textContent).toBe('流畅阅读');
+    expect(brand().textContent).toBe('Nutqo');
     expect(h.errors).toEqual([]);
   }, 10000);
 });

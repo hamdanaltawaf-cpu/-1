@@ -163,7 +163,7 @@ async function addKey(): Promise<void> {
 .api-key-entry :deep(.el-input) { width: 100% !important; max-width: none !important; min-width: 0; }
 .api-key-entry :deep(.el-input__wrapper) { min-height: var(--fr-service-control-height, 40px); padding-inline: 11px; border-radius: 8px; background: var(--surface, #fff); box-shadow: inset 0 0 0 1px var(--line); }
 .api-key-entry :deep(.el-input__wrapper:hover) { box-shadow: inset 0 0 0 1px var(--line, #e3e7ee); }
-.api-key-entry :deep(.el-input__wrapper.is-focus) { background: var(--surface, #fff); box-shadow: inset 0 0 0 1px var(--brand, #ef4776); }
+.api-key-entry :deep(.el-input__wrapper.is-focus) { background: var(--surface, #fff); box-shadow: inset 0 0 0 1px var(--brand, #3B4FD9); }
 .api-key-entry :deep(.el-input__inner) { font-size: 13px; letter-spacing: .05em; }
 .api-key-entry :deep(.el-input__inner::placeholder) { letter-spacing: 0; }
 .api-key-row-status { min-width: 0; }
@@ -180,7 +180,7 @@ async function addKey(): Promise<void> {
 .api-key-row-actions { display: flex; justify-content: flex-end; gap: 4px; }
 .api-key-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: 0 0 32px; border: 1px solid transparent; border-radius: 8px; padding: 7px; background: transparent; color: var(--muted, #737d90); cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
 .api-key-icon-button:hover:not(:disabled) { background: var(--surface-soft, #f7f8fb); color: var(--ink, #263044); }
-.api-key-icon-button:focus-visible, .api-key-add:focus-visible, .api-key-error-toggle:focus-visible { outline: 2px solid var(--brand, #ef4776); outline-offset: 2px; }
+.api-key-icon-button:focus-visible, .api-key-add:focus-visible, .api-key-error-toggle:focus-visible { outline: 2px solid var(--brand, #3B4FD9); outline-offset: 2px; }
 .api-key-icon-button.is-retry { color: var(--key-error); }
 .api-key-remove:hover:not(:disabled) { color: var(--key-error); }
 .api-key-icon-button:disabled { opacity: .3; cursor: default; }

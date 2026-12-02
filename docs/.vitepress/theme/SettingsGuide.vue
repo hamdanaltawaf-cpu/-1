@@ -206,8 +206,8 @@ const crop = computed(() => {
 .sg-frame {position:relative;display:block;margin:0 12px;overflow:hidden;border:1px solid var(--fr-line);border-radius:9px;background:#fff}
 .sg-frame img {display:block;width:100%;height:auto}
 .sg-zoom {display:block;width:100%;aspect-ratio:1 / .46}
-.sg-ring {fill:#ed3d7322;stroke:#b92252;stroke-width:5;vector-effect:non-scaling-stroke}
-.sg-full-ring {position:absolute;width:28px;height:28px;border:3px solid #b92252;border-radius:50%;background:#ed3d7322;transform:translate(-50%,-50%);pointer-events:none}
+.sg-ring {fill:#FF7A5922;stroke:#3B4FD9;stroke-width:5;vector-effect:non-scaling-stroke}
+.sg-full-ring {position:absolute;width:28px;height:28px;border:3px solid #3B4FD9;border-radius:50%;background:#FF7A5922;transform:translate(-50%,-50%);pointer-events:none}
 .sg-description {display:flex;align-items:center;gap:10px;min-height:64px;margin:0;padding:12px 18px;font-size:13px;line-height:1.65}
 .sg-description p {margin:0}
 .sg-step-number {display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:50%;background:var(--vp-c-brand-soft);color:var(--vp-c-brand-1);font-weight:650}

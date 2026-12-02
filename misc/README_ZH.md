@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="../assets/brand/icon-512.png" alt="流畅阅读" width="96" />
+<img src="../assets/brand/icon-512.png" alt="Nutqo" width="96" />
 
-# 流畅阅读
+# Nutqo
 
 **让语言更近，让世界更大。**
 
@@ -12,21 +12,21 @@
 
 </div>
 
-流畅阅读支持在原网页中对照阅读原文与译文，并提供划词翻译、AI 阅读辅助、图片翻译、文档翻译和视频双语字幕。翻译卡片支持结合上下文解释选中文字并连续追问。
+Nutqo支持在原网页中对照阅读原文与译文，并提供划词翻译、AI 阅读辅助、图片翻译、文档翻译和视频双语字幕。翻译卡片支持结合上下文解释选中文字并连续追问。
 
-我们从 2024 年 1 月开始开发流畅阅读。从那时起，流畅阅读始终保持开源，并免费向用户提供。
+我们从 2024 年 1 月开始开发Nutqo。从那时起，Nutqo始终保持开源，并免费向用户提供。
 
 <div align="center">
 
-[![流畅阅读介绍视频](../docs/public/videos/fluentread-promo-zh-poster.webp)](https://read.thinkstu.com/videos/fluentread-promo-zh.mp4)
+[![Nutqo介绍视频](../docs/public/videos/fluentread-promo-zh-poster.webp)](https://read.thinkstu.com/videos/fluentread-promo-zh.mp4)
 
 [▶ 观看 56 秒介绍视频](https://read.thinkstu.com/videos/fluentread-promo-zh.mp4)
 
-想进一步了解流畅阅读，可以[观看完整官方介绍片（4 分多钟 · B 站）](https://www.bilibili.com/video/BV1qhHJ6uEiF/)。
+想进一步了解Nutqo，可以[观看完整官方介绍片（4 分多钟 · B 站）](https://www.bilibili.com/video/BV1qhHJ6uEiF/)。
 
 </div>
 
-[![流畅阅读网页双语对照效果](../docs/public/screenshots/translation.webp)](../docs/public/screenshots/translation.webp)
+[![Nutqo网页双语对照效果](../docs/public/screenshots/translation.webp)](../docs/public/screenshots/translation.webp)
 
 ## 主要功能
 
@@ -47,16 +47,16 @@
 [Chrome](https://chromewebstore.google.com/detail/djnlaiohfaaifbibleebjggkghlmcpcj) · [Edge](https://microsoftedge.microsoft.com/addons/detail/kakgmllfpjldjhcnkghpplmlbnmcoflp) · [Firefox](https://addons.mozilla.org/zh-CN/firefox/addon/%E6%B5%81%E7%95%85%E9%98%85%E8%AF%BB/) · [油猴脚本](https://greasyfork.org/zh-CN/scripts/482986)
 
 1. 安装扩展并刷新需要翻译的网页。
-2. 打开流畅阅读，选择目标语言。源语言默认为自动检测，也可手动指定。
+2. 打开Nutqo，选择目标语言。源语言默认为自动检测，也可手动指定。
 3. 点击“翻译页面”。划词翻译及其他功能可在设置中开启。
 
 各浏览器商店的版本更新可能存在时间差。油猴脚本提供核心网页翻译能力；完整支持范围见[安装指南](https://read.thinkstu.com/guide/getting-started)。
 
 ## 企业与项目赞助
 
-项目目前主要由个人支持，每月投入数百美元用于项目维护。我们相信，流畅阅读能为世界带来更多美好。
+项目目前主要由个人支持，每月投入数百美元用于项目维护。我们相信，Nutqo能为世界带来更多美好。
 
-感谢 [**哔哩哔哩 Index-Translate**](https://index-translate.bilibili.com/) 成为流畅阅读的首位赞助伙伴。
+感谢 [**哔哩哔哩 Index-Translate**](https://index-translate.bilibili.com/) 成为Nutqo的首位赞助伙伴。
 
 [成为赞助伙伴](https://read.thinkstu.com/guide/support#sponsorship) · [邮件联系](mailto:a1914493943@gmail.com?subject=FluentRead%20sponsorship) · [添加微信](https://read.thinkstu.com/support/wechat-contact.jpg)
 
@@ -79,7 +79,7 @@
 
 ## 支持项目
 
-流畅阅读是一个开源项目，其持续开发离不开社区的慷慨支持。可以通过微信赞赏或 Ko-fi 自愿赞赏。
+Nutqo是一个开源项目，其持续开发离不开社区的慷慨支持。可以通过微信赞赏或 Ko-fi 自愿赞赏。
 
 <table>
 <tr><th>微信赞赏</th><th>Ko-fi · 国际支持</th></tr>
@@ -91,7 +91,7 @@
 
 ## 致谢
 
-流畅阅读的成长离不开开源社区。感谢以下项目及其贡献者的开放与分享：
+Nutqo的成长离不开开源社区。感谢以下项目及其贡献者的开放与分享：
 
 - [陪读蛙](https://github.com/mengxi-ream/read-frog)
 - [简约翻译](https://github.com/fishjar/kiss-translator)
@@ -112,10 +112,10 @@
 </a>
 <!-- contributors:end -->
 
-感谢每一位为流畅阅读做出贡献的朋友，包括许多未能在此一一列出的人；也感谢每一位用户包容这个仍不完美的产品。希望与你们一起，为这个世界带来更多美好。
+感谢每一位为Nutqo做出贡献的朋友，包括许多未能在此一一列出的人；也感谢每一位用户包容这个仍不完美的产品。希望与你们一起，为这个世界带来更多美好。
 
 ## 许可证与隐私
 
-流畅阅读按 [GPL-3.0](../LICENSE) 开源发布，第三方组件的来源与许可见[第三方声明](../public/third-party-notices/)。
+Nutqo按 [GPL-3.0](../LICENSE) 开源发布，第三方组件的来源与许可见[第三方声明](../public/third-party-notices/)。
 
 设置和学习记录默认保存在本机，云端翻译由所选服务处理。Google Drive 配置同步（Chrome 测试功能）可将完整配置（含服务凭据）备份到自己的云盘，不包含单词本、聊天记录和用量统计。权限、加密及删除方式见[隐私政策](https://read.thinkstu.com/guide/privacy)。
