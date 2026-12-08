@@ -157,13 +157,13 @@ const props = defineProps<{
 }>()
 let disposed = false
 const version = process.env.VUE_APP_VERSION
-const websiteUrl = 'https://github.com/hamdanaltawaf-cpu/-1'
+const websiteUrl = 'https://github.com/hamdanaltawaf-cpu/Nutqo'
 const iconUrl = globalThis.__FLUENTREAD_ICON_DATA__ || '/icon/128.png'
 const aboutLinks = [
   {href: websiteUrl, icon: 'globe', label: 'options.aboutWebsite', description: 'options.aboutWebsiteDescription'},
-  {href: 'https://github.com/hamdanaltawaf-cpu/-1/tree/main/docs', icon: 'book', label: 'options.aboutDocs', description: 'options.aboutDocsDescription'},
+  {href: 'https://github.com/hamdanaltawaf-cpu/Nutqo/tree/main/docs', icon: 'book', label: 'options.aboutDocs', description: 'options.aboutDocsDescription'},
   {href: 'https://github.com/Bistutu/FluentRead', icon: 'card', label: 'options.aboutProject', description: 'options.aboutProjectDescription'},
-  {href: 'https://github.com/hamdanaltawaf-cpu/-1/issues', icon: 'info', label: 'options.aboutFeedback', description: 'options.aboutFeedbackDescription'},
+  {href: 'https://github.com/hamdanaltawaf-cpu/Nutqo/issues', icon: 'info', label: 'options.aboutFeedback', description: 'options.aboutFeedbackDescription'},
 ]
 const {t, translateLegacy} = useUiI18n()
 const query = ref('')

@@ -48,11 +48,11 @@
           popper-class="popup-brand-tooltip"
         >
           <template #content>
-            <span class="brand-tooltip-copy"><span>{{ t('common.brand') }} · {{ t('options.aboutWebsite') }}</span><small>github.com/hamdanaltawaf-cpu/-1</small></span>
+            <span class="brand-tooltip-copy"><span>{{ t('common.brand') }} · {{ t('options.aboutWebsite') }}</span><small>github.com/hamdanaltawaf-cpu/Nutqo</small></span>
           </template>
           <a
             class="brand-icon-link"
-            href="https://github.com/hamdanaltawaf-cpu/-1"
+            href="https://github.com/hamdanaltawaf-cpu/Nutqo"
             target="_blank"
             rel="noopener noreferrer"
             :aria-label="t('options.aboutWebsite')"

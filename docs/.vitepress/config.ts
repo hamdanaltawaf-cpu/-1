@@ -139,8 +139,8 @@ export default defineConfig({
   description: `${brandTaglines['zh-CN']} 一款开源的浏览器双语翻译插件。`,
   lang: 'zh-CN',
   appearance: false,
-  base: '/',
-  sitemap: { hostname: 'https://read.thinkstu.com' },
+  base: '/Nutqo/',
+  sitemap: { hostname: 'https://hamdanaltawaf-cpu.github.io/Nutqo' },
   transformHead({ pageData }) {
     if (pageData.relativePath === '404.md') {
       return [['meta', { name: 'robots', content: 'noindex' }]]
@@ -149,7 +149,7 @@ export default defineConfig({
     route = route.replace(/^(en\/)?guide\/$/, '$1docs/')
     route = route.replace(/^(en\/)?writing-assistant$/, '$1guide/writing-assistant')
     route = route.replace(/^(en\/)?guide\/privacy-policy$/, '$1guide/privacy')
-    const canonical = `https://read.thinkstu.com/${route}`
+    const canonical = `https://hamdanaltawaf-cpu.github.io/Nutqo/${route}`
     const opposite = route.startsWith('en/') ? route.slice(3) : `en/${route}`
     return [
       ['link', { rel: 'canonical', href: canonical }],
@@ -162,7 +162,7 @@ export default defineConfig({
         {
           rel: 'alternate',
           hreflang: route.startsWith('en/') ? 'zh-CN' : 'en',
-          href: `https://read.thinkstu.com/${opposite}`,
+          href: `https://hamdanaltawaf-cpu.github.io/Nutqo/${opposite}`,
         },
       ],
       ['meta', { property: 'og:type', content: 'website' }],
@@ -183,7 +183,7 @@ export default defineConfig({
   ],
   head: [
     ['meta', { name: 'theme-color', content: '#3B4FD9' }],
-    ['link', { rel: 'icon', href: '/brand-icon.webp' }],
+    ['link', { rel: 'icon', href: '/Nutqo/brand-icon.webp' }],
   ],
   locales: {
     // GuideLayout provides a stable page-level switch; translated headings have different hashes.
@@ -206,7 +206,7 @@ export default defineConfig({
   themeConfig: {
     logo: '/brand-icon.webp',
     siteTitle: 'Nutqo',
-    socialLinks: [{ icon: 'github', link: 'https://github.com/FluentRead/FluentRead' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/hamdanaltawaf-cpu/Nutqo' }],
     search: {
       provider: 'local',
       options: {
