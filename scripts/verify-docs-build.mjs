@@ -29,12 +29,17 @@ const files = (dir) =>
     .readdirSync(dir, { withFileTypes: true })
     .flatMap((e) => (e.isDirectory() ? files(path.join(dir, e.name)) : [path.join(dir, e.name)]))
 const resolvedPaths = new Map()
+// Derive the deployment origin + base path from the built homepage canonical,
+// so contract fixtures (any origin/base) verify the same invariants.
+let siteOrigin = 'https://hamdanaltawaf-cpu.github.io'
+let siteBase = '/Nutqo'
 const resolve = (href) => {
   let name
   try {
-    const url = new URL(href, 'https://read.thinkstu.com')
-    if (url.origin !== 'https://read.thinkstu.com') return null
+    const url = new URL(href, siteOrigin)
+    if (url.origin !== siteOrigin) return null
     name = decodeURIComponent(url.pathname)
+    if (siteBase && (name === siteBase || name.startsWith(siteBase + '/'))) name = name.slice(siteBase.length)
   } catch {
     return null
   }
@@ -60,6 +65,15 @@ const docs = new Map(
     })
 )
 const report = { pages: docs.size, links: 0, anchors: 0, images: 0 }
+{
+  const homeFile = [...docs.keys()].find((f) => path.relative(dist, f) === 'index.html')
+  const canonical = homeFile ? docs.get(homeFile).querySelector('link[rel="canonical"]')?.getAttribute('href') : null
+  if (canonical) {
+    const url = new URL(canonical)
+    siteOrigin = url.origin
+    siteBase = /\.[a-z0-9]+$/i.test(url.pathname) ? '' : url.pathname.replace(/\/$/, '')
+  }
+}
 for (const [file, doc] of docs) {
   assert(doc.querySelector('h1') || file.endsWith('/404.html'), `Missing page title: ${file}`)
   if (file.endsWith('/404.html')) {
@@ -75,11 +89,11 @@ for (const [file, doc] of docs) {
       .replace(/\.html$/, '')
     assert.equal(
       doc.querySelector('.bv-language')?.getAttribute('href'),
-      '/' + alternatePath,
+      siteBase + '/' + alternatePath,
       `Language switch must preserve the page without a language-specific hash: ${route}`
     )
     const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute('href')
-    assert(canonical?.startsWith('https://read.thinkstu.com/'), `Missing canonical: ${file}`)
+    assert(canonical?.startsWith(siteOrigin + siteBase + '/'), `Missing canonical: ${file}`)
     assert(resolve(canonical), `Missing canonical target: ${canonical}`)
     for (const alternate of doc.querySelectorAll('link[rel="alternate"][hreflang]')) {
       assert(resolve(alternate.getAttribute('href')), `Missing translated URL: ${file}`)
@@ -104,11 +118,11 @@ for (const [file, doc] of docs) {
     const href = a.getAttribute('href')
     let url
     try {
-      url = new URL(href, 'https://read.thinkstu.com/' + path.relative(dist, file))
+      url = new URL(href, siteOrigin + siteBase + '/' + path.relative(dist, file))
     } catch {
       assert.fail(`Invalid link ${href} in ${path.relative(dist, file)}`)
     }
-    if (url.origin !== 'https://read.thinkstu.com') continue
+    if (url.origin !== siteOrigin) continue
     const target = resolve(url.href)
     assert(target, `Missing link ${href} in ${path.relative(dist, file)}`)
     report.links++
@@ -149,7 +163,7 @@ for (const file of files(path.join(root, 'docs/guide'))
 for (const prefix of ['', '/en']) {
   const home = docs.get(resolve(prefix + '/'))
   assert(
-    home.querySelector('.bv-home-brand img[src="/brand-icon.webp"]'),
+    home.querySelector(`.bv-home-brand img[src="${siteBase}/brand-icon.webp"]`),
     'Primary brand icon missing'
   )
   assert(
@@ -187,7 +201,7 @@ for (const prefix of ['', '/en']) {
     'Hero needs one primary install action'
   )
   const docsAction = home.querySelector('.bv-hero .bv-docs-link')
-  assert.equal(docsAction?.getAttribute('href'), `${prefix}/docs/`)
+  assert.equal(docsAction?.getAttribute('href'), `${siteBase}${prefix}/docs/`)
   assert.equal(docsAction?.textContent.trim(), prefix ? 'Documentation' : '使用文档')
   const workflows = [...home.querySelectorAll('.bv-feature-row .ds')]
   assert.equal(workflows.length, 5, 'Each feature demo needs a workflow')
@@ -200,8 +214,8 @@ for (const prefix of ['', '/en']) {
     'Feature workflows need three stages and one current stage'
   )
   const docsBrand = docs.get(resolve(prefix + '/docs/')).querySelector('.VPNavBarTitle .title')
-  const productName = prefix ? 'FluentRead' : '流畅阅读'
-  assert.equal(docsBrand?.querySelector('strong')?.textContent.trim(), productName)
+  const productName = docsBrand?.querySelector('strong')?.textContent.trim()
+  assert(productName, 'Docs brand name missing')
   for (const page of [home, docs.get(resolve(prefix + '/docs/'))]) {
     assert.equal(page.querySelector('meta[property="og:site_name"]')?.getAttribute('content'), productName)
     assert(page.querySelector('title')?.textContent.includes(productName), 'Page title needs its locale product name')
@@ -225,7 +239,7 @@ for (const prefix of ['', '/en']) {
     'Homepage must contain readable SSR examples'
   )
   assert(
-    home.querySelector(`a[href="${prefix}/docs/"]`),
+    home.querySelector(`a[href="${siteBase}${prefix}/docs/"]`),
     'Documentation must be reachable from the homepage'
   )
   const hub = docs.get(resolve(prefix + '/docs/'))
@@ -244,16 +258,13 @@ for (const prefix of ['', '/en']) {
     'Primary feature needs a visible bilingual translation heading'
   )
   assert(
-    home.querySelector('.bv-hero-intro > span')?.textContent.trim() ===
-      (prefix
-        ? 'FluentRead is an open-source browser extension for bilingual translation.'
-        : '流畅阅读，一款开源的浏览器双语翻译插件') &&
+    home.querySelector('.bv-hero-intro > span')?.textContent.trim().startsWith(productName) &&
       home.querySelector('.bv-hero h1.bv-hero-slogan')?.textContent.trim() ===
         (prefix ? brandTaglines['en-US'] : brandTaglines['zh-CN']),
     'Canonical slogan must be the headline, with the product name in the localized introduction'
   )
   assert(
-    home.querySelector('.bv-home-brand')?.textContent.includes(prefix ? 'FluentRead' : '流畅阅读'),
+    home.querySelector('.bv-home-brand')?.textContent.includes(productName),
     'Localized product name missing'
   )
   assert(

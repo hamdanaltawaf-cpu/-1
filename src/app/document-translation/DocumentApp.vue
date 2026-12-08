@@ -453,7 +453,7 @@
     <PdfSourceEditor v-if="sourceEditTarget && parsedDocument === sourceEditTarget.document" :document="sourceEditTarget.document" :page-number="sourceEditTarget.pageNumber" :block-index="sourceEditTarget.blockIndex" :disabled="queueBusy" @apply="applySourceEdit" @restore="restoreSourceEdit" @close="sourceEditTarget = null" />
     <footer v-if="!parsedDocument && !restoring" class="document-footer">
       <span>让语言更近，让世界更大。</span>
-      <a href="https://github.com/hamdanaltawaf-cpu/-1" target="_blank" rel="noreferrer">开源项目 ↗</a>
+      <a href="https://github.com/hamdanaltawaf-cpu/Nutqo" target="_blank" rel="noreferrer">开源项目 ↗</a>
     </footer>
   </div>
 </template>
