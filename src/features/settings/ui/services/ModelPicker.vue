@@ -318,7 +318,7 @@ watch(pickerOpen, (open) => {
 .model-picker-heading strong { font-size: 14px; }
 .model-picker-heading small { margin-top: 2px; color: var(--muted); font-size: 10px; }
 .model-add-button, .model-add-form button {
-  padding: 7px 10px; border: 1px solid #ef4776; border-radius: 9px; color: var(--brand-strong); background: #fff4f7; font-size: 11px; font-weight: 750; cursor: pointer;
+  padding: 7px 10px; border: 1px solid #3B4FD9; border-radius: 9px; color: var(--brand-strong); background: #fff4f7; font-size: 11px; font-weight: 750; cursor: pointer;
 }
 .model-add-button:disabled { border-color: var(--line); color: #9aa2b1; background: #f5f6f8; cursor: not-allowed; }
 .model-limit { margin: -2px 0 9px; color: #8b5b00; font-size: 10px; }
@@ -328,7 +328,7 @@ watch(pickerOpen, (open) => {
 .model-add-form input, .model-picker-search input {
   min-width: 0; height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--surface); outline: none; font-size: 12px;
 }
-.model-add-form input:focus, .model-picker-search input:focus { border-color: #ef4776; box-shadow: 0 0 0 3px rgba(239, 71, 118, .1); }
+.model-add-form input:focus, .model-picker-search input:focus { border-color: #3B4FD9; box-shadow: 0 0 0 3px rgba(59, 79, 217, .1); }
 .model-add-form .plain-button { border-color: transparent; color: #697386; background: transparent; }
 .model-error { margin: 7px 0 0; color: #c52f58; font-size: 10px; }
 .model-picker-search { display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: center; gap: 5px; margin-bottom: 9px; color: var(--muted); }
@@ -347,7 +347,7 @@ watch(pickerOpen, (open) => {
 .model-picker-chip.active .model-picker-option { color: var(--ink); }
 .model-check { color: var(--brand-strong); font-size: 11px; }
 .model-remove-button { width: 28px; padding: 0; border: 0; border-left: 1px solid #efd6dd; color: #a84a62; background: transparent; font-size: 15px; cursor: pointer; }
-.model-remove-button:hover { background: #fff0f4; }
+.model-remove-button:hover { background: #EEF0FA; }
 .model-picker-empty { margin: 18px 0 8px; color: #9299a8; font-size: 11px; text-align: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 :global(:root.dark .model-picker-popper.el-popper),

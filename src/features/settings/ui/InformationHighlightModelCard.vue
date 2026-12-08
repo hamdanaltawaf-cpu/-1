@@ -173,11 +173,11 @@ onUnmounted(() => {mounted = false; readSequence++; commandSequence++; cancelCon
 </script>
 <style scoped>
 .information-highlight-model { display: flex; flex-direction: column; min-width: 0; padding: 15px; border: 1px solid var(--line, #dce3eb); border-radius: 10px; color: var(--ink, #25354b); background: var(--surface-soft, #f6f8fb); }
-.information-highlight-model.is-selected { border-color: var(--brand, #ef4776); }
+.information-highlight-model.is-selected { border-color: var(--brand, #3B4FD9); }
 .highlight-model-heading { display: flex; align-items: flex-start; gap: 10px; }
 .highlight-model-heading.is-selectable { cursor: pointer; }.highlight-model-copy { min-width: 0; display: grid; gap: 4px; }.highlight-model-heading strong { font-size: 13px; }.highlight-model-heading small { color: var(--muted, #637184); font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
-.highlight-model-heading input { width: 16px; height: 16px; margin: 1px 0 0; flex: none; accent-color: var(--brand, #ef4776); cursor: pointer; }.highlight-model-heading input:focus-visible { outline: 2px solid var(--brand, #ef4776); outline-offset: 3px; }.highlight-model-heading input:disabled { cursor: default; }
-.highlight-model-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }.highlight-model-selected { padding: 2px 6px; border-radius: 5px; background: var(--brand-soft, #fff0f4); color: var(--brand-strong, #dc315f); font-size: 10px; font-weight: 500; }
+.highlight-model-heading input { width: 16px; height: 16px; margin: 1px 0 0; flex: none; accent-color: var(--brand, #3B4FD9); cursor: pointer; }.highlight-model-heading input:focus-visible { outline: 2px solid var(--brand, #3B4FD9); outline-offset: 3px; }.highlight-model-heading input:disabled { cursor: default; }
+.highlight-model-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }.highlight-model-selected { padding: 2px 6px; border-radius: 5px; background: var(--brand-soft, #EEF0FA); color: var(--brand-strong, #2E3FB4); font-size: 10px; font-weight: 500; }
 .highlight-model-chip { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 8px; color: var(--brand-strong, #2464b8); background: var(--brand-soft, #edf5ff); font-size: 18px; }
 .highlight-model-status, .highlight-model-notice, .highlight-model-error { margin: 10px 0 0; font-size: 11px; line-height: 1.65; overflow-wrap: anywhere; }
 .highlight-model-status { color: var(--muted, #637184); }.highlight-model-notice { color: var(--ink, #25354b); }.highlight-model-error { color: var(--fr-danger); }

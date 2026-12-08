@@ -9,10 +9,10 @@ defineProps<{ en?: boolean; languageLink: string }>()
       <a
         class="bv-home-brand"
         :href="withBase(en ? '/en/' : '/')"
-        :aria-label="en ? 'FluentRead' : '流畅阅读'"
+        :aria-label="en ? 'Nutqo' : 'Nutqo'"
         ><img :src="withBase('/brand-icon.webp')" width="38" height="38" alt="" />
         <span class="bv-home-brand-text"
-          ><strong :lang="en ? 'en' : 'zh-CN'">{{ en ? 'FluentRead' : '流畅阅读' }}</strong></span
+          ><strong :lang="en ? 'en' : 'zh-CN'">{{ en ? 'Nutqo' : 'Nutqo' }}</strong></span
         ></a
       >
       <div class="bv-home-links">
@@ -21,7 +21,7 @@ defineProps<{ en?: boolean; languageLink: string }>()
         }}</a>
         <a :href="withBase((en ? '/en' : '') + '/docs/')">{{ en ? 'Docs' : '使用文档' }}</a>
         <a
-          href="https://github.com/FluentRead/FluentRead"
+          href="https://github.com/Nutqo/Nutqo"
           aria-label="GitHub"
           target="_blank"
           rel="noopener noreferrer"

@@ -71,7 +71,7 @@ const groups = computed(() => [
 <template>
   <div class="fr-docs">
     <div class="fr-docs-intro">
-      <p class="fr-docs-eyebrow">{{ t('流畅阅读', 'FluentRead') }}</p>
+      <p class="fr-docs-eyebrow">{{ t('Nutqo', 'Nutqo') }}</p>
       <h1>{{ t('使用文档', 'Documentation') }}</h1>
       <p>
         {{

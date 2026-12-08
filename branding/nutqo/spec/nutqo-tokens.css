@@ -1,0 +1,38 @@
+/* Nutqo — نُطقُو design tokens. Light is default; dark follows the system or [data-theme="dark"]. */
+@import url("https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap");
+
+:root{
+  /* brand */
+  --nq-ink:#17203F; --nq-lapis:#3B4FD9; --nq-coral:#FF7A59; --nq-mint:#CFF1E4; --nq-paper:#F6F7FC; --nq-slate:#5B6482;
+  /* semantic (light) */
+  --nq-bg:#F6F7FC; --nq-surface:#FFFFFF; --nq-fg:#17203F; --nq-fg-muted:#5B6482; --nq-line:#DDE1F0;
+  --nq-action:#3B4FD9; --nq-on-action:#FFFFFF;
+  --nq-translation-bg:#FFEDE7; --nq-translation-bar:#FF7A59;   /* translation = coral, only */
+  --nq-saved-bg:#CFF1E4; --nq-saved-fg:#0E5A45;                /* saved / learning = mint */
+  /* status (error = raspberry, never coral; success reuses mint; info reuses action) */
+  --nq-error-fg:#A62440; --nq-error-bg:#FDE8EC; --nq-warn-fg:#7A4B00; --nq-warn-bg:#FFF1D6;
+  /* type */
+  --nq-font-ui:"Readex Pro",system-ui,sans-serif;
+  --nq-font-read:"Noto Naskh Arabic",serif;
+  --nq-fs-xs:12px; --nq-fs-sm:14px; --nq-fs-md:16px; --nq-fs-lg:18px; --nq-fs-xl:22px; --nq-fs-2xl:28px; --nq-fs-3xl:36px;
+  --nq-fs-read:19px; --nq-lh-ui:1.7; --nq-lh-read:2;
+  /* shape & space */
+  --nq-r-sm:10px; --nq-r-md:14px; --nq-r-lg:20px; --nq-r-pill:999px; --nq-icon-radius:26%;
+  --nq-s1:4px; --nq-s2:8px; --nq-s3:12px; --nq-s4:16px; --nq-s5:24px; --nq-s6:32px; --nq-s7:48px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --nq-bg:#0E1430; --nq-surface:#17203F; --nq-fg:#EEF0FA; --nq-fg-muted:#A3ABCB; --nq-line:#2B3566;
+    --nq-action:#7C8CFF; --nq-on-action:#0E1430; --nq-translation-bg:#3A2530;
+    --nq-error-fg:#FF9DB0; --nq-error-bg:#3A1A26; --nq-warn-fg:#F5BC55; --nq-warn-bg:#3A2D12;
+  }
+}
+:root[data-theme="dark"]{
+  --nq-bg:#0E1430; --nq-surface:#17203F; --nq-fg:#EEF0FA; --nq-fg-muted:#A3ABCB; --nq-line:#2B3566;
+  --nq-action:#7C8CFF; --nq-on-action:#0E1430; --nq-translation-bg:#3A2530;
+  --nq-error-fg:#FF9DB0; --nq-error-bg:#3A1A26; --nq-warn-fg:#F5BC55; --nq-warn-bg:#3A2D12;
+}
+/* the translated paragraph (RTL-safe: logical properties) */
+.nq-translation{font-family:var(--nq-font-read);font-size:var(--nq-fs-read);line-height:var(--nq-lh-read);
+  background:var(--nq-translation-bg);border-inline-start:3px solid var(--nq-translation-bar);
+  padding:var(--nq-s1) var(--nq-s3);border-radius:0 var(--nq-r-sm) var(--nq-r-sm) 0}

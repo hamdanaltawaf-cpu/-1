@@ -109,7 +109,7 @@ const words = computed(
         t('查看对比结果', 'Show comparison'),
       ],
       userscript: [
-        t('脚本管理器 → 流畅阅读', 'Script manager → FluentRead'),
+        t('脚本管理器 → Nutqo', 'Script manager → Nutqo'),
         t('查看脚本启用示意', 'Show the enabled script'),
       ],
       email: [
@@ -141,7 +141,7 @@ const workflows = computed<Record<string, string[]>>(() => ({
   ],
   userscript: [
     t('安装脚本管理器', 'Install a manager'),
-    t('安装流畅阅读', 'Install FluentRead'),
+    t('安装Nutqo', 'Install Nutqo'),
     t('启用脚本', 'Enable the script'),
   ],
   email: [t('打开邮件', 'Open an email'), t('翻译正文', 'Translate'), t('对照阅读', 'Read both')],
@@ -308,7 +308,7 @@ const activeStage = computed(() => (step.value === 0 ? 0 : step.value < 3 ? 1 : 
                 : t('脚本管理器', 'Script manager')
             }}
           </span>
-          <b>{{ kind === 'settings' ? t('⌕ 目标语言', '⌕ Target language') : t('流畅阅读', 'FluentRead') }}</b>
+          <b>{{ kind === 'settings' ? t('⌕ 目标语言', '⌕ Target language') : t('Nutqo', 'Nutqo') }}</b>
           <div class="gv-rule-row">
             <span>
               {{
@@ -461,7 +461,7 @@ const activeStage = computed(() => (step.value === 0 ? 0 : step.value < 3 ? 1 : 
             {{ t('Every language opens a new door.', '每一种语言都打开一扇新的门。') }}
           </blockquote>
           <p>{{ t('每一种语言都打开一扇新的门。', 'Every language opens a new door.') }}</p>
-          <small>{{ t('流畅阅读', 'FluentRead') }} / example.com</small>
+          <small>{{ t('Nutqo', 'Nutqo') }} / example.com</small>
         </div>
         <div v-else class="gv-sentence">
           <span>{{ t('你选中的好句子', 'Your selected sentence') }}</span>

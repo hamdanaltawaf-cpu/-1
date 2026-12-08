@@ -97,7 +97,7 @@ onBeforeUnmount(() => {
   <div v-if="showBilibili && !en" class="bv-promo-video bv-promo-embed">
     <iframe
       src="https://player.bilibili.com/player.html?bvid=BV1VLHE6hEnB&p=1&autoplay=1&muted=1&danmaku=0&poster=1"
-      title="流畅阅读 56 秒介绍视频（哔哩哔哩）"
+      title="Nutqo 56 秒介绍视频（哔哩哔哩）"
       loading="lazy"
       allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
       allowfullscreen
@@ -113,7 +113,7 @@ onBeforeUnmount(() => {
     width="1920"
     height="1080"
     :poster="withBase(`/videos/fluentread-promo-${en ? 'en' : 'zh'}-poster.webp`)"
-    :aria-label="en ? 'FluentRead 56-second introduction video' : '流畅阅读 56 秒介绍视频'"
+    :aria-label="en ? 'Nutqo 56-second introduction video' : 'Nutqo 56 秒介绍视频'"
     @play="startLoading"
     @canplay="markReady"
     @error="useBilibili"

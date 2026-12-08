@@ -26,7 +26,7 @@ const numbers = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨']
   gap: 5px;
   width: max-content;
   max-width: 185px;
-  color: #b92252;
+  color: #3B4FD9;
   font: 550 11px/1.5 var(--vp-font-family-base);
   text-align: left;
   pointer-events: none;

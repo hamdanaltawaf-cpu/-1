@@ -79,7 +79,7 @@ function resetAppearance(): void {Object.assign(appearance.value, DEFAULT_VIDEO_
 .learning-preview-card header strong { display:flex; align-items:center; gap:6px; min-width:0; font-weight:600; }
 .learning-preview-card header strong span { min-width:0; overflow-wrap:anywhere; }
 .learning-preview-header-actions { flex:none; }
-.learning-preview-card header i { width:6px; height:6px; flex:none; border-radius:50%; background:#ef4776; }
+.learning-preview-card header i { width:6px; height:6px; flex:none; border-radius:50%; background:#3B4FD9; }
 .learning-preview-card header > span,.learning-preview-meta { color:#b5b5bd; font-size:.85em; }
 .learning-preview-header-actions,.learning-preview-header-tools { display:flex; align-items:center; gap:2px; }
 .learning-preview-header-actions span > :is(span,b) { display:inline-flex; align-items:center; justify-content:center; width:16px; min-width:16px; height:22px; font-size:12px; font-weight:400; }
@@ -90,13 +90,13 @@ function resetAppearance(): void {Object.assign(appearance.value, DEFAULT_VIDEO_
 .learning-preview-original { font-size:var(--fluent-read-video-learning-original-font-size); font-weight:550; }
 .learning-preview-translation { color:#d5d5db; font-size:var(--fluent-read-video-learning-font-size); }
 .learning-preview-replay { display:grid; grid-template-columns:24px minmax(0,1fr) 24px; align-items:center; gap:6px; text-align:center; }
-.learning-preview-replay strong { padding:5px; border:1px solid rgba(239,71,118,.3); border-radius:7px; color:#ffb3c6; background:rgba(239,71,118,.17); font-size:.9em; }
+.learning-preview-replay strong { padding:5px; border:1px solid rgba(59,79,217,.3); border-radius:7px; color:#ffb3c6; background:rgba(59,79,217,.17); font-size:.9em; }
 .learning-preview-assistance { display:flex; align-items:center; justify-content:space-between; gap:2px; padding:3px; border-radius:7px; color:#c4c4cb; background:rgba(0,0,0,.2); font-size:.8em; }
 .learning-preview-assistance span { padding:3px 6px; }
 .learning-preview-assistance .selected { border-radius:5px; background:rgba(255,255,255,.12); }
 .learning-preview-card footer { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; align-items:center; padding:8px var(--fluent-read-video-learning-padding); border-top:1px solid rgba(255,255,255,.1); text-align:center; font-size:.85em; }
 .learning-preview-card footer span,.learning-preview-card footer strong { padding:5px 2px; border:1px solid rgba(255,255,255,.15); border-radius:6px; }
-.learning-preview-card footer strong { border-color:#ef4776; color:#fff; background:#ef4776; font-weight:550; }
+.learning-preview-card footer strong { border-color:#3B4FD9; color:#fff; background:#3B4FD9; font-weight:550; }
 .learning-appearance-hint { margin:10px 0 0; color:var(--muted); font-size:11px; line-height:1.5; }
 .learning-appearance-controls { display:grid; gap:18px; }
 .learning-appearance-controls :deep(.settings-item) { padding:0; border:0; }

@@ -188,7 +188,7 @@ watch(() => [active.value, props.context, props.config], () => closeDialog(), {f
 .custom-provider-form > label > span { font-size: 12px; font-weight: 600; }
 .custom-provider-form > label > span small, .custom-provider-form > label > small { color: var(--muted, #8b93a4); font-size: 11px; font-weight: 400; line-height: 1.6; }
 .custom-provider-form input:not([type="radio"]) { box-sizing: border-box; width: 100%; min-height: 38px; padding: 8px 10px; border: 1px solid var(--line, #dfe3eb); border-radius: 8px; color: inherit; background: var(--surface, #fff); font: inherit; font-size: 13px; }
-.custom-provider-form input:focus-visible { outline: 2px solid var(--brand, #ef4776); outline-offset: 1px; }
+.custom-provider-form input:focus-visible { outline: 2px solid var(--brand, #3B4FD9); outline-offset: 1px; }
 .custom-provider-form input[aria-invalid='true'] { border-color: var(--el-color-danger, #d9345e); }
 .custom-provider-form .field-error { color: var(--el-color-danger, #c52f58); }
 .custom-service-types { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; padding: 3px; width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); }
@@ -196,14 +196,14 @@ watch(() => [active.value, props.context, props.config], () => closeDialog(), {f
 .custom-service-types button[aria-pressed='true'] { color: var(--brand-strong); background: var(--surface); box-shadow: 0 2px 6px rgba(31, 40, 61, .08); }
 .restore-service-options { display: grid; gap: 2px; max-height: 240px; overflow-y: auto; overscroll-behavior: contain; }
 .restore-service-option { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 8px; border-radius: 7px; cursor: pointer; overflow-wrap: anywhere; }
-.restore-service-option input { flex: none; accent-color: var(--brand, #ef4776); }
+.restore-service-option input { flex: none; accent-color: var(--brand, #3B4FD9); }
 .restore-service-option:hover, .restore-service-option:focus-within { background: var(--surface-soft); }
 .restore-service-empty { margin: 0; color: var(--muted); font-size: 13px; }
 .custom-provider-form footer { display: flex; justify-content: flex-end; gap: 9px; padding-top: 2px; }
 .custom-provider-form footer button { min-height: 36px; padding: 7px 14px; border-radius: 8px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
 .secondary-button { border: 1px solid var(--line); color: var(--muted); background: var(--surface); }
 .primary-button:disabled { opacity: .55; cursor: default; }
-.primary-button { border: 1px solid var(--brand, #ef4776); color: #fff; background: var(--brand, #ef4776); }
+.primary-button { border: 1px solid var(--brand, #3B4FD9); color: #fff; background: var(--brand, #3B4FD9); }
 
 /* 专属选择器在 Element Plus 的 portal 中同样有效；整窗滚动，极短横屏不为固定页头或页脚预占编辑高度。 */
 @media (max-width: 700px), (any-pointer: coarse) {

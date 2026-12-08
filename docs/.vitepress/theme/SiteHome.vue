@@ -68,8 +68,8 @@ const faqs = [
   [
     t('免费开源', 'Free and open source'),
     t(
-      '流畅阅读是一款免费的开源插件，安装后即可使用，无需注册流畅阅读账户。内置免费翻译服务可直接使用；连接其他服务时，账户、费用与额度以相应服务商的要求为准。',
-      'FluentRead is free and open source, and you do not need a FluentRead account. Built-in free translation services are ready to use; other providers may require an account and apply their own fees and usage limits.'
+      'Nutqo是一款免费的开源插件，安装后即可使用，无需注册Nutqo账户。内置免费翻译服务可直接使用；连接其他服务时，账户、费用与额度以相应服务商的要求为准。',
+      'Nutqo is free and open source, and you do not need a Nutqo account. Built-in free translation services are ready to use; other providers may require an account and apply their own fees and usage limits.'
     ),
     '/config/translation-engines',
     t('选择翻译服务', 'Choose a provider'),
@@ -127,7 +127,7 @@ const faqs = [
         </h1>
         <p class="bv-hero-intro">
           <span
-            ><span class="bv-hero-name">{{ t('流畅阅读', 'FluentRead') }}</span
+            ><span class="bv-hero-name">{{ t('Nutqo', 'Nutqo') }}</span
             >{{
               t(
                 '，一款开源的浏览器双语翻译插件',
@@ -211,11 +211,11 @@ const faqs = [
     <section id="sponsors" class="bv-section bv-sponsors" aria-labelledby="bv-sponsors-title">
       <div>
         <span class="bv-section-number">{{ t('企业与项目赞助', 'SPONSOR FLUENTREAD') }}</span>
-        <h2 id="bv-sponsors-title">{{ t('支持开源，与流畅阅读同行', 'Support open source with FluentRead') }}</h2>
+        <h2 id="bv-sponsors-title">{{ t('支持开源，与Nutqo同行', 'Support open source with Nutqo') }}</h2>
         <p>{{
           t(
-            '项目目前主要由个人支持，每月投入数百美元用于项目维护。我们相信，流畅阅读能为世界带来更多美好。',
-            'The project is currently funded mainly out of pocket, with a few hundred US dollars spent each month on maintenance. We believe FluentRead can make the world a little better.'
+            '项目目前主要由个人支持，每月投入数百美元用于项目维护。我们相信，Nutqo能为世界带来更多美好。',
+            'The project is currently funded mainly out of pocket, with a few hundred US dollars spent each month on maintenance. We believe Nutqo can make the world a little better.'
           )
         }}</p>
       </div>
@@ -269,12 +269,12 @@ const faqs = [
           height="32"
           alt=""
           loading="lazy"
-        /><strong>{{ t('流畅阅读', 'FluentRead') }}</strong>
+        /><strong>{{ t('Nutqo', 'Nutqo') }}</strong>
       </div>
       <div>
         <a :href="link('/docs/')">{{ t('使用指南', 'User guide') }}</a
         ><a :href="link('/guide/privacy')">{{ t('隐私政策', 'Privacy policy') }}</a
-        ><a href="https://github.com/FluentRead/FluentRead">GitHub</a
+        ><a href="https://github.com/Nutqo/Nutqo">GitHub</a
         ><a :href="link('/guide/support')">{{
           t('支持项目', 'Support the project')
         }}</a>

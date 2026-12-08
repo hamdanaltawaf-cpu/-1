@@ -258,10 +258,10 @@ function removeDomain(domain: string) {
   align-items: center;
   min-height: 28px;
   padding: 0 10px;
-  border: 1px solid rgba(239, 71, 118, .2);
+  border: 1px solid rgba(59, 79, 217, .2);
   border-radius: 999px;
-  color: var(--brand-strong, #dc315f);
-  background: var(--brand-soft, #fff0f4);
+  color: var(--brand-strong, #2E3FB4);
+  background: var(--brand-soft, #EEF0FA);
   font-size: 10px;
   font-weight: 750;
 }
@@ -295,8 +295,8 @@ function removeDomain(domain: string) {
 }
 
 .site-rules-input-wrap input:focus {
-  border-color: var(--brand, #ef4776);
-  box-shadow: 0 0 0 4px rgba(239, 71, 118, .1);
+  border-color: var(--brand, #3B4FD9);
+  box-shadow: 0 0 0 4px rgba(59, 79, 217, .1);
 }
 
 .site-rules-input-wrap input[aria-invalid="true"] {
@@ -320,12 +320,12 @@ function removeDomain(domain: string) {
   padding: 0 15px;
   border: 0;
   color: #fff;
-  background: var(--brand, #ef4776);
+  background: var(--brand, #3B4FD9);
   box-shadow: none;
 }
 
 .site-rules-add:hover {
-  background: var(--brand-strong, #dc315f);
+  background: var(--brand-strong, #2E3FB4);
 }
 
 .site-rules-feedback {
@@ -372,8 +372,8 @@ function removeDomain(domain: string) {
   width: 36px;
   height: 36px;
   border-radius: 11px;
-  color: var(--brand-strong, #dc315f);
-  background: var(--brand-soft, #fff0f4);
+  color: var(--brand-strong, #2E3FB4);
+  background: var(--brand-soft, #EEF0FA);
   font-size: 13px;
   font-weight: 800;
 }
@@ -402,14 +402,14 @@ function removeDomain(domain: string) {
   min-height: 32px;
   padding: 0 11px;
   border: 1px solid var(--line, #e5e8ef);
-  color: var(--brand-strong, #dc315f);
+  color: var(--brand-strong, #2E3FB4);
   background: transparent;
   font-size: 10px;
 }
 
 .site-rule-remove:hover {
-  border-color: rgba(239, 71, 118, .35);
-  background: var(--brand-soft, #fff0f4);
+  border-color: rgba(59, 79, 217, .35);
+  background: var(--brand-soft, #EEF0FA);
 }
 
 .site-rules-empty {
@@ -429,7 +429,7 @@ function removeDomain(domain: string) {
 
 .site-rules-empty > span {
   grid-row: 1 / span 2;
-  color: var(--brand-strong, #dc315f);
+  color: var(--brand-strong, #2E3FB4);
   font-size: 21px;
 }
 
@@ -466,7 +466,7 @@ function removeDomain(domain: string) {
 
 :root.dark .site-rules-editor {
   --brand-strong: #ff7aa2;
-  --brand-soft: rgba(239, 71, 118, .16);
+  --brand-soft: rgba(59, 79, 217, .16);
   --ink: #f4f5f8;
   --muted: #b7bdc9;
   --line: #3b3f49;
@@ -475,7 +475,7 @@ function removeDomain(domain: string) {
 }
 
 :root.dark .site-rules-input-wrap input:focus {
-  border-color: #ef4776;
+  border-color: #3B4FD9;
   background: #1d2027;
 }
 

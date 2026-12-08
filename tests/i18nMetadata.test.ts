@@ -43,7 +43,7 @@ describe('localized installation and publication descriptions', () => {
 
     it('keeps userscript installation identity while providing localized functional descriptions', () => {
         const metadata = createUserscriptMetadata({version: '2.0.2'});
-        expect(metadata).toContain('// @name         FluentRead-流畅阅读\n');
+        expect(metadata).toContain('// @name         Nutqo\n');
         expect(metadata).toContain('// @namespace    https://fr.unmeta.cn/\n');
         expect(metadata).toContain(`// @description  ${productDescriptions['en-US']}\n`);
         expect(metadata).toContain(`// @description:zh ${productDescriptions['zh-CN']}\n`);

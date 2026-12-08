@@ -2,9 +2,9 @@
 :root,
 .dark {
   color-scheme: light;
-  --vp-c-brand-1: #b92252;
-  --vp-c-brand-2: #ca315f;
-  --vp-c-brand-3: #bc2854;
+  --vp-c-brand-1: #3B4FD9;
+  --vp-c-brand-2: #2E3FB4;
+  --vp-c-brand-3: #3B4FD9;
   --vp-c-brand-soft: transparent;
   --vp-c-bg: #fff;
   --vp-c-bg-alt: #fff;
@@ -20,10 +20,10 @@
   --vp-custom-block-warning-bg: #fff;
   --vp-custom-block-danger-bg: #fff;
   --vp-custom-block-details-bg: #fff;
-  --fr-ink: #26232c;
-  --fr-muted: #6b6872;
+  --fr-ink: #17203F;
+  --fr-muted: #5B6482;
   --fr-surface: #fff;
-  --fr-line: #e7e7eb;
+  --fr-line: #DDE1F0;
   --fr-paper: #fff;
   --bv-warm: #fff;
   --product-muted: var(--fr-muted);
@@ -713,7 +713,7 @@
   display: block;
   width: 35%;
   height: 100%;
-  background: #eb6393;
+  background: #FF7A59; /* Nutqo coral: translation demo accent */
 }
 .gv-editor {
   background: var(--fr-paper);

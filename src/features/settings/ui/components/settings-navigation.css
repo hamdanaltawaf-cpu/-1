@@ -34,5 +34,5 @@
 }
 .settings-subnavigation > button:hover { color: var(--ink, #172033); background: var(--surface-soft, #f5f6fa); }
 .settings-subnavigation > button[aria-current] { color: var(--brand-strong, #d63260); background: var(--brand-soft, #fff0f5); font-weight: 650; }
-.settings-subnavigation > button:focus-visible { outline: 2px solid var(--brand, #ef4776); outline-offset: -2px; border-radius: 8px; box-shadow: none; }
+.settings-subnavigation > button:focus-visible { outline: 2px solid var(--brand, #3B4FD9); outline-offset: -2px; border-radius: 8px; box-shadow: none; }
 .settings-subnavigation > button:disabled { cursor: default; opacity: .6; }

@@ -6,14 +6,14 @@
  */
 /* 跨扩展页面共享的视觉语义。旧变量名保留为别名，迁移不改变现有主题表现。 */
 :root {
-  --fr-color-brand: #ef4776;
-  --fr-color-brand-strong: #dc315f;
-  --fr-color-brand-soft: #fff0f4;
-  --fr-color-ink: #172033;
-  --fr-color-muted: #737c8f;
-  --fr-color-line: #e5e8ef;
+  --fr-color-brand: #3B4FD9;
+  --fr-color-brand-strong: #2E3FB4;
+  --fr-color-brand-soft: #EEF0FA;
+  --fr-color-ink: #17203F;
+  --fr-color-muted: #5B6482;
+  --fr-color-line: #DDE1F0;
   --fr-color-surface: #fff;
-  --fr-color-surface-soft: #f7f8fb;
+  --fr-color-surface-soft: #F6F7FC;
   --fr-menu-radius: 14px;
   --fr-menu-shadow: 0 8px 28px rgba(27, 36, 57, .12), 0 2px 6px rgba(27, 36, 57, .04);
 
@@ -64,14 +64,14 @@
 
 /* 反馈色用于状态与提示，不把成功、警告或错误混作品牌强调。 */
 :root {
-  --fr-success: #267260;
-  --fr-success-soft: #eaf8f4;
-  --fr-warning: #94651c;
-  --fr-warning-soft: #fff5df;
-  --fr-danger: #b1435e;
-  --fr-danger-soft: #fff0f3;
-  --fr-info: #306ba3;
-  --fr-info-soft: #eaf3ff;
+  --fr-success: #0E5A45;
+  --fr-success-soft: #CFF1E4;
+  --fr-warning: #7A4B00;
+  --fr-warning-soft: #FFF1D6;
+  --fr-danger: #A62440;
+  --fr-danger-soft: #FDE8EC;
+  --fr-info: #3B4FD9;
+  --fr-info-soft: #EEF0FA;
 }
 :root.dark,
 :root[data-interface-skin="xuanqing"],

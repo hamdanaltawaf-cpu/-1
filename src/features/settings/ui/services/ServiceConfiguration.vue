@@ -1392,7 +1392,7 @@ watch(serviceActionOpen, open => {if (!open) pendingServiceAction.value = null},
 .service-connection-section :deep(.el-input__wrapper), .service-connection-section :deep(.el-select:not(.fluentread-select) .el-select__wrapper) { min-height: var(--fr-service-control-height, 40px); padding: 0 11px; border-radius: 8px; background: var(--surface, #fff); border-color: var(--line); }
 .service-connection-section :deep(.el-input__inner), .service-connection-section :deep(.el-select__selected-item) { font-size: 13px; }
 .service-connection-section :deep(.el-textarea__inner) { border-radius: 8px; background: var(--surface); font-size: 13px; padding: 10px 12px; }
-.service-connection-section :deep(.el-switch) { --el-switch-on-color: var(--brand, #ef4776); }
+.service-connection-section :deep(.el-switch) { --el-switch-on-color: var(--brand, #3B4FD9); }
 .provider-field-help, .custom-headers-help { display: block; align-self: stretch; margin: 7px 0 0; }
 .provider-field-help code { font-size: 11px; }
 .credential-control { display: grid; justify-items: end; gap: 8px; }
@@ -1435,7 +1435,7 @@ watch(serviceActionOpen, open => {if (!open) pendingServiceAction.value = null},
 .connection-card > :deep(.api-key-list:first-child) { border-top: 0; }
 .connection-card > .configuration-scope { padding: 14px 0 6px; }
 .connection-test-inline { display: flex; align-items: center; justify-content: flex-start; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
-.connection-test-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; max-width: 100%; min-height: 36px; padding: 7px 12px; border: 1px solid var(--brand-border, #f3c0ce); border-radius: 8px; color: var(--brand-strong, #bd2853); background: var(--brand-soft, #fff0f4); font-size: 12px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; cursor: pointer; }
+.connection-test-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; max-width: 100%; min-height: 36px; padding: 7px 12px; border: 1px solid var(--brand-border, #f3c0ce); border-radius: 8px; color: var(--brand-strong, #bd2853); background: var(--brand-soft, #EEF0FA); font-size: 12px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; cursor: pointer; }
 .connection-test-button:hover:not(:disabled) { border-color: var(--brand); }
 .connection-test-button:disabled { cursor: wait; opacity: .65; }
 .connection-action-icon { flex: none; }

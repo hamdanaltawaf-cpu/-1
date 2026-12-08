@@ -61,8 +61,8 @@
 
 /* 品牌粉以 tokens.css 的 --fr-color-brand 为源色；正文随父级文字深浅调整，不以准确源色替代可读性。 */
 .fluent-read-bilingual-content.fluent-display-text-brand {
-    color: #ad3158;
-    color: color-mix(in srgb, #ef4776 60%, var(--fluent-read-translation-inherited-color));
+    color: #2E3FB4;
+    color: color-mix(in srgb, #3B4FD9 60%, var(--fluent-read-translation-inherited-color));
 }
 
 .fluent-read-bilingual-content.fluent-display-text-berry {

@@ -1,0 +1,96 @@
+{
+  "name": "Nutqo — نُطقُو",
+  "color": {
+    "ink": "#17203F",
+    "lapis": "#3B4FD9",
+    "coral": "#FF7A59",
+    "mint": "#CFF1E4",
+    "paper": "#F6F7FC",
+    "slate": "#5B6482",
+    "light": {
+      "bg": "#F6F7FC",
+      "surface": "#FFFFFF",
+      "fg": "#17203F",
+      "fgMuted": "#5B6482",
+      "line": "#DDE1F0",
+      "action": "#3B4FD9",
+      "onAction": "#FFFFFF",
+      "translationBg": "#FFEDE7",
+      "savedBg": "#CFF1E4",
+      "savedFg": "#0E5A45",
+      "errorFg": "#A62440",
+      "errorBg": "#FDE8EC",
+      "warnFg": "#7A4B00",
+      "warnBg": "#FFF1D6"
+    },
+    "dark": {
+      "bg": "#0E1430",
+      "surface": "#17203F",
+      "fg": "#EEF0FA",
+      "fgMuted": "#A3ABCB",
+      "line": "#2B3566",
+      "action": "#7C8CFF",
+      "onAction": "#0E1430",
+      "translationBg": "#3A2530",
+      "savedBg": "#CFF1E4",
+      "savedFg": "#0E5A45",
+      "errorFg": "#FF9DB0",
+      "errorBg": "#3A1A26",
+      "warnFg": "#F5BC55",
+      "warnBg": "#3A2D12"
+    }
+  },
+  "font": {
+    "ui": "Readex Pro",
+    "reading": "Noto Naskh Arabic",
+    "weights": {
+      "ui": [
+        300,
+        400,
+        500,
+        700
+      ],
+      "reading": [
+        400,
+        600
+      ]
+    }
+  },
+  "fontSize": {
+    "xs": 12,
+    "sm": 14,
+    "md": 16,
+    "lg": 18,
+    "xl": 22,
+    "2xl": 28,
+    "3xl": 36,
+    "reading": 19
+  },
+  "radius": {
+    "sm": 10,
+    "md": 14,
+    "lg": 20,
+    "pill": 999,
+    "iconPercent": 26
+  },
+  "space": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48
+  ],
+  "icon": {
+    "extensionSizes": [
+      16,
+      32,
+      48,
+      96,
+      128
+    ],
+    "storeSize": 512,
+    "minSize": 16
+  }
+}

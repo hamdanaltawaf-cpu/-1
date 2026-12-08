@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nutqo — نُطقُو | الإعدادات وترجمة المستندات</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17203F;--lapis:#3B4FD9;--coral:#FF7A59;--mint:#CFF1E4;--mintfg:#0E5A45;--bg:#F6F7FC;--fg:#17203F;--card:#fff;--line:#DDE1F0;--tint:#FFEDE7;--slate:#5B6482;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1430;--fg:#EEF0FA;--card:#17203F;--line:#2B3566;--tint:#3A2530;--slate:#A3ABCB}}
+:root[data-theme="dark"]{--bg:#0E1430;--fg:#EEF0FA;--card:#17203F;--line:#2B3566;--tint:#3A2530;--slate:#A3ABCB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Readex Pro",system-ui,sans-serif;line-height:1.7}
+main{max-width:1100px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:20px;margin:48px 0 14px}h3{font-size:16px;margin:0 0 4px}
+p{margin:0;color:var(--slate);font-size:14px}
+.win{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 24px 48px rgba(23,32,63,.1)}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);font-weight:700}
+.set{display:grid;grid-template-columns:200px 1fr;min-height:480px}
+nav{border-inline-end:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+nav a{padding:9px 12px;border-radius:10px;font-size:14px;color:var(--slate)}
+nav a.on{background:var(--lapis);color:#fff;font-weight:500}
+.pane{padding:22px;display:flex;flex-direction:column;gap:18px}
+.grp{border:1px solid var(--line);border-radius:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.row:last-child{border:0}
+.sel{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 14px;font-size:14px;min-width:120px;text-align:center}
+.tg{flex:none;width:36px;height:21px;border-radius:99px;background:var(--lapis);position:relative}
+.tg::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:15px;height:15px;border-radius:50%;background:#fff}
+.tg.off{background:var(--line)}.tg.off::after{inset-inline-start:18px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.svc div{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
+.svc div.on{border:2px solid var(--lapis);background:color-mix(in srgb,var(--lapis) 8%,transparent)}
+.svc small{display:block;color:var(--slate);font-size:12px}
+.seg{display:inline-flex;background:var(--bg);border-radius:10px;padding:3px}
+.seg span{padding:5px 14px;border-radius:8px;font-size:13px}.seg .on{background:var(--lapis);color:#fff}
+.chip{display:inline-block;background:var(--mint);color:var(--mintfg);border-radius:99px;padding:1px 11px;font-size:12px}
+.btn{background:var(--lapis);color:#fff;border-radius:10px;padding:7px 16px;font-size:13px;font-weight:500;white-space:nowrap}
+.btn.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.prog{height:5px;background:var(--line);flex:1;border-radius:9px;overflow:hidden;min-width:60px}
+.prog i{display:block;width:62%;height:100%;background:var(--lapis);margin-inline-start:0}
+.doc{display:grid;grid-template-columns:1fr 1fr;min-height:360px}
+.doc>div{padding:22px}
+.doc>div+div{border-inline-start:1px solid var(--line)}
+.en{direction:ltr;text-align:left;font-size:15px;line-height:1.9;margin:0 0 16px;color:var(--fg)}
+.ar{font-family:"Noto Naskh Arabic",serif;font-size:19px;line-height:2;margin:0 0 14px;color:var(--fg)}
+.ar.edit{background:var(--tint);border-inline-start:3px solid var(--coral);padding:4px 12px;border-radius:0 8px 8px 0}
+.lab{font-size:12px;color:var(--slate);margin-bottom:10px;display:block}
+@media(max-width:700px){.set,.doc{grid-template-columns:1fr}nav{flex-direction:row;overflow-x:auto;border:0;border-bottom:1px solid var(--line)}nav a{white-space:nowrap}.doc>div+div{border:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="#3B4FD9"/><path d="M22 52C24 82 78 84 78 28" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/><circle cx="46" cy="28" r="9" fill="#FF7A59"/></symbol></svg>
+<main>
+<h1>الإعدادات وترجمة المستندات</h1>
+<p>الأزرق للأدوات والنص الأصلي، والمرجاني للترجمة فقط، والنعناع للمحفوظ.</p>
+
+<h2>صفحة الإعدادات</h2>
+<div class="win">
+<div class="bar"><svg width="26" height="26"><use href="#m"/></svg>نُطقُو · الإعدادات</div>
+<div class="set">
+<nav><a>عام</a><a class="on">خدمات الترجمة</a><a>المسرد</a><a>الاختصارات</a><a>مركز التعلّم</a><a>النسخ الاحتياطي</a></nav>
+<div class="pane">
+<div><h3>خدمة الترجمة</h3><p>اختر الخدمة التي تترجم بها الصفحات والتحديد.</p></div>
+<div class="svc">
+<div><b>مجانية</b><small>بلا إعداد</small></div>
+<div><b>DeepL</b><small>مفتاح API</small></div>
+<div class="on"><b>الذكاء الاصطناعي</b><small>مزوّد مضبوط</small></div>
+<div><b>Ollama</b><small>نموذج محلي</small></div>
+</div>
+<div class="grp">
+<div class="row"><span>اللغة المستهدفة</span><span class="sel">العربية</span></div>
+<div class="row"><span>نمط الترجمة</span><span class="seg"><span>حرفي</span><span class="on">متوازن</span><span>سلس</span></span></div>
+<div class="row"><span>عرض الترجمة تحت النص الأصلي</span><i class="tg"></i></div>
+<div class="row"><span>الترجمة عند التمرير فوق النص</span><i class="tg off"></i></div>
+</div>
+<div style="display:flex;gap:10px"><span class="btn">احفظ التغييرات</span><span class="btn alt">استعد الافتراضي</span></div>
+</div>
+</div>
+</div>
+
+<h2>صفحة ترجمة المستندات</h2>
+<div class="win">
+<div class="bar" style="font-weight:500"><svg width="26" height="26"><use href="#m"/></svg><b>deep-reading.pdf</b><span class="chip">PDF</span><span class="prog"><i></i></span><span style="font-size:13px;color:var(--slate)">62%</span></div>
+<div class="doc">
+<div><span class="lab">النص الأصلي · English</span>
+<p class="en">Reading in a second language is slower at first, but every sentence you finish makes the next one easier.</p>
+<p class="en">Keep the original beside the translation so the meaning stays attached to its words.</p></div>
+<div><span class="lab">الترجمة · العربية</span>
+<p class="ar">القراءة بلغة ثانية أبطأ في البداية، لكن كل جملة تنهيها تجعل التي بعدها أسهل.</p>
+<p class="ar edit">احتفظ بالنص الأصلي بجانب الترجمة ليبقى المعنى مرتبطًا بكلماته.</p></div>
+</div>
+<div class="bar" style="border-top:1px solid var(--line);border-bottom:0;justify-content:space-between;flex-wrap:wrap">
+<span style="font-size:13px;font-weight:400;color:var(--slate)">عُدّلت فقرة واحدة</span>
+<span style="display:flex;gap:8px;flex-wrap:wrap"><span class="btn alt">صدّر ePub</span><span class="btn alt">صدّر PDF</span><span class="btn">صدّر DOCX</span></span>
+</div>
+</div>
+</main>
+</body>
+</html>
