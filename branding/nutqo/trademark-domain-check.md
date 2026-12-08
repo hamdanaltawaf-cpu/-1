@@ -41,3 +41,23 @@ Availability can change at any time; prices are registrar indications only.
 No collision was found in this screen and the key domains are free, so there
 is no blocker to proceeding — but treat the name as **unregistered** until
 SAIP/USPTO filings are actually submitted.
+
+## Free launch path (student budget: $0)
+
+Chosen 2026-12-08: launch entirely on free tiers; spend only after revenue.
+
+- **Domains ($14+/yr) — skip for now.** Use the free GitHub Pages address
+  `hamdanaltawaf-cpu.github.io` (repo Pages site) for the landing page,
+  privacy policy and support pages. Buy `nutqo.com` later and redirect.
+- **Store fees:** Firefox AMO listing is **free** — publish there first.
+  Greasy Fork userscript distribution is **free**. Chrome Web Store needs a
+  one-time $5 developer fee — defer until the $5 is available; until then the
+  Drive ZIP (manual install) is the Chrome channel.
+- **Trademark registration (SAIP/USPTO, paid) — defer.** Rights arise from
+  actual use in commerce; registration only strengthens them. Use the **™**
+  symbol (free, no filing) with Nutqo and «نُطقُو», keep dated evidence of
+  first use (Git commits, Drive uploads, store listing dates), and file with
+  SAIP (classes 9/42 + Arabic mark) once the project earns anything.
+- **Risk note:** launching unregistered on a free subdomain carries the
+  residual risk that someone else registers the name/domain first. The dated
+  public history in this repository is the mitigation.
