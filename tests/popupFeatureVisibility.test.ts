@@ -342,7 +342,7 @@ describe('popup feature visibility', () => {
         expect(popup).toContain('data-testid="popup-version"');
         expect(popup).toContain("browser.runtime.getManifest().version");
         expect(popup).not.toContain('popup.donationTitle');
-        expect(source('src/app/popup/popup.css')).not.toContain('.opensource-link span { display: none; }');
+        expect(popup).not.toContain('opensource-link');
         expect(popup).not.toContain("activeDrawer === 'video'");
         expect(popup).not.toContain("activeDrawer === 'area'");
     });
