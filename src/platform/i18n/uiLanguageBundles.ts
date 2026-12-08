@@ -73,7 +73,7 @@ export function createUiLanguageBundleLoader(dependencies: UiLanguageBundleLoade
         const request = Promise.resolve()
             .then(() => load(registered))
             .catch((error: unknown) => {
-                dependencies.warn('[FluentRead] UI language bundle unavailable; falling back to Chinese:', error);
+                dependencies.warn('[Nutqo] UI language bundle unavailable; falling back to Chinese:', error);
                 return false;
             })
             .finally(() => pending.delete(registered));

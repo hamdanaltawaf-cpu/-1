@@ -102,7 +102,7 @@ export function createTabBroadcastRuntime(dependencies: TabBroadcastDependencies
     const enqueue = () => {
         const result = queue.then(async () => {
             try {await synchronize();}
-            catch {dependencies.warn('[FluentRead] Safari 网页通知接收者暂未同步，将在下次读取或广播时重试');}
+            catch {dependencies.warn('[Nutqo] Safari 网页通知接收者暂未同步，将在下次读取或广播时重试');}
             const notifications: InvalidationOwner[][] = [];
             pendingIntents.forEach((owners, key) => {
                 const notification: InvalidationOwner[] = [];

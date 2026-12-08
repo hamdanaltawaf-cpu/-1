@@ -321,7 +321,7 @@ function paintNotice(entry: NoticeEntry, message: string, type: NoticeType, dura
             action.type = 'button';
             action.addEventListener('click', () => {
                 if (entries.get(node) !== entry || entry.action !== action || !action.isConnected) return;
-                const reportFailure = (error: unknown) => console.error('[FluentRead] 打开设置页失败', error);
+                const reportFailure = (error: unknown) => console.error('[Nutqo] 打开设置页失败', error);
                 try {
                     void Promise.resolve(browser.runtime.sendMessage({type: 'openOptionsPage'})).catch(reportFailure);
                 } catch (error) {

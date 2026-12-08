@@ -76,7 +76,7 @@ describe('background core message handlers', () => {
         });
         await expect(failedBroadcast()).resolves.toBe(true);
         expect(warn).toHaveBeenCalledWith(
-            '[FluentRead] 翻译缓存清理完成广播失败',
+            '[Nutqo] 翻译缓存清理完成广播失败',
             queryFailure,
         );
     });

@@ -234,7 +234,7 @@ describe('视频 AI Worker timestamp parser', () => {
             scope.onmessage({data: {requestId: 2, type: 'prepare'}});
             await waitForWorkerMessages(scope, 2);
             expect(transcriber.dispose).toHaveBeenCalledOnce();
-            expect(warn).toHaveBeenCalledWith('[FluentRead] Worker 释放本地视频模型失败', expect.objectContaining({message: 'dispose rejected'}));
+            expect(warn).toHaveBeenCalledWith('[Nutqo] Worker 释放本地视频模型失败', expect.objectContaining({message: 'dispose rejected'}));
             expect(workerMocks.pipeline).toHaveBeenCalledTimes(2);
             expect(scope.postMessage).toHaveBeenLastCalledWith(expect.objectContaining({success: true}));
         } finally {warn.mockRestore();vi.unstubAllGlobals();}

@@ -674,7 +674,7 @@ describe('Defuddle page snapshot adapter', () => {
         try {
             const isolated = await import('@/src/services/translation/context/browser');
             expect(await isolated.getPageTranslationContext()).toContain('Safe fallback');
-            expect(warn).toHaveBeenCalledWith('[FluentRead] readable page extraction failed; using body text:', expect.objectContaining({message: expect.stringContaining('mocking a module')}));
+            expect(warn).toHaveBeenCalledWith('[Nutqo] readable page extraction failed; using body text:', expect.objectContaining({message: expect.stringContaining('mocking a module')}));
             const retry = vi.fn(() => ({default: class {parse() {return {};}}}));
             vi.doMock('defuddle', retry);
             isolated.resetPageTranslationContextCache();

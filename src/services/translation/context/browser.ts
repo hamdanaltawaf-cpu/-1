@@ -190,7 +190,7 @@ function captureReadablePage(): CapturedReadablePage {
     try {
         documentSnapshot = createDefuddleSnapshotDocument();
     } catch (error) {
-        console.warn('[FluentRead] failed to capture detached document snapshot:', error);
+        console.warn('[Nutqo] failed to capture detached document snapshot:', error);
     }
 
     let bodySnapshot: HTMLElement | null = null;
@@ -205,7 +205,7 @@ function captureReadablePage(): CapturedReadablePage {
                 bodySnapshot = clone;
             }
         } catch (error) {
-            console.warn('[FluentRead] failed to capture detached body snapshot:', error);
+            console.warn('[Nutqo] failed to capture detached body snapshot:', error);
         }
     }
     return {url, documentSnapshot, bodySnapshot, boundedText: null};
@@ -240,7 +240,7 @@ async function extractReadablePageText(source: CapturedReadablePage): Promise<st
         }
     } catch (error) {
         // 正文提取属于增强能力；解析器或 runtime 失败不能阻止正常翻译请求发送。
-        console.warn('[FluentRead] readable page extraction failed; using body text:', error);
+        console.warn('[Nutqo] readable page extraction failed; using body text:', error);
     }
 
     const fallback = source.documentSnapshot?.body || source.bodySnapshot;

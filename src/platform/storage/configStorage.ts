@@ -165,7 +165,7 @@ export function createSessionKeyMaterialProvider(
     const fallback = (error: unknown): string => {
         if (!memoryFallback) throw error;
         (options.logger || console).warn(
-            '[FluentRead] storage.session 不可用，当前 Firefox 后台页改用内存会话材料',
+            '[Nutqo] storage.session 不可用，当前 Firefox 后台页改用内存会话材料',
             error,
         );
         return memoryFallback;
@@ -207,7 +207,7 @@ export function createBackgroundConfigStorage(options: BackgroundConfigStorageOp
     const notify = (key: string, value: unknown, previousValue?: unknown) => {
         listeners.get(key)?.forEach(listener => {
             try {listener(value, previousValue);}
-            catch (error) {logger.warn('[FluentRead] 配置存储订阅通知失败', error);}
+            catch (error) {logger.warn('[Nutqo] 配置存储订阅通知失败', error);}
         });
     };
 
@@ -218,7 +218,7 @@ export function createBackgroundConfigStorage(options: BackgroundConfigStorageOp
                 await legacy.removeItem(key);
             } catch (error) {
                 complete = false;
-                logger.warn(`[FluentRead] 旧配置键清理失败，但 IndexedDB 已成为权威源: ${key}`, error);
+                logger.warn(`[Nutqo] 旧配置键清理失败，但 IndexedDB 已成为权威源: ${key}`, error);
             }
         }
         return complete;
@@ -230,7 +230,7 @@ export function createBackgroundConfigStorage(options: BackgroundConfigStorageOp
         } catch (error) {
             // 旧键已经全部删除，残留标记只会让下一次启动再次执行幂等清理，
             // 不应因此阻断已经可解密的 IndexedDB 主配置。
-            logger.warn('[FluentRead] 旧配置清理标记暂时无法删除，将在下次启动重试', error);
+            logger.warn('[Nutqo] 旧配置清理标记暂时无法删除，将在下次启动重试', error);
         }
     };
 
@@ -239,12 +239,12 @@ export function createBackgroundConfigStorage(options: BackgroundConfigStorageOp
         try {
             marker = await repository.get(CONFIG_LEGACY_CLEANUP_MARKER_KEY);
         } catch (error) {
-            logger.warn('[FluentRead] 旧配置清理标记无法解密，保留旧载体且继续使用 IndexedDB 主配置', error);
+            logger.warn('[Nutqo] 旧配置清理标记无法解密，保留旧载体且继续使用 IndexedDB 主配置', error);
             return null;
         }
         if (marker === null) return null;
         if (!isLegacyCleanupMarker(marker)) {
-            logger.warn('[FluentRead] 旧配置清理标记格式无效，保留旧载体且继续使用 IndexedDB 主配置');
+            logger.warn('[Nutqo] 旧配置清理标记格式无效，保留旧载体且继续使用 IndexedDB 主配置');
             return null;
         }
         if (marker.state === 'verified') return marker;
@@ -257,11 +257,11 @@ export function createBackgroundConfigStorage(options: BackgroundConfigStorageOp
                 if (value === null && record.key.startsWith('session:')) continue;
                 if (value === null
                     || (record.digest !== undefined && await configValueDigest(value) !== record.digest)) {
-                    logger.warn(`[FluentRead] IndexedDB 迁移记录校验失败，保留旧配置键: ${record.key}`);
+                    logger.warn(`[Nutqo] IndexedDB 迁移记录校验失败，保留旧配置键: ${record.key}`);
                     return null;
                 }
             } catch (error) {
-                logger.warn(`[FluentRead] IndexedDB 迁移记录无法验证，保留旧配置键: ${record.key}`, error);
+                logger.warn(`[Nutqo] IndexedDB 迁移记录无法验证，保留旧配置键: ${record.key}`, error);
                 return null;
             }
         }
@@ -311,7 +311,7 @@ export function createBackgroundConfigStorage(options: BackgroundConfigStorageOp
                     // 较旧 Firefox 或受限运行时可能没有 storage.session。会话凭据本就
                     // 不能跨浏览器生命周期保证存在；不能因此阻断可用的本地配置迁移。
                     if (!key.startsWith('session:')) throw error;
-                    logger.warn(`[FluentRead] 旧会话配置暂不可读，继续迁移持久配置: ${key}`, error);
+                    logger.warn(`[Nutqo] 旧会话配置暂不可读，继续迁移持久配置: ${key}`, error);
                     continue;
                 }
                 if (value !== null && value !== undefined) legacyEntries.set(key, value);
@@ -473,7 +473,7 @@ export function createRemoteConfigStorage(runtime: ConfigStorageRuntimePort): Co
             if (pendingNotificationKeys.delete(key)) {
                 listeners.get(key)?.forEach(listener => {
                     try {listener(value, previous);}
-                    catch (error) {console.warn('[FluentRead] 配置存储订阅通知失败', error);}
+                    catch (error) {console.warn('[Nutqo] 配置存储订阅通知失败', error);}
                 });
             }
         }
@@ -487,7 +487,7 @@ export function createRemoteConfigStorage(runtime: ConfigStorageRuntimePort): Co
         const bucket = listeners.get(message.key);
         if (!bucket?.size) return;
         void readItem(message.key, true)
-            .catch(error => console.warn('[FluentRead] 配置变更同步失败', error));
+            .catch(error => console.warn('[Nutqo] 配置变更同步失败', error));
     });
 
     return {

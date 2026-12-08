@@ -255,7 +255,7 @@ export class TranslationStatsRepository {
         try {
             normalized = normalizeTranslationRequestEvent(event);
         } catch (error) {
-            this.warn('[FluentRead] translation stats event rejected:', error);
+            this.warn('[Nutqo] translation stats event rejected:', error);
             return;
         }
         this.queue.push({event: normalized, attempts: normalizeTranslationRouteAttempts(event.routeAttempts)});
@@ -274,7 +274,7 @@ export class TranslationStatsRepository {
     /** 读写与清除共用一条串行链，保证清除不会被迟到的批量写入覆盖。 */
     private enqueue(operation: () => Promise<void>): Promise<void> {
         const run = this.operations.then(operation);
-        this.operations = run.catch((error) => this.warn('[FluentRead] translation stats storage failed:', error));
+        this.operations = run.catch((error) => this.warn('[Nutqo] translation stats storage failed:', error));
         return run;
     }
 

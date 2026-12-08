@@ -189,8 +189,8 @@ describe('后台配置变化广播', () => {
         failed.watchers.get('local:config')?.({on: true});
         await vi.waitFor(() => expect(warn).toHaveBeenCalledTimes(2));
         expect(warn.mock.calls.map(call => call[0])).toEqual([
-            '[FluentRead] 扩展配置变化广播失败',
-            '[FluentRead] 网页配置变化广播失败',
+            '[Nutqo] 扩展配置变化广播失败',
+            '[Nutqo] 网页配置变化广播失败',
         ]);
     });
 });

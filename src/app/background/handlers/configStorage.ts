@@ -61,7 +61,7 @@ export function createConfigStorageReadHandler(
             await dependencies.ready;
             if (!trustedExtensionPage && key === 'local:config') {
                 try {await dependencies.registerContentReceiver?.(context.sender);}
-                catch {console.warn('[FluentRead] 网页配置通知登记失败');}
+                catch {console.warn('[Nutqo] 网页配置通知登记失败');}
             }
             const value = await dependencies.read(key);
             return {

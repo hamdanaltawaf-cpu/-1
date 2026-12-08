@@ -179,13 +179,13 @@ describe('真实后台广播工厂共享接收者适配器', () => {
         const failed = {...tabBroadcast, broadcastTabMessage: vi.fn().mockRejectedValue(failure)};
         const dispose = installBrowserConfigStorageBroadcast(failed);
         ports.watchers.get('local:config')?.({on: false});
-        await vi.waitFor(() => expect(warn).toHaveBeenCalledWith('[FluentRead] 网页配置变化广播失败', failure));
+        await vi.waitFor(() => expect(warn).toHaveBeenCalledWith('[Nutqo] 网页配置变化广播失败', failure));
         ports.browser.runtime.sendMessage.mockRejectedValueOnce(new Error('runtime unavailable'));
         ports.watchers.get('local:configHistory')?.({entries: []});
-        await vi.waitFor(() => expect(warn).toHaveBeenCalledWith('[FluentRead] 扩展配置变化广播失败', expect.any(Error)));
+        await vi.waitFor(() => expect(warn).toHaveBeenCalledWith('[Nutqo] 扩展配置变化广播失败', expect.any(Error)));
         const cacheWarn = vi.fn();
         await createTranslationCacheInvalidationBroadcaster({...failed, warn: cacheWarn})();
-        expect(cacheWarn).toHaveBeenCalledWith('[FluentRead] 翻译缓存清理完成广播失败', failure);
+        expect(cacheWarn).toHaveBeenCalledWith('[Nutqo] 翻译缓存清理完成广播失败', failure);
         createBrowserVocabularyBookChangedBroadcaster({...failed, sendRuntimeMessage: ports.browser.runtime.sendMessage})('clear');
         await vi.waitFor(() => expect(failed.broadcastTabMessage).toHaveBeenCalledWith({type: 'fluentReadVocabularyBookChanged', reason: 'clear'}));
         expect(ports.browser.tabs.query).not.toHaveBeenCalled();
@@ -278,7 +278,7 @@ describe('真实共享广播挂起时的缓存清理回复', () => {
         }
         await vi.advanceTimersByTimeAsync(0);
         expect(warn).toHaveBeenCalledOnce();
-        expect(warn).toHaveBeenCalledWith('[FluentRead] 翻译缓存清理完成广播失败', failure);
+        expect(warn).toHaveBeenCalledWith('[Nutqo] 翻译缓存清理完成广播失败', failure);
         expect(settled).toHaveBeenCalledTimes(1);
         expect(ports.browser.tabs.sendMessage).not.toHaveBeenCalled();
     });
@@ -326,6 +326,6 @@ describe('真实配置 handler 的登记顺序与故障边界', () => {
         await expect(handler.handle({type: CONFIG_STORAGE_READ_MESSAGE, key: 'local:config'}, {sender: {url: 'safari-web-extension://fluentread/options.html'}})).resolves.toEqual({success: true, value: {safe: true, apiKey: 'secret'}});
         expect(register).not.toHaveBeenCalled();
         await expect(handler.handle({type: CONFIG_STORAGE_READ_MESSAGE, key: 'local:config'}, {sender: {id: 'fluentread', tab: {id: 7}}})).resolves.toEqual({success: true, value: {safe: true}});
-        expect(warn).toHaveBeenCalledWith('[FluentRead] 网页配置通知登记失败');
+        expect(warn).toHaveBeenCalledWith('[Nutqo] 网页配置通知登记失败');
     });
 });

@@ -176,7 +176,7 @@ export async function startContentApp(ctx: ContentScriptContext,
             ...(import.meta.env.BROWSER === 'userscript' ? [] : [informationHighlight!.feature]),
         ], {capabilities,
             onError: (featureId, phase, error) => {
-                console.error(`[FluentRead] 内容功能 ${featureId} ${phase} 失败:`, error);
+                console.error(`[Nutqo] 内容功能 ${featureId} ${phase} 失败:`, error);
             },
         });
         await activePageFeatureRegistry.mountEnabled({

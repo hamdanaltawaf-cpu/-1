@@ -282,7 +282,7 @@ describe('page error notice', () => {
             sendMessage.mockImplementationOnce(() => {throw new Error('invalid runtime');});
             const notice = showPageNotice('需要 API Key，请先配置', 'error');
             const action = notice.querySelector<HTMLButtonElement>('.notice-action')!;action.click();
-            expect(error).toHaveBeenCalledWith('[FluentRead] 打开设置页失败', expect.any(Error));
+            expect(error).toHaveBeenCalledWith('[Nutqo] 打开设置页失败', expect.any(Error));
             action.remove();action.click();expect(sendMessage).toHaveBeenCalledOnce();
         } finally {error.mockRestore();}
     });
@@ -450,7 +450,7 @@ describe('page error notice', () => {
         await Promise.resolve();
         await Promise.resolve();
 
-        expect(consoleError).toHaveBeenCalledWith('[FluentRead] 打开设置页失败', expect.any(Error));
+        expect(consoleError).toHaveBeenCalledWith('[Nutqo] 打开设置页失败', expect.any(Error));
         consoleError.mockRestore();
     });
 

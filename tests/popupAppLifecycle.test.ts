@@ -189,11 +189,11 @@ describe('实际 Popup 缓存模板与页面操作',()=>{
   })
   it('配置水合失败保留初始草稿，编辑不保存且卸载释放媒体监听',async()=>{
     const gate=deferred<void>();fixture.ready=gate.promise;const warn=vi.spyOn(console,'warn').mockImplementation(()=>{})
-    try{await mount();gate.reject(Error('configuration unavailable'));await drain();state.config.to='en';await drain();expect(patches).not.toHaveBeenCalled();expect(warn).toHaveBeenCalledWith('[FluentRead] 无法读取 popup 配置',expect.any(Error));app.unmount();expect(fixture.darkMode.onchange).toBeNull()}finally{warn.mockRestore()}
+    try{await mount();gate.reject(Error('configuration unavailable'));await drain();state.config.to='en';await drain();expect(patches).not.toHaveBeenCalled();expect(warn).toHaveBeenCalledWith('[Nutqo] 无法读取 popup 配置',expect.any(Error));app.unmount();expect(fixture.darkMode.onchange).toBeNull()}finally{warn.mockRestore()}
   })
   it('普通草稿保存失败可再次保存，主题媒体变化仅影响auto主题',async()=>{
     const warn=vi.spyOn(console,'warn').mockImplementation(()=>{})
-    try{await mount();patches.mockRejectedValueOnce(Error('save unavailable'));state.config.to='en';await drain();expect(warn).toHaveBeenCalledWith('[FluentRead] 保存 popup 设置失败',expect.any(Error));state.config.to='ja';await drain();expect(patches).toHaveBeenLastCalledWith(expect.objectContaining({to:'ja'}))
+    try{await mount();patches.mockRejectedValueOnce(Error('save unavailable'));state.config.to='en';await drain();expect(warn).toHaveBeenCalledWith('[Nutqo] 保存 popup 设置失败',expect.any(Error));state.config.to='ja';await drain();expect(patches).toHaveBeenLastCalledWith(expect.objectContaining({to:'ja'}))
       state.config.theme='auto';await drain();fixture.darkMode.matches=true;fixture.darkMode.onchange!();expect(document.documentElement.classList.contains('dark')).toBe(true)
       state.config.theme='light';await drain();fixture.darkMode.onchange!();expect(document.documentElement.classList.contains('dark')).toBe(false)
     }finally{warn.mockRestore()}

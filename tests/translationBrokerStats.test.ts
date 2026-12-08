@@ -304,7 +304,7 @@ describe('翻译 broker 请求统计', () => {
             throw new Error('stats offline');
         });
         await expect(harness.translate({origin: 'still works'})).resolves.toBe('译:still works');
-        expect(harness.warn).toHaveBeenCalledWith('[FluentRead] translation stats record failed:', expect.any(Error));
+        expect(harness.warn).toHaveBeenCalledWith('[Nutqo] translation stats record failed:', expect.any(Error));
     });
 
     it('免费链的线路尝试按上限随请求事件上报，并保留去重后的线路标识', async () => {

@@ -41,7 +41,7 @@ let currentToolbarListener: ((status: TranslationToolbarStatus) => void) | null 
 
 function deliverToolbarStatus(listener: (status: TranslationToolbarStatus) => void): void {
     try { listener(toolbarStatus); }
-    catch (error) { console.error('[FluentRead] 全文翻译结果订阅者执行失败', error); }
+    catch (error) { console.error('[Nutqo] 全文翻译结果订阅者执行失败', error); }
 }
 
 function flushToolbarListeners(): void {

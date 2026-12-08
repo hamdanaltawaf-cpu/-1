@@ -60,7 +60,7 @@ describe('全局翻译开关的共享请求边界', () => {
                 console.log(JSON.stringify({unhandled, errors, diagnostics}));
             `], {encoding: 'utf8', timeout: 5_000});
             expect(JSON.parse(observed)).toEqual({unhandled: [], errors: ['hydration failure', 'subscription failure', 'hydration failure'],
-                diagnostics: Array(2).fill('[FluentRead] translation availability initialization failed; check configuration storage.')});
+                diagnostics: Array(2).fill('[Nutqo] translation availability initialization failed; check configuration storage.')});
         } finally {rmSync(output, {recursive: true, force: true});}
     });
     it('共享入口在配置水合前固定原文和选项，仍保留内部预算与取消所有权', async () => {
@@ -96,7 +96,7 @@ describe('全局翻译开关的共享请求边界', () => {
             await expect(f.api.translateWithCache(message())).rejects.toBe(error);
             expect(f.translate).not.toHaveBeenCalled();
             expect(diagnostic).toHaveBeenCalledOnce();
-            expect(diagnostic.mock.calls[0]).toEqual(['[FluentRead] translation availability initialization failed; check configuration storage.']);
+            expect(diagnostic.mock.calls[0]).toEqual(['[Nutqo] translation availability initialization failed; check configuration storage.']);
         } finally {diagnostic.mockRestore();}
     });
 

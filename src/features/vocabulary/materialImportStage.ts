@@ -79,7 +79,7 @@ function observeDatabaseCommit(name:string,listener:()=>void):()=>void {
 }
 function notifyDatabaseCommit(name:string):void {
   const observers=commitObserversByDatabase.get(name);if(!observers)return;
-  const failed=()=>{try{console.warn('[FluentRead] 学习材料变更通知失败');}catch{/* Diagnostics must not change a committed result. */}};
+  const failed=()=>{try{console.warn('[Nutqo] 学习材料变更通知失败');}catch{/* Diagnostics must not change a committed result. */}};
   for(const entry of [...observers]){
     if(!observers.has(entry))continue;
     try {
@@ -578,7 +578,7 @@ export function createStage(db:MaterialDatabase, options:{limits?:Partial<Limits
         if((corruptSessions||corruptReceipts||corruptStarts)&&onCleanupCorruption){
           // 通知绑定到真正的 IDB 提交事件：等待方可能已取消，回滚不得报告。
           Dexie.currentTransaction?.on('complete',()=>{
-            const failed=()=>{try{console.warn('[FluentRead] 材料恢复清理诊断失败');}catch{/* 已提交事务不受诊断影响。 */}};
+            const failed=()=>{try{console.warn('[Nutqo] 材料恢复清理诊断失败');}catch{/* 已提交事务不受诊断影响。 */}};
             try{
               const outcome:unknown=onCleanupCorruption();
               if(outcome&&(typeof outcome==='object'||typeof outcome==='function'))void Promise.resolve(outcome).catch(failed);

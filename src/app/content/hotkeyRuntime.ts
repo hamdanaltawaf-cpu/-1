@@ -133,7 +133,7 @@ export function createContentHotkeyRuntime(isSiteDisabled: () => boolean,
         };
 
         if (isDev) {
-            console.log(`[FluentRead] 设置悬浮球快捷键: ${config.floatingBallHotkey}, 系统: ${isMac ? 'macOS' : '其他'}`);
+            console.log(`[Nutqo] 设置悬浮球快捷键: ${config.floatingBallHotkey}, 系统: ${isMac ? 'macOS' : '其他'}`);
         }
 
         document.addEventListener('keydown', (event) => {
@@ -174,7 +174,7 @@ export function createContentHotkeyRuntime(isSiteDisabled: () => boolean,
                 const activeHotkey = config.floatingBallHotkey === 'custom'
                     ? config.customFloatingBallHotkey
                     : config.floatingBallHotkey;
-                console.log(`[FluentRead] 触发悬浮球翻译，快捷键: ${activeHotkey}`);
+                console.log(`[Nutqo] 触发悬浮球翻译，快捷键: ${activeHotkey}`);
             }
         }, {signal, capture: true});
 

@@ -163,7 +163,7 @@ describe('播放器读音与原轨上下文所有权', () => {
     const appearance = {...mocks.config.videoSubtitleAppearance}; expect(f.reading.handleAction('toggle-reading-annotation')).toBe(true);
     expect(mocks.patch).toHaveBeenCalledWith({videoSubtitleAppearance: {...appearance, readingAnnotation: false}}, mocks.send);
     const warning = vi.spyOn(console, 'warn').mockImplementation(() => undefined); mocks.patch.mockRejectedValueOnce(new Error('offline'));
-    f.reading.handleAction('toggle-reading-annotation'); await flush(); expect(warning).toHaveBeenCalledWith('[FluentRead] 视频字幕设置保存失败', expect.any(Error));
+    f.reading.handleAction('toggle-reading-annotation'); await flush(); expect(warning).toHaveBeenCalledWith('[Nutqo] 视频字幕设置保存失败', expect.any(Error));
     f.reading.syncMenu(f.document.createElement('div'), true, 'bilingual'); toggle.replaceChildren(); f.reading.syncMenu(f.menu, true, 'bilingual');
   });
 

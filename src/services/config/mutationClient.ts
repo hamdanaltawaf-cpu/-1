@@ -174,7 +174,7 @@ export function createConfigMutationClient(ports: ConfigMutationClientPorts) {
             deferred = takeDeferredStoredConfigChange();
             if (deferred.hasValue) {
                 storedValue = deferred.value;
-                console.warn('[FluentRead] 配置保存失败后的回读失败，采用并发到达的权威快照', error);
+                console.warn('[Nutqo] 配置保存失败后的回读失败，采用并发到达的权威快照', error);
             } else {
                 // 所有调用均已等待 configReady，成功水合或安全 fallback 都已安装提交影子。
                 const committedFallback = authority.committedConfig!;
@@ -184,7 +184,7 @@ export function createConfigMutationClient(ports: ConfigMutationClientPorts) {
                     && serializeConfig(authority.config) !== serializeConfig(committedFallback)) {
                     authority.publish(committedFallback);
                 }
-                console.warn('[FluentRead] 配置保存失败后的权威快照回读失败', error);
+                console.warn('[Nutqo] 配置保存失败后的权威快照回读失败', error);
                 return;
             }
         } finally {

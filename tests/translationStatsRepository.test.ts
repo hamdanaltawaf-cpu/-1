@@ -241,7 +241,7 @@ describe('翻译统计 IndexedDB 仓库', () => {
         const {repository, database, timers, warn} = createRepository({maxBufferedEvents: 2});
         const generation = repository.captureGeneration();
         repository.record(requestEvent({outcome: 'nope' as never}));
-        expect(warn).toHaveBeenCalledWith('[FluentRead] translation stats event rejected:', expect.any(TypeError));
+        expect(warn).toHaveBeenCalledWith('[Nutqo] translation stats event rejected:', expect.any(TypeError));
         repository.record(requestEvent({id: 'x'}), generation + 1);
         repository.record(requestEvent({id: 'y'}));
         repository.record(requestEvent({id: 'z'}));
@@ -409,7 +409,7 @@ describe('翻译统计 IndexedDB 仓库', () => {
         vi.spyOn(database.requests, 'bulkPut').mockRejectedValueOnce(failure);
         repository.record(requestEvent({id: 'lost'}));
         await expect(repository.flush()).rejects.toThrow('IndexedDB unavailable');
-        expect(warn).toHaveBeenCalledWith('[FluentRead] translation stats storage failed:', failure);
+        expect(warn).toHaveBeenCalledWith('[Nutqo] translation stats storage failed:', failure);
 
         repository.record(requestEvent({id: 'kept'}));
         await repository.flush();
@@ -432,7 +432,7 @@ describe('翻译统计 IndexedDB 仓库', () => {
         expect((await repository.getRequestLog({filter: {range: 'today'}})).totalCount).toBe(2);
 
         repository.record(requestEvent({mode: 'bad' as never}));
-        expect(consoleWarn).toHaveBeenCalledWith('[FluentRead] translation stats event rejected:', expect.any(TypeError));
+        expect(consoleWarn).toHaveBeenCalledWith('[Nutqo] translation stats event rejected:', expect.any(TypeError));
         expect(getTranslationStatsRepository()).toBeInstanceOf(TranslationStatsRepository);
         expect(getTranslationStatsRepository().database.name).toBe('FluentReadTranslationStats');
     });

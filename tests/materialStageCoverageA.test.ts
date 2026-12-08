@@ -355,7 +355,7 @@ describe('material staging stored metadata boundaries',()=>{
     try {
       await expect(stage.commit(cap)).resolves.toEqual({inserted:0,updated:0,skipped:0});
       await vi.waitFor(()=>expect(warn).toHaveBeenCalledOnce());
-      expect(warn).toHaveBeenCalledWith('[FluentRead] 学习材料变更通知失败');
+      expect(warn).toHaveBeenCalledWith('[Nutqo] 学习材料变更通知失败');
     } finally {stop();}
   });
 });

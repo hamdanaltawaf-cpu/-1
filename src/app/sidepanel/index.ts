@@ -48,7 +48,7 @@ export async function mountTranslationSidepanel(selector: string): Promise<void>
     } catch (error) {
         if (exited) return;
         exit();
-        console.error('[FluentRead] Sidepanel startup failed', error);
+        console.error('[Nutqo] Sidepanel startup failed', error);
         const fallbackLanguage = hasUiLanguageBundle(config.uiLanguage) ? config.uiLanguage : DEFAULT_UI_LANGUAGE;
         document.documentElement.lang = fallbackLanguage;
         document.documentElement.dir = isUiLanguageRtl(fallbackLanguage) ? 'rtl' : 'ltr';

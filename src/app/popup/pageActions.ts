@@ -73,7 +73,7 @@ export function createPopupPageActions(ports: PopupPagePorts) {
       } catch {if (current() && sequence === readSequence && statusVersion === stateSequence) state.translated = false}
     } catch (error) {if (current() && sequence === readSequence && statusVersion === stateSequence) {
       ports.onFailure?.(diagnoseFailure(error))
-      console.warn('[FluentRead] 无法读取当前网站', error)
+      console.warn('[Nutqo] 无法读取当前网站', error)
     }}
   }
   function begin() {

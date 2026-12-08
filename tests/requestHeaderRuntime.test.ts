@@ -53,7 +53,7 @@ describe('后台请求头同步屏障', () => {
         mocks.subscribe.mock.calls[0][0]();
         await expect(runtimeFetch('https://api.example.com/')).rejects.toThrow('install failed');
         expect(fetch).not.toHaveBeenCalled();
-        expect(warn).toHaveBeenCalledWith('[FluentRead] 请求头规则更新失败；下次请求将重试。');
+        expect(warn).toHaveBeenCalledWith('[Nutqo] 请求头规则更新失败；下次请求将重试。');
         api.updateDynamicRules.mockResolvedValue(undefined);
         await runtimeFetch('https://api.example.com/');
         expect(fetch).toHaveBeenCalledOnce();

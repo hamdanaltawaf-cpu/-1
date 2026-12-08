@@ -59,7 +59,7 @@ let captureQueue: Promise<void> = Promise.resolve();
 
 function notifyListener(listener: ConfigAutoBackupListener, snapshot: ConfigAutoBackupState): void {
     try {listener(snapshot);}
-    catch (error) {console.warn('[FluentRead] 自动配置备份订阅通知失败', error);}
+    catch (error) {console.warn('[Nutqo] 自动配置备份订阅通知失败', error);}
 }
 
 function notifyListeners(): void {
@@ -136,7 +136,7 @@ async function initializeConfigAutoBackups(): Promise<void> {
                         if (latest && revision === storedChangeRevision) setBackupState(latest, false);
                     }
                 } catch (error) {
-                    console.warn('[FluentRead] 自动配置备份可恢复投影迁移暂未落盘', error);
+                    console.warn('[Nutqo] 自动配置备份可恢复投影迁移暂未落盘', error);
                 }
             }
             return;
@@ -163,7 +163,7 @@ async function initializeConfigAutoBackups(): Promise<void> {
     } catch (error) {
         initialized = true;
         if (!backupState) setBackupState(createBaselineConfigAutoBackups(config), false);
-        console.error('[FluentRead] 自动配置备份初始读取失败，保留可用备份状态', error);
+        console.error('[Nutqo] 自动配置备份初始读取失败，保留可用备份状态', error);
     }
 }
 

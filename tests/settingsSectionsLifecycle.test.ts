@@ -438,7 +438,7 @@ describe('设置主表单实际组件异步归属', () => {
         state.config.to = 'ja';window.dispatchEvent(new Event('beforeunload'));
         expect(patch).not.toHaveBeenCalled();expect(data.handoffPendingConfigPatches).not.toHaveBeenCalled();
         ready.reject(new Error('fixture hydration failed'));await settle();
-        expect(warning).toHaveBeenCalledWith('[FluentRead] 无法读取本地配置', expect.any(Error));
+        expect(warning).toHaveBeenCalledWith('[Nutqo] 无法读取本地配置', expect.any(Error));
         app?.unmount();app = undefined;notifyConfig({to: 'de'});
         expect(state.config.to).toBe('ja');expect(patch).not.toHaveBeenCalled();expect(data.handoffPendingConfigPatches).not.toHaveBeenCalled();
     });
@@ -1537,7 +1537,7 @@ describe('设置父模板分区字段与编辑确认',()=>{
     });
     it('完整表单保存失败会提示且下一次编辑重试最新草稿，适配回调不吞失败',async()=>{
         const warn=vi.spyOn(console,'warn').mockImplementation(()=>{}),f=await settingsUiFixture('settings-general');f.patch.mockRejectedValueOnce(Error('fixture persistence failure'));
-        await f.emit('el-select:settings.general.defaultTargetLanguage','update:modelValue','ja');expect(warn).toHaveBeenCalledWith('[FluentRead] 保存设置失败',expect.any(Error));
+        await f.emit('el-select:settings.general.defaultTargetLanguage','update:modelValue','ja');expect(warn).toHaveBeenCalledWith('[Nutqo] 保存设置失败',expect.any(Error));
         await f.emit('el-select:settings.general.defaultTargetLanguage','update:modelValue','en');expect(f.patch).toHaveBeenLastCalledWith(expect.objectContaining({to:'en'}),expect.any(Function));
     });
     it.each([

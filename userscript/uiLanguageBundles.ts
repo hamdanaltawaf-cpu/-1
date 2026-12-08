@@ -115,7 +115,7 @@ export const ensureUiLanguageBundle: EnsureUiLanguageBundle = (value) => {
             });
         })
         .catch((error: unknown) => {
-            console.warn('[FluentRead] userscript 界面语言资源不可用', error);
+            console.warn('[Nutqo] userscript 界面语言资源不可用', error);
             return false;
         })
         .finally(() => pending.delete(registered));

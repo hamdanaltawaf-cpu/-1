@@ -232,8 +232,8 @@ export async function runTranslationServiceConnectionTest(
             Promise.resolve().then(() => usageOptions.recordModelUsage!(records)),
             {
                 graceMs: usageOptions.persistenceGraceMs,
-                onFailure: (error) => usageOptions.warn?.('[FluentRead] connection test usage write failed:', error),
-                onTimeout: (error) => usageOptions.warn?.('[FluentRead] connection test usage write timed out:', error),
+                onFailure: (error) => usageOptions.warn?.('[Nutqo] connection test usage write failed:', error),
+                onTimeout: (error) => usageOptions.warn?.('[Nutqo] connection test usage write timed out:', error),
             },
         );
     }

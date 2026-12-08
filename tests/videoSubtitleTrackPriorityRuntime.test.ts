@@ -1416,7 +1416,7 @@ describe('public mounted X subtitle track priority and lifecycle', () => {
     const warning = vi.spyOn(console, 'warn');
     try {
       nextWindow.resolve({success: false, error: 'fixture stops after timer proof'}); await settle();
-      expect(warning.mock.calls).toEqual([['[FluentRead] X AI 完整字幕请求失败', new Error('fixture stops after timer proof')]]);
+      expect(warning.mock.calls).toEqual([['[Nutqo] X AI 完整字幕请求失败', new Error('fixture stops after timer proof')]]);
     } finally {warning.mockRestore();}
   });
 
@@ -1455,7 +1455,7 @@ describe('public mounted X subtitle track priority and lifecycle', () => {
     const warning = vi.spyOn(console, 'warn');
     try {
       nextWindow.resolve({success: false, error: 'fixture later window failed'}); await settle();
-      expect(warning.mock.calls).toEqual([['[FluentRead] X AI 完整字幕请求失败', new Error('fixture later window failed')]]);
+      expect(warning.mock.calls).toEqual([['[Nutqo] X AI 完整字幕请求失败', new Error('fixture later window failed')]]);
     } finally {warning.mockRestore();}
     expect(f.displayed().source || '').toBe('');
     expect(ports.send.mock.calls.some(([message]) => message.type === 'fluentReadSetVideoAiSubtitleCache')).toBe(false);

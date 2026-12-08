@@ -81,7 +81,7 @@ export function installConfigAutoBackupRuntime(
     dependencies.alarms.onAlarm.addListener((alarm) => {
         if (alarm.name !== CONFIG_AUTO_BACKUP_ALARM) return;
         void captureIfDue().catch((error) => {
-            dependencies.warn('[FluentRead] 自动配置备份执行失败', error);
+            dependencies.warn('[Nutqo] 自动配置备份执行失败', error);
         });
     });
 
@@ -89,7 +89,7 @@ export function installConfigAutoBackupRuntime(
         await dependencies.ready;
         // 一次存储失败不能让缺失的持久 alarm 永久无法建立。
         const captured = await captureIfDue().catch((error) => {
-            dependencies.warn('[FluentRead] 自动配置备份执行失败', error);
+            dependencies.warn('[Nutqo] 自动配置备份执行失败', error);
             return false;
         });
         const alarm = await dependencies.alarms.get(CONFIG_AUTO_BACKUP_ALARM);
@@ -105,7 +105,7 @@ export function installConfigAutoBackupRuntime(
             });
         }
     })().catch((error) => {
-        dependencies.warn('[FluentRead] 自动配置备份任务安装失败', error);
+        dependencies.warn('[Nutqo] 自动配置备份任务安装失败', error);
     });
 
     return {ready};

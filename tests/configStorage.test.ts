@@ -765,7 +765,7 @@ describe('远程配置 storage port', () => {
         runtimeListeners[0]?.({type: CONFIG_STORAGE_CHANGED_MESSAGE, key: 'local:config'});
 
         await vi.waitFor(() => expect(warn).toHaveBeenCalledWith(
-            '[FluentRead] 配置变更同步失败',
+            '[Nutqo] 配置变更同步失败',
             expect.objectContaining({message: 'background stopped'}),
         ));
         expect(listener).not.toHaveBeenCalled();

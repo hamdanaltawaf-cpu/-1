@@ -141,7 +141,7 @@ describe('自动配置备份 store', () => {
         try {
             expect(() => {unsubscribe = store.subscribeConfigAutoBackups(throwing);}).not.toThrow();
             expect(unsubscribe).toBeTypeOf('function');
-            expect(warning).toHaveBeenCalledWith('[FluentRead] 自动配置备份订阅通知失败', failure);
+            expect(warning).toHaveBeenCalledWith('[Nutqo] 自动配置备份订阅通知失败', failure);
             unsubscribeHealthy = store.subscribeConfigAutoBackups(healthy);
             await store.captureConfigAutoBackup({savedAt: 'while-subscribed'});
             expect(throwing).toHaveBeenCalledTimes(2);

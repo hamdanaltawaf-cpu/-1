@@ -784,7 +784,7 @@ describe('configstoreAudit lazy history and persistence recovery', () => {
         await store.saveConfig({...store.config, to: 'fr'}, {recordHistory: true});
         await vi.advanceTimersByTimeAsync(350); gate.resolve();
         await store.flushConfigHistory();
-        expect(errorLog).toHaveBeenCalledWith('[FluentRead] 配置历史保存失败', expect.any(Error));
+        expect(errorLog).toHaveBeenCalledWith('[Nutqo] 配置历史保存失败', expect.any(Error));
         expect(store.getConfigHistorySnapshot().entries.map(entry => entry.config.to)).toEqual(['en', 'fr']);
         await store.saveConfig({...store.config, to: 'de'}, {recordHistory: true, immediateHistory: true});
         expect(store.getConfigHistorySnapshot().entries.at(-1)?.config.to).toBe('de');

@@ -122,7 +122,7 @@ describe('background config message composition', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
         const h = harness(vi.fn(async () => {throw new Error('closed tab');}));
         expect(await h.send({type: 'configStorageRead', key: 'local:config'}, web)).toMatchObject({success: true, value: {marker: 'safe'}});
-        expect(warn).toHaveBeenCalledWith('[FluentRead] 网页配置通知登记失败');
+        expect(warn).toHaveBeenCalledWith('[Nutqo] 网页配置通知登记失败');
         expect(await harness().send({type: 'configStorageRead', key: 'local:config'}, web)).toMatchObject({success: true});
     });
 });

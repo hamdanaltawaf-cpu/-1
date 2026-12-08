@@ -49,7 +49,7 @@ describe('实际翻译 composition 的水合与总截止时间', () => {
         expect(f.cache.cleanup).not.toHaveBeenCalled();
         f.hydrate();
         await cleanup;
-        expect(warn).toHaveBeenCalledWith('[FluentRead] translation cache policy failed:', failure);
+        expect(warn).toHaveBeenCalledWith('[Nutqo] translation cache policy failed:', failure);
         expect(f.cache.cleanup).toHaveBeenCalledOnce();
         await expect(f.runtime.getTranslationCacheStats()).resolves.toEqual({entries: 2, bytes: 8});
         expect(f.cache.setLimits).toHaveBeenCalledTimes(2);

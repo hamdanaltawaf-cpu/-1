@@ -50,7 +50,7 @@ export function installConfigStorageBroadcast(
                 void runtime.sendRuntimeMessage(message).catch(error => {
                     // 没有打开的扩展页面时 Chrome 会报告 Receiving end；这是正常空广播。
                     if (!(error instanceof Error) || !error.message.includes('Receiving end')) {
-                        runtime.warn('[FluentRead] 扩展配置变化广播失败', error);
+                        runtime.warn('[Nutqo] 扩展配置变化广播失败', error);
                     }
                 });
                 let tabMessage: unknown = message;
@@ -67,14 +67,14 @@ export function installConfigStorageBroadcast(
                 }
                 if (runtime.broadcastTabMessage) {
                     void runtime.broadcastTabMessage(tabMessage, lifetime.signal)
-                        .catch(error => runtime.warn('[FluentRead] 网页配置变化广播失败', error));
+                        .catch(error => runtime.warn('[Nutqo] 网页配置变化广播失败', error));
                     return;
                 }
                 void runtime.queryTabs().then(tabs => disposed ? undefined : Promise.all(tabs.map(tab => (
                     typeof tab.id === 'number'
                         ? runtime.sendTabMessage(tab.id, tabMessage).catch(() => undefined)
                         : Promise.resolve()
-                )))).catch(error => runtime.warn('[FluentRead] 网页配置变化广播失败', error));
+                )))).catch(error => runtime.warn('[Nutqo] 网页配置变化广播失败', error));
             }));
         }
     } catch (error) {

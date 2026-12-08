@@ -246,7 +246,7 @@ describe('悬浮球 content runtime', () => {
       context.isInvalid = invalid;
       const {onHide} = mocks.createVueShadowUi.mock.calls[0][1].props;
       await onHide('global', {isTrusted: true});
-      expect(consoleError).toHaveBeenCalledExactlyOnceWith('[FluentRead] 保存悬浮球隐藏设置失败', error);
+      expect(consoleError).toHaveBeenCalledExactlyOnceWith('[Nutqo] 保存悬浮球隐藏设置失败', error);
       expect(mounted.remove).not.toHaveBeenCalled();
       if (invalid) expect(mocks.showPageNotice).not.toHaveBeenCalled();
       else expect(mocks.showPageNotice).toHaveBeenCalledExactlyOnceWith('无法保存悬浮球隐藏设置，请重试。', 'error');
@@ -510,7 +510,7 @@ describe('悬浮球 content runtime', () => {
     mocks.sendMessage.mockRejectedValueOnce(new Error('settings unavailable'));
     onSettingsClick({isTrusted: true});
     await Promise.resolve();
-    expect(consoleError).toHaveBeenCalledWith('[FluentRead] 打开设置页失败', expect.any(Error)); consoleError.mockRestore();
+    expect(consoleError).toHaveBeenCalledWith('[Nutqo] 打开设置页失败', expect.any(Error)); consoleError.mockRestore();
     runtime.unmountFloatingBall();
     Object.defineProperty(document, 'fullscreenElement', {configurable: true, value: null});
   });
@@ -545,7 +545,7 @@ describe('悬浮球 content runtime', () => {
     mocks.togglePopup.mockRejectedValueOnce(new Error('popup denied'));
     click({isTrusted: true, currentTarget: button});
     await Promise.resolve();
-    expect(consoleError).toHaveBeenCalledWith('[FluentRead] 打开扩展快捷面板失败', expect.any(Error));
+    expect(consoleError).toHaveBeenCalledWith('[Nutqo] 打开扩展快捷面板失败', expect.any(Error));
     click({isTrusted: true, currentTarget: button});
     await Promise.resolve();
     expect(mocks.createAnchoredPopup).toHaveBeenCalledOnce();
@@ -582,8 +582,8 @@ describe('悬浮球 content runtime', () => {
     await Promise.resolve();
     await Promise.resolve();
 
-    expect(consoleError).toHaveBeenCalledWith('[FluentRead] 悬浮球挂载失败', expect.any(Error));
-    expect(consoleError).toHaveBeenCalledWith('[FluentRead] 打开扩展快捷面板失败', expect.any(Error));
+    expect(consoleError).toHaveBeenCalledWith('[Nutqo] 悬浮球挂载失败', expect.any(Error));
+    expect(consoleError).toHaveBeenCalledWith('[Nutqo] 打开扩展快捷面板失败', expect.any(Error));
     expect(consoleError).toHaveBeenCalledWith('Failed to save config:', expect.any(Error));
     runtime.unmountFloatingBall();
     consoleError.mockRestore();
@@ -641,7 +641,7 @@ describe('悬浮球 content runtime', () => {
     try {
       const old=runtime.mountFloatingBall({} as never);runtime.unmountFloatingBall();const current=runtime.mountFloatingBall();
       first.reject(new Error('old mount failed'));await expect(old).resolves.toBeNull();
-      expect(consoleError).toHaveBeenCalledWith('[FluentRead] 悬浮球挂载失败',expect.any(Error));
+      expect(consoleError).toHaveBeenCalledWith('[Nutqo] 悬浮球挂载失败',expect.any(Error));
       expect(runtime.mountFloatingBall()).toBe(current);second.resolve(live);await current;
       expect(runtime.toggleFloatingBallTranslation()).toBe(true);expect(live.remove).not.toHaveBeenCalled();
     } finally {runtime.unmountFloatingBall();consoleError.mockRestore();}
@@ -674,7 +674,7 @@ describe('悬浮球 content runtime', () => {
     try {
       await expect(runtime.mountFloatingBall(context)).resolves.toBeNull();
       await current!;
-      expect(consoleError).toHaveBeenCalledExactlyOnceWith('[FluentRead] 悬浮球挂载失败', error);
+      expect(consoleError).toHaveBeenCalledExactlyOnceWith('[Nutqo] 悬浮球挂载失败', error);
       const {presentation} = mocks.createVueShadowUi.mock.calls[1][1].props;
       mocks.subscribeConfig.mock.calls[0][0]({...mocks.config, floatingBallCompact: true});
       expect(presentation.compact).toBe(true);
@@ -744,7 +744,7 @@ describe('悬浮球 content runtime', () => {
       if(failure==='show')mocks.showPageNotice.mockImplementationOnce(()=>{throw new Error('notice unavailable');});
       else {Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});vi.spyOn(document,'addEventListener').mockImplementationOnce(()=>{throw new Error('listener unavailable');});}
       runtime.mountFloatingBall(ctx);
-      expect(consoleError).toHaveBeenCalledWith('[FluentRead] 悬浮球恢复提示失败',expect.any(Error));
+      expect(consoleError).toHaveBeenCalledWith('[Nutqo] 悬浮球恢复提示失败',expect.any(Error));
       const stale=ui(),live=ui({toggleTranslation:vi.fn()});first.resolve(stale);
       await vi.waitFor(()=>expect(mocks.createVueShadowUi).toHaveBeenCalledTimes(3));third.resolve(live);
       await vi.waitFor(()=>expect(runtime.toggleFloatingBallTranslation()).toBe(true));
@@ -790,7 +790,7 @@ describe('悬浮球 content runtime', () => {
     Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});
     document.dispatchEvent(new Event('visibilitychange'));document.dispatchEvent(new Event('visibilitychange'));
     expect(mocks.showPageNotice).toHaveBeenCalledTimes(mode==='show'||mode==='fail'?1:0);
-    if(mode==='fail')expect(consoleError).toHaveBeenCalledWith('[FluentRead] 悬浮球恢复提示失败',expect.any(Error));
+    if(mode==='fail')expect(consoleError).toHaveBeenCalledWith('[Nutqo] 悬浮球恢复提示失败',expect.any(Error));
     runtime.unmountFloatingBall();const one=ui(),two=ui();first.resolve(one);second.resolve(two);
     await vi.waitFor(()=>{expect(one.remove).toHaveBeenCalledOnce();expect(two.remove).toHaveBeenCalledOnce();});
     if(mode==='off')Object.assign(mocks.config,{on:true});
@@ -805,7 +805,7 @@ describe('悬浮球 content runtime', () => {
       await runtime.mountFloatingBall({} as never);expect(runtime.toggleFloatingBallTranslation()).toBe(true);
       if(phase==='unmount')mocks.dismissPageNotice.mockImplementationOnce(()=>{throw new Error('dismiss failed');});
       runtime.unmountFloatingBall();expect(live.remove).toHaveBeenCalledOnce();
-      expect(consoleError).toHaveBeenCalledWith('[FluentRead] 悬浮球恢复提示清理失败',expect.any(Error));
+      expect(consoleError).toHaveBeenCalledWith('[Nutqo] 悬浮球恢复提示清理失败',expect.any(Error));
     } finally {runtime.unmountFloatingBall();consoleError.mockRestore();}
   });
 
@@ -818,7 +818,7 @@ describe('悬浮球 content runtime', () => {
       runtime.mountFloatingBall(ctx);runtime.unmountFloatingBall();runtime.mountFloatingBall(ctx);runtime.unmountFloatingBall();runtime.mountFloatingBall(ctx);
       vi.spyOn(document,'removeEventListener').mockImplementationOnce(()=>{throw new Error('remove failed');});runtime.unmountFloatingBall();
       Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});document.dispatchEvent(new Event('visibilitychange'));
-      expect(mocks.showPageNotice).not.toHaveBeenCalled();expect(consoleError).toHaveBeenCalledWith('[FluentRead] 悬浮球恢复提示清理失败',expect.any(Error));
+      expect(mocks.showPageNotice).not.toHaveBeenCalled();expect(consoleError).toHaveBeenCalledWith('[Nutqo] 悬浮球恢复提示清理失败',expect.any(Error));
       const one=ui(),two=ui();first.resolve(one);second.resolve(two);await vi.waitFor(()=>{expect(one.remove).toHaveBeenCalledOnce();expect(two.remove).toHaveBeenCalledOnce();});
     } finally {runtime.unmountFloatingBall();vi.restoreAllMocks();}
   });
@@ -919,7 +919,7 @@ describe('全文翻译进度面板 content runtime', () => {
 
     await expect(runtime.mountTranslationProgressPanel({} as never)).resolves.toBeNull();
     await expect(runtime.mountTranslationProgressPanel()).resolves.toEqual({panel: true});
-    expect(consoleError).toHaveBeenCalledWith('[FluentRead] 翻译进度面板挂载失败', expect.any(Error));
+    expect(consoleError).toHaveBeenCalledWith('[Nutqo] 翻译进度面板挂载失败', expect.any(Error));
     runtime.unmountTranslationProgressPanel();
     consoleError.mockRestore();
   });

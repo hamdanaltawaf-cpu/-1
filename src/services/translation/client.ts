@@ -100,14 +100,14 @@ const translationCountPersistence = createConfigCountPersistenceQueue({
   retryDelayMs: COUNT_SAVE_RETRY_INTERVAL,
   maxAutomaticRetries: COUNT_SAVE_MAX_AUTOMATIC_RETRIES,
   persist: persistCountIncrement,
-  onError: (error) => console.error('[FluentRead] 保存翻译计数失败:', error),
+  onError: (error) => console.error('[Nutqo] 保存翻译计数失败:', error),
 });
 const videoCountPersistence = createConfigCountPersistenceQueue({
   delayMs: VIDEO_COUNT_SAVE_INTERVAL,
   retryDelayMs: COUNT_SAVE_RETRY_INTERVAL,
   maxAutomaticRetries: COUNT_SAVE_MAX_AUTOMATIC_RETRIES,
   persist: persistCountIncrement,
-  onError: (error) => console.error('[FluentRead] 保存视频翻译计数失败:', error),
+  onError: (error) => console.error('[Nutqo] 保存视频翻译计数失败:', error),
 });
 
 function createAbortError(): Error {

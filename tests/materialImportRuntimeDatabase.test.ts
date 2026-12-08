@@ -136,11 +136,11 @@ it('reports committed corruption cleanup even if runtime is disposed before the 
   try {
     await arrived;
     expect(await other.table('stageFrames').count()).toBe(0); expect(await other.table('stageSessions').count()).toBe(0);
-    expect(warnings).toEqual(['[FluentRead] 材料恢复暂存元数据损坏，请检查材料与备份。']);
+    expect(warnings).toEqual(['[Nutqo] 材料恢复暂存元数据损坏，请检查材料与备份。']);
     expect(JSON.stringify(warnings)).not.toContain(cap.token);
     dispose(); deliver(); await new Promise(resolve => setTimeout(resolve, 10));
     expect(warnings.filter(message => message.includes('元数据损坏'))).toHaveLength(1);
-    expect(warnings.every(message => message === '[FluentRead] 材料恢复暂存元数据损坏，请检查材料与备份。'
-      || message === '[FluentRead] 材料恢复暂存维护未确认，将在后续维护时重试')).toBe(true);
+    expect(warnings.every(message => message === '[Nutqo] 材料恢复暂存元数据损坏，请检查材料与备份。'
+      || message === '[Nutqo] 材料恢复暂存维护未确认，将在后续维护时重试')).toBe(true);
   } finally {deliver(); dispose(); transaction.mockRestore();}
 });

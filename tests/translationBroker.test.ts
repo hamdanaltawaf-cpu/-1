@@ -2522,7 +2522,7 @@ describe('translation broker', () => {
         expect(bodyCalls[1]?.[0]).toMatchObject({context: '', pageContext: ''});
         expect(mocks.cacheSet.mock.calls.some(([, value]) => String(value).includes('<webpage_context>'))).toBe(false);
         expect(warning).toHaveBeenCalledWith(
-            '[FluentRead] AI page context leaked into translation; retrying once without page context:',
+            '[Nutqo] AI page context leaked into translation; retrying once without page context:',
             expect.any(Error),
         );
 
@@ -2947,7 +2947,7 @@ describe('translation broker', () => {
         });
         expect(bodyCalls[1]?.[0]).toMatchObject({origin, context: '', pageContext: ''});
         expect(warning).toHaveBeenCalledWith(
-            '[FluentRead] AI page context leaked into translation; retrying once without page context:',
+            '[Nutqo] AI page context leaked into translation; retrying once without page context:',
             expect.any(Error),
         );
         expect(warning).toHaveBeenCalledTimes(1);
@@ -3268,7 +3268,7 @@ describe('translation broker', () => {
         expect(bodyCalls).toHaveLength(2);
         expect(bodyCalls[1]?.[0]).toMatchObject({context: '', pageContext: ''});
         expect(warning).toHaveBeenCalledWith(
-            '[FluentRead] AI page context leaked into multi-segment translation; retrying once without page context:',
+            '[Nutqo] AI page context leaked into multi-segment translation; retrying once without page context:',
             expect.any(Error),
         );
         warning.mockRestore();
@@ -3697,7 +3697,7 @@ describe('translation broker', () => {
         await expect(translateWithCache({origin: 'Failed summary', pageContext: summaryContext('Failed context')})).resolves.toBe('Failed summary-译文');
         expect(mocks.service).toHaveBeenLastCalledWith(expect.objectContaining({pageContext: summaryContext('Failed context')}));
         expect(summaryWarn).toHaveBeenCalledWith(
-            '[FluentRead] page context summary failed; using extracted context:',
+            '[Nutqo] page context summary failed; using extracted context:',
             expect.any(Error),
         );
         summaryWarn.mockRestore();
@@ -4048,7 +4048,7 @@ describe('translation broker', () => {
         await vi.advanceTimersByTimeAsync(1);
         await expect(request).resolves.toBe('宽限期首译');
         expect(warn).toHaveBeenCalledWith(
-            '[FluentRead] translation cache write timed out:',
+            '[Nutqo] translation cache write timed out:',
             expect.any(Error),
         );
 
@@ -4129,7 +4129,7 @@ describe('translation broker', () => {
 
         lateFailure.reject(failure);
         await flushMicrotasks(100);
-        expect(warn).toHaveBeenCalledWith('[FluentRead] translation cache write failed:', failure);
+        expect(warn).toHaveBeenCalledWith('[Nutqo] translation cache write failed:', failure);
 
         await expect(translateWithCache({origin: 'Late failed persistence'}))
             .resolves.toBe('持久化失败后重译');
@@ -4169,7 +4169,7 @@ describe('translation broker', () => {
 
         await expect(translateWithCache({origin: 'Rejected set'})).resolves.toBe('成功译文');
         await flushMicrotasks();
-        expect(warn).toHaveBeenCalledWith('[FluentRead] translation cache write failed:', failure);
+        expect(warn).toHaveBeenCalledWith('[Nutqo] translation cache write failed:', failure);
     });
 
     it('clear 等待已开始的迟到写，随后清库避免旧译文复活', async () => {
@@ -5421,7 +5421,7 @@ describe('translation broker', () => {
         await vi.advanceTimersByTimeAsync(25);
         await expect(first).resolves.toBe('用量宽限译文');
         expect(warn).toHaveBeenCalledWith(
-            '[FluentRead] model usage write timed out:',
+            '[Nutqo] model usage write timed out:',
             expect.any(Error),
         );
 

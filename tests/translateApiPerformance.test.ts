@@ -1401,7 +1401,7 @@ describe('translation API request lifecycle performance', () => {
       mocks.persistCountIncrement.mockRejectedValueOnce(error).mockResolvedValue(1);
       await expect(translateVideoText('Subtitle source')).resolves.toBe('字幕译文');
       await vi.advanceTimersByTimeAsync(10_000);
-      expect(log).toHaveBeenCalledWith('[FluentRead] 保存视频翻译计数失败:', error);
+      expect(log).toHaveBeenCalledWith('[Nutqo] 保存视频翻译计数失败:', error);
       await vi.advanceTimersByTimeAsync(1000);
       expect(mocks.persistCountIncrement).toHaveBeenCalledTimes(2);
       expect(mocks.persistCountIncrement.mock.calls[0][2]).toBe(mocks.persistCountIncrement.mock.calls[1][2]);

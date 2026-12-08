@@ -43,7 +43,7 @@ export function createTranslationAvailability(deps: AvailabilityDependencies) {
     });
     // 启动时可能还没有翻译请求监听 ready；记录不含配置的诊断，保留原拒绝供后续调用者读取。
     void ready.catch(() => {
-        try {console.error('[FluentRead] translation availability initialization failed; check configuration storage.');}
+        try {console.error('[Nutqo] translation availability initialization failed; check configuration storage.');}
         catch { /* 诊断端口失效不再派生未处理拒绝。 */ }
     });
 

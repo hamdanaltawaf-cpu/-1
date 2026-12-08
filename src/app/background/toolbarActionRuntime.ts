@@ -35,7 +35,7 @@ export function handleToolbarQuickPanelClick(menuItemId: unknown, tab: ContextMe
     if (menuItemId !== TOOLBAR_QUICK_PANEL_MENU_ID) return false;
     void configReady.then(async () => {
         if (config.toolbarClickAction === 'translate' && isBrowserTabId(tab?.id)) await openToolbarQuickPanel(tab.id);
-    }).catch(error => console.error('[FluentRead] 快捷面板打开失败', error));
+    }).catch(error => console.error('[Nutqo] 快捷面板打开失败', error));
     return true;
 }
 
@@ -50,7 +50,7 @@ export function installToolbarActionRuntime(states: TabTranslationStateStore): v
     const syncPopup = (): void => {
         const popup = config.toolbarClickAction === 'translate' ? '' : defaultPopup;
         popupQueue = popupQueue.then(() => action.setPopup({popup}))
-            .catch(error => console.error('[FluentRead] 工具栏点击设置同步失败', error));
+            .catch(error => console.error('[Nutqo] 工具栏点击设置同步失败', error));
     };
     const ready = configReady.then(() => {
         syncPopup();
@@ -93,7 +93,7 @@ export function installToolbarActionRuntime(states: TabTranslationStateStore): v
         };
         const job = (queues.get(tabId) ?? Promise.resolve()).then(execute).catch(async () => {
             // 内部页和失去内容脚本的网页无法接收通知；打开面板供用户查看状态和更换设置。
-            if (enabled()) await openToolbarQuickPanel(tabId).catch(error => console.error('[FluentRead] 快捷面板打开失败', error));
+            if (enabled()) await openToolbarQuickPanel(tabId).catch(error => console.error('[Nutqo] 快捷面板打开失败', error));
         }).finally(() => {if (queues.get(tabId) === job) queues.delete(tabId);});
         queues.set(tabId, job);
     });

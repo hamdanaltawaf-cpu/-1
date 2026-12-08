@@ -173,7 +173,7 @@ describe('material import background registration',()=>{
     await vi.waitFor(()=>expect(p.messages).toHaveLength(1));
     expect(p.messages[0]).toMatchObject({ok:true});
     expect(m.warn).toHaveBeenCalledOnce();
-    expect(m.warn).toHaveBeenCalledWith('[FluentRead] 材料恢复暂存元数据损坏，请检查材料与备份。');
+    expect(m.warn).toHaveBeenCalledWith('[Nutqo] 材料恢复暂存元数据损坏，请检查材料与备份。');
     expect(JSON.stringify(m.warn.mock.calls)).not.toContain(capability.token);
     dispose();
   });
