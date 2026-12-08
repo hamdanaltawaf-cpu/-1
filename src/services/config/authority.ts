@@ -131,7 +131,7 @@ export function createConfigAuthority(dependencies: ConfigAuthorityDependencies)
 
     function notifyListener(listener: ConfigListener, snapshot: Config): void {
         try {listener(snapshot);}
-        catch {console.warn('[FluentRead] 配置订阅通知失败');}
+        catch {console.warn('[Nutqo] 配置订阅通知失败');}
     }
 
     function notifyListeners(nextConfig: Config): void {
@@ -345,7 +345,7 @@ export function createConfigAuthority(dependencies: ConfigAuthorityDependencies)
             });
             credentialWatchRegistered = true;
         } catch (error) {
-            console.warn('[FluentRead] 持久凭据监听不可用', error);
+            console.warn('[Nutqo] 持久凭据监听不可用', error);
         }
     }
 
@@ -510,7 +510,7 @@ export function createConfigAuthority(dependencies: ConfigAuthorityDependencies)
             if (sessionReadError && legacyCredentialPolicyPresent) {
                 configStorageWritesBlocked = true;
                 lastPersistedSerialized = serialized;
-                console.warn('[FluentRead] 旧会话凭据暂不可读，保留原记录并暂停配置写入', sessionReadError);
+                console.warn('[Nutqo] 旧会话凭据暂不可读，保留原记录并暂停配置写入', sessionReadError);
                 registerCredentialWatch();
                 return;
             }
@@ -553,12 +553,12 @@ export function createConfigAuthority(dependencies: ConfigAuthorityDependencies)
             configStorageWritesBlocked = true;
             if (initialized) {
                 lastPersistedSerialized = serializeConfig(config);
-                console.error('[FluentRead] 配置安全迁移未完成，保留当前运行时与旧存储以便重试', error);
+                console.error('[Nutqo] 配置安全迁移未完成，保留当前运行时与旧存储以便重试', error);
                 return;
             }
             // local:config 已成功读取时至少保留其公开字段；凭据相关 I/O 的失败不能把计数等
             // 用户状态回滚到默认值。若连公开配置也无法读取，才使用安全默认配置。
-            console.error('[FluentRead] 配置读取或安全迁移失败，保留已读取的公开配置', error);
+            console.error('[Nutqo] 配置读取或安全迁移失败，保留已读取的公开配置', error);
             const fallback = safePublicConfig ?? new Config();
             initialized = true;
             lastPersistedSerialized = safePublicConfig ? serializeConfig(fallback) : '';

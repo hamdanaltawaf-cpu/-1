@@ -1154,7 +1154,7 @@ describe('49F real Vue partial construction disposal and retry', () => {
             expect(ui.uiContainer.querySelector('[role="dialog"]')).not.toBeNull();
             expect(() => ui!.remove()).not.toThrow();
             expect(ui.shadowHost.isConnected).toBe(false); expect(ui.uiContainer.childNodes.length).toBe(0);
-            expect(client.stops[0]).toHaveBeenCalledOnce(); expect(error).toHaveBeenCalledWith('[FluentRead] Vue UI 卸载失败', cleanupFailure);
+            expect(client.stops[0]).toHaveBeenCalledOnce(); expect(error).toHaveBeenCalledWith('[Nutqo] Vue UI 卸载失败', cleanupFailure);
             ctx.invalidate(); expect(client.stops[0]).toHaveBeenCalledOnce();
             await client.deliverLateWork();
         } finally {try {ui?.remove();} catch {} try {ctx.invalidate();} catch {} vi.doUnmock('wxt/browser');}

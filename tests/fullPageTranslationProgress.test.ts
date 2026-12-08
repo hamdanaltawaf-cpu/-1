@@ -368,7 +368,7 @@ describe('全文翻译进度', () => {
 
     expect(healthy).toHaveBeenLastCalledWith(expect.objectContaining({sessionId, running: 0}));
     expect(consoleError).toHaveBeenCalledWith(
-      '[FluentRead] 全文翻译进度订阅者执行失败',
+      '[Nutqo] 全文翻译进度订阅者执行失败',
       expect.any(Error),
     );
 

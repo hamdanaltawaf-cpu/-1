@@ -23,7 +23,7 @@ export function installTranslationCacheCleanup(): void {
     const cleanup = () => {
         if (cleaning) return;
         cleaning = Promise.resolve().then(cleanupTranslationCache)
-            .catch(() => {console.warn('[FluentRead] 翻译缓存清理失败，将在下次维护时重试');})
+            .catch(() => {console.warn('[Nutqo] 翻译缓存清理失败，将在下次维护时重试');})
             .finally(() => {cleaning = undefined;});
     };
     cleanup();
@@ -38,5 +38,5 @@ export function installTranslationCacheCleanup(): void {
                 periodInMinutes: 24 * 60,
             });
         }
-    }).catch(() => {console.warn('[FluentRead] 翻译缓存定期维护任务安装失败');});
+    }).catch(() => {console.warn('[Nutqo] 翻译缓存定期维护任务安装失败');});
 }

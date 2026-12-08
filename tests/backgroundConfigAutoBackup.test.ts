@@ -231,7 +231,7 @@ describe('background 自动配置备份', () => {
         await installed.ready;
         alarmFailure.fire();
         await vi.waitFor(() => expect(alarmWarn).toHaveBeenCalledWith(
-            '[FluentRead] 自动配置备份执行失败',
+            '[Nutqo] 自动配置备份执行失败',
             expect.objectContaining({message: 'capture failed'}),
         ));
 
@@ -247,7 +247,7 @@ describe('background 自动配置备份', () => {
         });
         await failed.ready;
         expect(installWarn).toHaveBeenCalledWith(
-            '[FluentRead] 自动配置备份任务安装失败',
+            '[Nutqo] 自动配置备份任务安装失败',
             expect.objectContaining({message: 'ready failed'}),
         );
     });

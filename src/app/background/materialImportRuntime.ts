@@ -85,7 +85,7 @@ export function installMaterialImportRuntime(options: Options): () => void {
     };
     const reportCleanupCorruption = () => {
         // 仅由 stage 的事务完成事件调用，不包含材料、会话 ID 或令牌。
-        try {options.maintenance?.warn('[FluentRead] 材料恢复暂存元数据损坏，请检查材料与备份。');} catch { /* 不改变已提交的事务。 */ }
+        try {options.maintenance?.warn('[Nutqo] 材料恢复暂存元数据损坏，请检查材料与备份。');} catch { /* 不改变已提交的事务。 */ }
     };
     const ensureService = (): Service => service ??= options.createStage(reportCleanupCorruption);
     const runCleanup = (stage: Service['stage']): Promise<unknown> => {
@@ -113,7 +113,7 @@ export function installMaterialImportRuntime(options: Options): () => void {
             if (warnedBackpressure) return;
             warnedBackpressure = true;
         }
-        try {maintenance?.warn('[FluentRead] 材料恢复暂存维护未确认，将在后续维护时重试');} catch {/* 诊断不可改变清理状态。 */}
+        try {maintenance?.warn('[Nutqo] 材料恢复暂存维护未确认，将在后续维护时重试');} catch {/* 诊断不可改变清理状态。 */}
     };
     const serialize = <T>(task: () => Promise<T>): Promise<T> => {
         if (scheduledCount >= MAX_MAINTENANCE_OPERATIONS) return Promise.reject(Object.assign(Error('maintenance busy'), {name: 'MaterialMaintenanceBusyError'}));

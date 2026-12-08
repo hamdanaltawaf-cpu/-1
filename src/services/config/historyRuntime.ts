@@ -40,7 +40,7 @@ export function createConfigHistoryRuntime(ports: ConfigHistoryRuntimePorts) {
     function ensureConfigHistoryReady(): Promise<void> {return historyReadyPromise ??= initializeConfigHistory();}
     function notifyHistoryListener(listener: ConfigHistoryListener, snapshot: ConfigHistoryState): void {
         try {listener(snapshot);}
-        catch {console.warn('[FluentRead] 配置历史订阅通知失败');}
+        catch {console.warn('[Nutqo] 配置历史订阅通知失败');}
     }
     function notifyHistoryListeners(): void {
         // 唯一调用方 setHistoryState 已先安装完整状态，订阅失败不改变已提交游标。
@@ -130,7 +130,7 @@ export function createConfigHistoryRuntime(ports: ConfigHistoryRuntimePorts) {
                             if (revision === historyStorageRevision) handleStoredHistoryChange(latest);
                         }
                     } catch (error) {
-                        console.warn('[FluentRead] 配置历史可恢复投影迁移暂未落盘', error);
+                        console.warn('[Nutqo] 配置历史可恢复投影迁移暂未落盘', error);
                     }
                 }
             } else {
@@ -141,7 +141,7 @@ export function createConfigHistoryRuntime(ports: ConfigHistoryRuntimePorts) {
             // 旧读失败也不能覆盖期间已收到的有效历史。
             if (readRevision !== historyStorageRevision) return;
             setHistoryState(createBaselineConfigHistory(ports.getConfig(), ports.getRevision()), false);
-            console.error('[FluentRead] 配置历史读取失败，使用当前配置快照', error);
+            console.error('[Nutqo] 配置历史读取失败，使用当前配置快照', error);
         }
     }
 
@@ -172,7 +172,7 @@ export function createConfigHistoryRuntime(ports: ConfigHistoryRuntimePorts) {
             if (historyFlushPromise === current) historyFlushPromise = null;
         };
         void current.then(clearIfCurrent, clearIfCurrent);
-        void current.catch((error) => console.error('[FluentRead] 配置历史保存失败', error));
+        void current.catch((error) => console.error('[Nutqo] 配置历史保存失败', error));
         return current;
     }
 

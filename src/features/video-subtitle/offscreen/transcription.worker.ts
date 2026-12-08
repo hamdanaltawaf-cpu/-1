@@ -144,7 +144,7 @@ async function canUseWebGpu(): Promise<boolean> {
 function disableWebGpu(reason: unknown): void {
   if (webGpuDisabled) return;
   webGpuDisabled = true;
-  console.warn('[FluentRead] 本地视频 Worker 已禁用 WebGPU，当前生命周期改用 WASM', reason);
+  console.warn('[Nutqo] 本地视频 Worker 已禁用 WebGPU，当前生命周期改用 WASM', reason);
 }
 
 async function createWasmTranscriber(modelId: string, model: ReturnType<typeof normalizeVideoLocalTranscriptionModel>): Promise<LocalTranscriber> {
@@ -178,7 +178,7 @@ async function createWasmTranscriber(modelId: string, model: ReturnType<typeof n
   } catch (q4Error) {
     // Small 的质量档位固定 FP32 encoder/q4 decoder；失败不偷偷下载另一整组精度。
     if (model === 'small') throw q4Error;
-    console.warn('[FluentRead] Worker WASM/q4 Whisper 初始化失败，退回 WASM/q8', q4Error);
+    console.warn('[Nutqo] Worker WASM/q4 Whisper 初始化失败，退回 WASM/q8', q4Error);
     // q8 是真实 fallback；写入当前选择的缓存，后续重建 worker 不会再次下载。
     await cacheVideoAiQ8ModelFiles(model);
     return create('q8');
@@ -212,7 +212,7 @@ async function createLocalTranscriber(
       transcriberEncoderDtype = model === 'small' ? 'fp32' : 'q4';
       transcriberGpuInfo = webGpuProbeInfo;
       transcriberThreads = 0;
-      console.info('[FluentRead] 本地视频 Worker 使用 WebGPU/q4 推理', transcriberGpuInfo);
+      console.info('[Nutqo] 本地视频 Worker 使用 WebGPU/q4 推理', transcriberGpuInfo);
       return gpuTranscriber;
     } catch (error) {
       disableWebGpu(error);
@@ -225,7 +225,7 @@ async function createLocalTranscriber(
       transcriberGpuInfo = '';
       transcriberDtype = undefined;
       transcriberEncoderDtype = undefined;
-      console.warn('[FluentRead] Worker WebGPU Whisper 初始化失败，请求 fresh WASM Worker', error);
+      console.warn('[Nutqo] Worker WebGPU Whisper 初始化失败，请求 fresh WASM Worker', error);
       throw new WebGpuFallbackError(error);
     }
   }
@@ -234,7 +234,7 @@ async function createLocalTranscriber(
   const transcriber = await createWasmTranscriber(modelId, model);
   transcriberBackend = 'wasm';
   transcriberGpuInfo = '';
-  console.info(`[FluentRead] 本地视频 Worker 使用 WASM/${transcriberDtype} 推理（${transcriberThreads} 线程）`);
+  console.info(`[Nutqo] 本地视频 Worker 使用 WASM/${transcriberDtype} 推理（${transcriberThreads} 线程）`);
   return transcriber;
 }
 
@@ -483,7 +483,7 @@ async function transcribeAudio(request: WorkerRequest): Promise<WorkerTranscript
     if (!(error instanceof WebGpuFallbackError)) throw error;
     disableWebGpu(error);
     await disposeTranscriber();
-    console.warn('[FluentRead] Worker GPU Whisper 请求失败，请求 fresh WASM Worker', error);
+    console.warn('[Nutqo] Worker GPU Whisper 请求失败，请求 fresh WASM Worker', error);
     throw error;
   }
 }
@@ -501,7 +501,7 @@ async function disposeTranscriber(): Promise<void> {
     const transcriber = current ? await current : null;
     await transcriber?.dispose?.();
   } catch (error) {
-    console.warn('[FluentRead] Worker 释放本地视频模型失败', error);
+    console.warn('[Nutqo] Worker 释放本地视频模型失败', error);
   }
 }
 

@@ -203,7 +203,7 @@ function finalizeThinkingPayload(
     const customBody = currentCustomBody(current, service);
     const customFields = parseCustomBody(customBody);
     // 同一请求的高级 JSON 只解析一次；顶层字段仍按 mergeCustomBody 的浅合并顺序优先。
-    if (customFields === undefined) console.warn('[FluentRead] 自定义请求体必须是合法的 JSON 对象，已忽略');
+    if (customFields === undefined) console.warn('[Nutqo] 自定义请求体必须是合法的 JSON 对象，已忽略');
     const customized = customFields === undefined ? payload : {...payload, ...customFields};
     // 高级请求体显式替换模型时，其能力可能与设置页选中的模型完全不同。
     // 此时不猜自动字段；用户在同一请求体中提供的 thinking/reasoning 仍会保留。

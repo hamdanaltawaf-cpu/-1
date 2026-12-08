@@ -65,7 +65,7 @@ describe('右键菜单原生写入的异步归属', () => {
         state.config.toolbarClickAction = 'translate';hydration.resolve();await settle();expect(api.tabs.create).toHaveBeenCalledOnce();
         const error = new Error('panel failed'), log = vi.spyOn(console, 'error').mockImplementation(() => {});
         api.tabs.create.mockRejectedValueOnce(error);click({menuItemId: 'fluentread-toolbar-quick-panel'}, {id: 9});await settle();
-        expect(log).toHaveBeenCalledExactlyOnceWith('[FluentRead] 快捷面板打开失败', error);
+        expect(log).toHaveBeenCalledExactlyOnceWith('[Nutqo] 快捷面板打开失败', error);
     });
     it('结构创建后的活动页查询遇到配置变化时不回源，也不拖住菜单关闭', async () => {
         const query = deferred();

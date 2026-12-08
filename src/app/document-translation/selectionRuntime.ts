@@ -288,7 +288,7 @@ export function mountDocumentSelectionTranslation(
         enabled: () => config.on !== false && config.disableSelectionTranslator !== true && config.selectionTranslatorMode !== 'disabled',
         subscribe: listener => subscribeConfig(listener),
         mountOverlay: mountPdfSelectionOverlay,
-        onError: error => console.error('[FluentRead] PDF 划词卡片挂载失败', error),
+        onError: error => console.error('[Nutqo] PDF 划词卡片挂载失败', error),
         installContextMenu: installDocumentSelectionContextMenu,
     },
 ): {dispose(): void; refresh(): void} {

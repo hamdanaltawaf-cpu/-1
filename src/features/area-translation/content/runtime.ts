@@ -35,7 +35,7 @@ export function mountAreaTranslator(ctx?: ContentScriptContext): void {
   document.addEventListener('keydown', (event) => {
     if (!shouldStartAreaTranslationFromHotkey(event, config, document)) return;
     event.preventDefault();
-    void activateAreaTranslator().catch((error: unknown) => console.error('[FluentRead] 圈选翻译挂载失败', error));
+    void activateAreaTranslator().catch((error: unknown) => console.error('[Nutqo] 圈选翻译挂载失败', error));
   }, {capture: true, signal: controller.signal});
   releaseContextMenuHandler = setAreaContextMenuHandler(() => {
     if (controller.signal.aborted || config.on === false || config.selectionAreaEnabled !== true) return false;

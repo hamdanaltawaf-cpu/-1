@@ -50,7 +50,7 @@ describe('background maintenance composition', () => {
         const failure = vi.spyOn(vocabularyBookDb.undo, 'where').mockImplementationOnce(() => {throw new Error('private storage details');});
         try {
             installBackgroundMaintenance();
-            await vi.waitFor(() => expect(warn).toHaveBeenCalledWith('[FluentRead] 词书撤销记录清理失败'));
+            await vi.waitFor(() => expect(warn).toHaveBeenCalledWith('[Nutqo] 词书撤销记录清理失败'));
             expect(JSON.stringify(warn.mock.calls)).not.toContain('private storage details');
         } finally {failure.mockRestore();}
     });
@@ -81,7 +81,7 @@ describe('background maintenance composition', () => {
         const scripting = {getRegisteredContentScripts: vi.fn(async () => [{id: RETIRED_DYNAMIC_CONTENT_SCRIPT_IDS[0]}]), unregisterContentScripts: vi.fn(async () => undefined)};
         if (where === 'lookup') scripting.getRegisteredContentScripts.mockRejectedValueOnce(error);else scripting.unregisterContentScripts.mockRejectedValueOnce(error);
         const f = browserFixture(scripting);installBackgroundMaintenance();
-        await vi.waitFor(() => expect(warn).toHaveBeenCalledWith('[FluentRead] 清理退役动态内容脚本失败', error));
+        await vi.waitFor(() => expect(warn).toHaveBeenCalledWith('[Nutqo] 清理退役动态内容脚本失败', error));
         await vi.waitFor(() => expect(f.alarms.create).toHaveBeenCalledTimes(3));
         f.fire(TRANSLATION_CACHE_CLEANUP_ALARM);await vi.waitFor(() => expect(ports.cleanup).toHaveBeenCalledTimes(2));
         expect(ports.capture).toHaveBeenCalledOnce();
@@ -90,8 +90,8 @@ describe('background maintenance composition', () => {
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => {}), f = browserFixture();
         const backupFailure = new Error('backup failure');ports.capture.mockRejectedValueOnce(backupFailure);ports.cleanup.mockRejectedValueOnce(new Error('cache failure'));
         installBackgroundMaintenance();
-        await vi.waitFor(() => expect(warn).toHaveBeenCalledWith('[FluentRead] 自动配置备份执行失败', backupFailure));
-        await vi.waitFor(() => expect(warn).toHaveBeenCalledWith('[FluentRead] 翻译缓存清理失败，将在下次维护时重试'));
+        await vi.waitFor(() => expect(warn).toHaveBeenCalledWith('[Nutqo] 自动配置备份执行失败', backupFailure));
+        await vi.waitFor(() => expect(warn).toHaveBeenCalledWith('[Nutqo] 翻译缓存清理失败，将在下次维护时重试'));
         await vi.waitFor(() => expect(f.alarms.create).toHaveBeenCalledTimes(3));
         f.fire(CONFIG_AUTO_BACKUP_ALARM);f.fire(TRANSLATION_CACHE_CLEANUP_ALARM);
         await vi.waitFor(() => {expect(ports.capture).toHaveBeenCalledTimes(2);expect(ports.cleanup).toHaveBeenCalledTimes(2);});
@@ -99,7 +99,7 @@ describe('background maintenance composition', () => {
     it('reports failed backup hydration while leaving cache maintenance usable', async () => {
         const ready = deferred();ports.ready = ready.promise;const warn = vi.spyOn(console, 'warn').mockImplementation(() => {}), f = browserFixture();
         installBackgroundMaintenance();const error = new Error('backup hydration failed');ready.reject(error);
-        await vi.waitFor(() => expect(warn).toHaveBeenCalledWith('[FluentRead] 自动配置备份任务安装失败', error));
+        await vi.waitFor(() => expect(warn).toHaveBeenCalledWith('[Nutqo] 自动配置备份任务安装失败', error));
         await vi.waitFor(() => expect(ports.cleanup).toHaveBeenCalledOnce());
         expect(ports.capture).not.toHaveBeenCalled();
         f.fire(TRANSLATION_CACHE_CLEANUP_ALARM);await vi.waitFor(() => expect(ports.cleanup).toHaveBeenCalledTimes(2));

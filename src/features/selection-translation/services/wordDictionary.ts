@@ -855,7 +855,7 @@ export function createWordDictionaryLookup(options: WordDictionaryLookupOptions 
             } catch (error) {
                 if (settled) return;
                 failed = true;
-                warn(`[FluentRead] word provider ${provider.id} unavailable`, error);
+                warn(`[Nutqo] word provider ${provider.id} unavailable`, error);
             }
         };
         void (async () => {

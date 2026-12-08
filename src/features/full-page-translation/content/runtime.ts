@@ -180,7 +180,7 @@ const hoverRemountDispatch = createHoverRemountDispatch({
     identity: getTranslationInvocationIdentity, checkConfig, noteGesture: beginBilingualArtifactHostWriteGesture,
     translate: (candidate, snapshot, continuous) => translateTarget(candidate, snapshot.displayMode, continuous, undefined, snapshot),
     hasState: candidate => {const node = resolveTranslationStateNode(candidate); return Boolean(node && getTranslationState(node));},
-    warn: error => console.warn('[FluentRead] hover translation failed:', error),
+    warn: error => console.warn('[Nutqo] hover translation failed:', error),
 });
 let fullPageSession: FullPageSession | null = null;
 // 只记录当前路由是否真实发现过候选；目标语言预检和离屏调度均不能把正文误判为空。

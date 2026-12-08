@@ -569,8 +569,8 @@ export function createTranslationBroker(deps: TranslationBrokerDependencies): Tr
             Promise.resolve().then(() => deps.recordModelUsage!(records, generation)),
             {
                 graceMs: deps.persistenceGraceMs,
-                onFailure: (error) => warn('[FluentRead] model usage write failed:', error),
-                onTimeout: (error) => warn('[FluentRead] model usage write timed out:', error),
+                onFailure: (error) => warn('[Nutqo] model usage write failed:', error),
+                onTimeout: (error) => warn('[Nutqo] model usage write timed out:', error),
             },
         );
     }
@@ -851,7 +851,7 @@ export function createTranslationBroker(deps: TranslationBrokerDependencies): Tr
         )) return recoverInvalidResult(execution, message, result, requestDeadline, context, pageContext);
 
         warn(
-            '[FluentRead] AI page context leaked into translation; retrying once without page context:',
+            '[Nutqo] AI page context leaked into translation; retrying once without page context:',
             new Error('AI_PAGE_CONTEXT_LEAK'),
         );
         return callSingleProviderWithoutPageContext(execution, message, requestDeadline, pageContext);
@@ -912,7 +912,7 @@ export function createTranslationBroker(deps: TranslationBrokerDependencies): Tr
             message.modelOverride,
         )) {
             warn(
-                '[FluentRead] AI page context leaked into multi-segment translation; retrying once without page context:',
+                '[Nutqo] AI page context leaked into multi-segment translation; retrying once without page context:',
                 new Error('AI_PAGE_CONTEXT_LEAK'),
             );
             rawResult = await requestBatch('', '');
@@ -1190,8 +1190,8 @@ export function createTranslationBroker(deps: TranslationBrokerDependencies): Tr
             Promise.resolve().then(() => writeCacheIfCurrent(generation, key, value)),
             {
                 graceMs: deps.persistenceGraceMs,
-                onFailure: (error) => warn('[FluentRead] translation cache write failed:', error),
-                onTimeout: (error) => warn('[FluentRead] translation cache write timed out:', error),
+                onFailure: (error) => warn('[Nutqo] translation cache write failed:', error),
+                onTimeout: (error) => warn('[Nutqo] translation cache write timed out:', error),
             },
         );
     }
@@ -1269,7 +1269,7 @@ export function createTranslationBroker(deps: TranslationBrokerDependencies): Tr
                     throw error;
                 }
                 if (error instanceof PrivacyProtectionError) throw error;
-                warn('[FluentRead] page context summary failed; using extracted context:', error);
+                warn('[Nutqo] page context summary failed; using extracted context:', error);
                 // 超时只是本次摘要预算耗尽，不能把原上下文当成成功摘要缓存，否则同 key 无法重试。
                 if (!(error instanceof TranslationProviderDeadlineError)
                     && useCache
@@ -1602,7 +1602,7 @@ export function createTranslationBroker(deps: TranslationBrokerDependencies): Tr
                 } : {}),
             }, generation);
         } catch (recordError) {
-            warn('[FluentRead] translation stats record failed:', recordError);
+            warn('[Nutqo] translation stats record failed:', recordError);
         }
     }
 

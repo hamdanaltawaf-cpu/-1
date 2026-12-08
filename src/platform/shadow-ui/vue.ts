@@ -146,7 +146,7 @@ export async function createVueShadowUi(
       try { mounted?.app.unmount(); }
       catch (error) {
         // WXT 在此 hook 返回后才移除宿主和自己的样式；不能让 Vue 清理异常截断它。
-        console.error('[FluentRead] Vue UI 卸载失败', error);
+        console.error('[Nutqo] Vue UI 卸载失败', error);
       }
     },
   } as Parameters<typeof createShadowRootUi<VueShadowMount>>[1] & {

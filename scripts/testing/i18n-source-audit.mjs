@@ -18,7 +18,7 @@ export function collectUiSourceCopy(root) {
     const files = [];
     function add(value, file) {
         const source = value.trim().replace(/\s+/gu, ' ');
-        if (!/[\u3400-\u9fff]/u.test(source) || source.startsWith('[FluentRead]')) return;
+        if (!/[\u3400-\u9fff]/u.test(source) || source.startsWith('[Nutqo]')) return;
         const locations = sources.get(source) || new Set();
         locations.add(path.relative(root, file));
         sources.set(source, locations);

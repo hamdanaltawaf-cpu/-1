@@ -102,7 +102,7 @@ export function createVideoReadingPlayer(ports: ReadingPlayerPorts) {
     handleAction(action: string | undefined): boolean {
       if (action === 'toggle-reading-annotation') {
         void requestConfigPatch({videoSubtitleAppearance: {...config.videoSubtitleAppearance, readingAnnotation: !config.videoSubtitleAppearance.readingAnnotation}}, sendRuntimeMessage)
-          .catch(error => {console.warn('[FluentRead] 视频字幕设置保存失败', error);});
+          .catch(error => {console.warn('[Nutqo] 视频字幕设置保存失败', error);});
         return true;
       }
       if (action === 'retry-reading-annotation') {controller.retry(); ports.updateCaption(); return true;}

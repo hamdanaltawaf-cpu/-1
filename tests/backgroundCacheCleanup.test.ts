@@ -90,7 +90,7 @@ describe('后台翻译缓存维护调度', () => {
         const runtime = await import('@/src/app/background/cacheCleanup');
         runtime.installTranslationCacheCleanup();
         await settle();
-        expect(warn).toHaveBeenCalledWith('[FluentRead] 翻译缓存清理失败，将在下次维护时重试');
+        expect(warn).toHaveBeenCalledWith('[Nutqo] 翻译缓存清理失败，将在下次维护时重试');
         expect(fixture.create).toHaveBeenCalledOnce();
         fixture.listeners[0]({name: runtime.TRANSLATION_CACHE_CLEANUP_ALARM});
         await settle();
@@ -105,7 +105,7 @@ describe('后台翻译缓存维护调度', () => {
         const runtime = await import('@/src/app/background/cacheCleanup');
         runtime.installTranslationCacheCleanup();
         await settle();
-        expect(warn).toHaveBeenCalledWith('[FluentRead] 翻译缓存定期维护任务安装失败');
+        expect(warn).toHaveBeenCalledWith('[Nutqo] 翻译缓存定期维护任务安装失败');
         fixture.listeners[0]({name: runtime.TRANSLATION_CACHE_CLEANUP_ALARM});
         await settle();
         expect(mocks.cleanupTranslationCache).toHaveBeenCalledTimes(2);

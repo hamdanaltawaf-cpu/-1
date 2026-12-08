@@ -140,7 +140,7 @@ export function installBackgroundMessageRuntime(options: BackgroundMessageRuntim
             broadcastChanged: createBrowserVocabularyBookChangedBroadcaster({
                 sendRuntimeMessage: (message) => browser.runtime.sendMessage(message), ...tabBroadcast,
             }),
-            logOperationFailure: (error) => console.error('[FluentRead] vocabulary book operation failed:', error),
+            logOperationFailure: (error) => console.error('[Nutqo] vocabulary book operation failed:', error),
         }),
         ...createVideoSubtitleBackgroundRuntime(),
         ...createLocalModelMessageHandlers<BackgroundRuntimeContext>(),

@@ -15,11 +15,11 @@ export function installVocabularyUndoMaintenance(dependencies: {
   warn(message: string): void;
 }): void {
   const prune = () => {void Promise.resolve().then(() => dependencies.prune()).catch(() => {
-    dependencies.warn('[FluentRead] 词书撤销记录清理失败');
+    dependencies.warn('[Nutqo] 词书撤销记录清理失败');
   });};
   dependencies.alarms.onAlarm.addListener(alarm => {if (alarm.name === VOCABULARY_UNDO_ALARM) prune();});
   prune();
   void Promise.resolve().then(() => dependencies.alarms.create(VOCABULARY_UNDO_ALARM, {periodInMinutes: 360})).catch(() => {
-    dependencies.warn('[FluentRead] 词书撤销清理计划创建失败');
+    dependencies.warn('[Nutqo] 词书撤销清理计划创建失败');
   });
 }

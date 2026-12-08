@@ -3,7 +3,7 @@
   "description": "Read web pages in two languages, translate selected text, and choose from multiple translation services.",
   "private": true,
   "version": "1.0.0",
-  "userscriptVersion": "2.0.2",
+  "userscriptVersion": "1.0.0",
   "type": "module",
   "engines": {
     "node": ">=22.23.4",

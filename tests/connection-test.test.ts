@@ -426,7 +426,7 @@ describe('翻译服务连接测试', () => {
         await vi.advanceTimersByTimeAsync(1);
         await expect(request).resolves.toEqual(expect.objectContaining({durationMs: expect.any(Number)}));
         expect(warn).toHaveBeenCalledWith(
-            '[FluentRead] connection test usage write timed out:',
+            '[Nutqo] connection test usage write timed out:',
             expect.any(Error),
         );
     });
@@ -507,7 +507,7 @@ describe('翻译服务连接测试', () => {
             warn,
         })).resolves.toEqual(expect.objectContaining({durationMs: expect.any(Number)}));
         await vi.waitFor(() => expect(warn).toHaveBeenCalledWith(
-            '[FluentRead] connection test usage write failed:',
+            '[Nutqo] connection test usage write failed:',
             asyncFailure,
         ));
 
@@ -516,7 +516,7 @@ describe('翻译服务连接测试', () => {
             warn,
         })).resolves.toEqual(expect.objectContaining({durationMs: expect.any(Number)}));
         expect(warn).toHaveBeenCalledWith(
-            '[FluentRead] connection test usage write failed:',
+            '[Nutqo] connection test usage write failed:',
             syncFailure,
         );
     });

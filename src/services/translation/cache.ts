@@ -232,7 +232,7 @@ class TranslationCache {
         if (updated.length > 0) await translationCacheDb.entries.bulkPut(updated);
       });
     } catch (error) {
-      console.warn('[FluentRead] translation cache read failed:', error);
+      console.warn('[Nutqo] translation cache read failed:', error);
     }
   }
 
@@ -257,7 +257,7 @@ class TranslationCache {
       if (isExpired(memoryRecord, now)) {
         this.memory.delete(key);
         void this.removeExpired(key, now, epoch).catch((error) => {
-          console.warn('[FluentRead] translation cache read failed:', error);
+          console.warn('[Nutqo] translation cache read failed:', error);
         });
         return null;
       }
@@ -275,7 +275,7 @@ class TranslationCache {
       this.touch(record, now);
       return record.translation;
     } catch (error) {
-      console.warn('[FluentRead] translation cache read failed:', error);
+      console.warn('[Nutqo] translation cache read failed:', error);
       return null;
     }
   }
@@ -315,7 +315,7 @@ class TranslationCache {
       this.remember(record);
       return true;
     } catch (error) {
-      console.warn('[FluentRead] translation cache write failed:', error);
+      console.warn('[Nutqo] translation cache write failed:', error);
       return false;
     }
   }
@@ -334,7 +334,7 @@ class TranslationCache {
     try {
       await this.maintain(now);
     } catch (error) {
-      console.warn('[FluentRead] translation cache cleanup failed:', error);
+      console.warn('[Nutqo] translation cache cleanup failed:', error);
     }
   }
 
@@ -352,7 +352,7 @@ class TranslationCache {
         await translationCacheDb.totals.clear();
       });
     } catch (error) {
-      console.warn('[FluentRead] translation cache clear failed:', error);
+      console.warn('[Nutqo] translation cache clear failed:', error);
       throw error;
     }
   }

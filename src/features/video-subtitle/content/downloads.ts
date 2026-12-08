@@ -160,7 +160,7 @@ export function createVideoSubtitleDownloads(ports: VideoDownloadPorts) {
         } catch (error) {
             feedback = errorMessage(error);
             feedbackDelay = 3200;
-            console.warn('[FluentRead] 字幕下载失败', error);
+            console.warn('[Nutqo] 字幕下载失败', error);
         } finally {
             clearTimeout(slowFeedbackTimer); timers.delete(slowFeedbackTimer);
             if (buttonOwners.get(button) === current) {

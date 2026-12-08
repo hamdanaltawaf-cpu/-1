@@ -31,7 +31,7 @@ const cachePolicy = createTranslationCachePolicyBinding({
     getConfig: () => config,
     subscribe: subscribeConfig,
     setLimits: (limits) => translationCache.setLimits(limits),
-    warn: (error) => console.warn('[FluentRead] translation cache policy failed:', error),
+    warn: (error) => console.warn('[Nutqo] translation cache policy failed:', error),
 });
 
 /** 后台所有翻译入口共用的 scheduler；provider attempt 与 broker 请求使用同一 bucket 历史。 */

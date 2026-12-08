@@ -28,7 +28,7 @@ export function installBackgroundMaintenance(): void {
     const scripting = (browser as unknown as {scripting?: RetiredContentScriptsPort}).scripting;
     if (scripting) {
         void unregisterRetiredContentScripts(scripting).catch((error) => {
-            console.warn('[FluentRead] 清理退役动态内容脚本失败', error);
+            console.warn('[Nutqo] 清理退役动态内容脚本失败', error);
         });
     }
     installConfigAutoBackupRuntime({

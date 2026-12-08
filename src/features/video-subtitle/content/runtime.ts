@@ -502,7 +502,7 @@ export function mountVideoSubtitleTranslation(): () => void {
     }).catch((error) => {
       if (!destroyed && requestGeneration === generation) {
         if (isXVideoPage()) { scheduleUpdate(); updatePlayerUiState(); }
-        console.warn('[FluentRead] 视频字幕前置翻译失败', error);
+        console.warn('[Nutqo] 视频字幕前置翻译失败', error);
       }
     });
 
@@ -812,7 +812,7 @@ export function mountVideoSubtitleTranslation(): () => void {
         : /decode|解码|audio data/i.test(error.message)
         ? '当前视频音频格式暂不支持，请重试或使用桌面版 Chrome/Edge'
         : error.message;
-      console.warn('[FluentRead] X AI 完整字幕请求失败', error);
+      console.warn('[Nutqo] X AI 完整字幕请求失败', error);
       syncXVideoCaptionSource();
       updatePlayerUiState();
     },
@@ -987,7 +987,7 @@ export function mountVideoSubtitleTranslation(): () => void {
       patch,
       sendRuntimeMessage,
     ).catch((error) => {
-      console.warn('[FluentRead] 视频字幕设置保存失败', error);
+      console.warn('[Nutqo] 视频字幕设置保存失败', error);
     });
   };
 
@@ -1328,7 +1328,7 @@ export function mountVideoSubtitleTranslation(): () => void {
                 if (container && readCurrentCaptionText(container) === nextSource) renderSynchronizedXCaption(container, nextSource);
                 updatePlayerUiState();
               }
-              console.warn('[FluentRead] 视频字幕翻译失败', error);
+              console.warn('[Nutqo] 视频字幕翻译失败', error);
             }
           }
         }

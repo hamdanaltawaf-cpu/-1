@@ -392,7 +392,7 @@ describe('圈选翻译按需挂载生命周期', () => {
         try {
             runtime.mountAreaTranslator({} as never);const key=listen.mock.calls.find(([type])=>type==='keydown')![1] as (event:KeyboardEvent)=>void;
             mocks.shouldStartAreaTranslationFromHotkey.mockReturnValue(true);const event={preventDefault:vi.fn()} as unknown as KeyboardEvent;
-            key(event);await vi.waitFor(()=>expect(error).toHaveBeenCalledWith('[FluentRead] 圈选翻译挂载失败',failure));
+            key(event);await vi.waitFor(()=>expect(error).toHaveBeenCalledWith('[Nutqo] 圈选翻译挂载失败',failure));
             key(event);await vi.waitFor(()=>expect(beginSelection).toHaveBeenCalledOnce());expect(mocks.createVueShadowUi).toHaveBeenCalledTimes(2);
         } finally {runtime.unmountAreaTranslator();error.mockRestore();listen.mockRestore();}
     });

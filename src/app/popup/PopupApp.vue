@@ -48,11 +48,11 @@
           popper-class="popup-brand-tooltip"
         >
           <template #content>
-            <span class="brand-tooltip-copy"><span>{{ t('common.brand') }} · {{ t('options.aboutWebsite') }}</span><small>read.thinkstu.com</small></span>
+            <span class="brand-tooltip-copy"><span>{{ t('common.brand') }} · {{ t('options.aboutWebsite') }}</span><small>github.com/hamdanaltawaf-cpu/-1</small></span>
           </template>
           <a
             class="brand-icon-link"
-            href="https://read.thinkstu.com"
+            href="https://github.com/hamdanaltawaf-cpu/-1"
             target="_blank"
             rel="noopener noreferrer"
             :aria-label="t('options.aboutWebsite')"
@@ -244,7 +244,7 @@
       <span class="popup-translation-count" data-i18n-ignore>{{ t('popup.translationCount', {count: config.count}) }}</span>
       <a
         class="opensource-link"
-        href="https://github.com/Bistutu/FluentRead"
+        href="https://github.com/hamdanaltawaf-cpu/-1"
         target="_blank"
         rel="noreferrer"
         aria-label="在 GitHub 查看流畅阅读开源项目"
@@ -1102,9 +1102,9 @@ const configEditor = useConfigEditor({
   flush: 'post',
   onEdited: () => {pageExitSaveStarted = false;},
   onSaved: () => {},
-  onSaveError: error => console.warn('[FluentRead] 保存 popup 设置失败', error),
+  onSaveError: error => console.warn('[Nutqo] 保存 popup 设置失败', error),
   onReady: () => {},
-  onReadyError: error => console.warn('[FluentRead] 无法读取 popup 配置', error),
+  onReadyError: error => console.warn('[Nutqo] 无法读取 popup 配置', error),
 });
 
 // 站点操作等待后台确认；捕获完整当前草稿，让共享 store 同步归一化并计算字段差量，
@@ -1225,9 +1225,9 @@ window.addEventListener('pageshow', resumeOnPageShow);
 function persistOnPageExit() {
   if (!hydrated.value || !config.value.uiLanguageSetupCompleted || pageExitSaveStarted) return;
   pageExitSaveStarted = true;
-  void persistConfigPatch(config.value).catch((error) => console.warn('[FluentRead] popup 关闭前后台保存设置失败', error));
+  void persistConfigPatch(config.value).catch((error) => console.warn('[Nutqo] popup 关闭前后台保存设置失败', error));
   void handoffPendingConfigPatches(sendConfigMessage, sendConfigMessage)
-    .catch((error) => console.warn('[FluentRead] popup 关闭前交接设置失败', error));
+    .catch((error) => console.warn('[Nutqo] popup 关闭前交接设置失败', error));
 }
 
 function showNotice(message: string, type: 'success' | 'error' | 'pending' = 'success') {

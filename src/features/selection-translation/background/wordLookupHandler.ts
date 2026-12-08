@@ -128,7 +128,7 @@ export async function translateVisibleWordCardFields(
             timer = setTimeout(() => reject(new Error('词典辅助释义翻译超时')), WORD_SUPPORT_TIMEOUT_MS);
         })]);
     } catch (error) {
-        warn('[FluentRead] word definition translation unavailable; keeping dictionary text', error);
+        warn('[Nutqo] word definition translation unavailable; keeping dictionary text', error);
     } finally {
         clearTimeout(timer);
     }

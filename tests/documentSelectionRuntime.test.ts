@@ -390,7 +390,7 @@ describe('extension-page closed shadow mount', () => {
         const runtime = mountDocumentSelectionTranslation({root: fixture.root});
         cleanups.push(runtime.dispose);
         await tick(); await vi.dynamicImportSettled(); await tick();
-        expect(log).toHaveBeenCalledWith('[FluentRead] PDF 划词卡片挂载失败', error);
+        expect(log).toHaveBeenCalledWith('[Nutqo] PDF 划词卡片挂载失败', error);
         expect(fixture.mounted.unmount).toHaveBeenCalledOnce();
         expect(fixture.root.querySelector('#fluent-read-selection-translator-container')).toBeNull();
     });

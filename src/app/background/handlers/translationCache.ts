@@ -63,7 +63,7 @@ export function createTranslationCacheInvalidationBroadcaster(
                 .filter((tab): tab is {id: number} => typeof tab.id === 'number')
                 .map((tab) => adapter.sendTabMessage(tab.id, {type: TRANSLATION_CACHE_CLEARED_MESSAGE})));
         } catch (error) {
-            adapter.warn('[FluentRead] 翻译缓存清理完成广播失败', error);
+            adapter.warn('[Nutqo] 翻译缓存清理完成广播失败', error);
             return true;
         }
     };

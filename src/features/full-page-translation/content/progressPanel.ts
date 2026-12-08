@@ -27,14 +27,14 @@ let removeWaitVisibility: (() => void) | null = null;
 function clearWaitNotice(): void {
   const remove = removeWaitVisibility;
   removeWaitVisibility = null;
-  try {remove?.();} catch (error) {console.error('[FluentRead] 翻译进度面板恢复提示清理失败', error);}
-  try {dismissPageNotice(MOUNT_WAIT_NOTICE);} catch (error) {console.error('[FluentRead] 翻译进度面板恢复提示清理失败', error);}
+  try {remove?.();} catch (error) {console.error('[Nutqo] 翻译进度面板恢复提示清理失败', error);}
+  try {dismissPageNotice(MOUNT_WAIT_NOTICE);} catch (error) {console.error('[Nutqo] 翻译进度面板恢复提示清理失败', error);}
 }
 
 function announceMountWait(): void {
   const show = () => {
     try {showPageNotice(translate('fullPage.progress.mountPending', normalizeUiLanguage(config.uiLanguage)), 'error', {key: MOUNT_WAIT_NOTICE, durationMs: 10_000});}
-    catch (error) {console.error('[FluentRead] 翻译进度面板恢复提示失败', error);}
+    catch (error) {console.error('[Nutqo] 翻译进度面板恢复提示失败', error);}
   };
   if (document.visibilityState !== 'hidden') {show(); return;}
   let active = true;
@@ -42,7 +42,7 @@ function announceMountWait(): void {
     if (!active || document.visibilityState === 'hidden') return;
     const remove = removeWaitVisibility;
     removeWaitVisibility = null;
-    try {remove?.();} catch (error) {console.error('[FluentRead] 翻译进度面板恢复提示清理失败', error);}
+    try {remove?.();} catch (error) {console.error('[Nutqo] 翻译进度面板恢复提示清理失败', error);}
     if (mountRequested && config.on !== false && config.translationProgressPanelEnabled === true && !progressPanelUi) show();
   };
   document.addEventListener('visibilitychange', reveal);
@@ -69,7 +69,7 @@ export function mountTranslationProgressPanel(ctx?: ContentScriptContext) {
     const shouldNotify = !retryWhenAvailable;
     retryWhenAvailable = true;
     if (shouldNotify) {
-      try {announceMountWait();} catch (error) {console.error('[FluentRead] 翻译进度面板恢复提示失败', error);}
+      try {announceMountWait();} catch (error) {console.error('[Nutqo] 翻译进度面板恢复提示失败', error);}
     }
     return null;
   }
@@ -84,7 +84,7 @@ export function mountTranslationProgressPanel(ctx?: ContentScriptContext) {
     component: TranslationProgressPanel,
     zIndex: 2_147_483_645,
   }); } catch (error) {
-    console.error('[FluentRead] 翻译进度面板挂载失败', error);
+    console.error('[Nutqo] 翻译进度面板挂载失败', error);
     finishMountAttempt();
     return Promise.resolve(null);
   }
@@ -98,7 +98,7 @@ export function mountTranslationProgressPanel(ctx?: ContentScriptContext) {
     clearWaitNotice();
     return progressPanelInstance;
   }).catch((error) => {
-    console.error('[FluentRead] 翻译进度面板挂载失败', error);
+    console.error('[Nutqo] 翻译进度面板挂载失败', error);
     return null;
   }).finally(() => {
     if (requestId === mountRequestId) mountingPromise = null;

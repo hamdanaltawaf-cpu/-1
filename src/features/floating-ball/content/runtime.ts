@@ -58,19 +58,19 @@ let removeMountWaitVisibility: (() => void) | null = null;
 function detachMountWaitVisibility(): void {
     const removeVisibility = removeMountWaitVisibility;
     removeMountWaitVisibility = null;
-    try {removeVisibility?.();} catch (error) {console.error('[FluentRead] 悬浮球恢复提示清理失败', error);}
+    try {removeVisibility?.();} catch (error) {console.error('[Nutqo] 悬浮球恢复提示清理失败', error);}
 }
 
 function clearMountWaitNotice(): void {
     detachMountWaitVisibility();
-    try {dismissPageNotice(MOUNT_WAIT_NOTICE);} catch (error) {console.error('[FluentRead] 悬浮球恢复提示清理失败', error);}
+    try {dismissPageNotice(MOUNT_WAIT_NOTICE);} catch (error) {console.error('[Nutqo] 悬浮球恢复提示清理失败', error);}
 }
 
 /** 隐藏页面的计时提示可能在用户切回前消失，首次可见时再提供恢复路径。 */
 function announceMountWait(): void {
     const show = () => {
       try {showPageNotice(translate('floatingBall.mountPending', normalizeUiLanguage(config.uiLanguage)), 'error', {key: MOUNT_WAIT_NOTICE, durationMs: 10_000});}
-      catch (error) {console.error('[FluentRead] 悬浮球恢复提示失败', error);}
+      catch (error) {console.error('[Nutqo] 悬浮球恢复提示失败', error);}
     };
     if (document.visibilityState !== 'hidden') {show(); return;}
     let active = true;
@@ -131,7 +131,7 @@ async function hideFloatingBall(scope: FloatingBallHideScope, event: MouseEvent)
     try {
         await requestConfigPatch(patch, browser.runtime.sendMessage.bind(browser.runtime));
     } catch (error) {
-        console.error('[FluentRead] 保存悬浮球隐藏设置失败', error);
+        console.error('[Nutqo] 保存悬浮球隐藏设置失败', error);
         if (!contentScriptContext?.isInvalid) {
             showPageNotice(translate('floatingBall.hide.saveFailed', normalizeUiLanguage(config.uiLanguage)), 'error');
         }
@@ -142,7 +142,7 @@ function openPopup(event: MouseEvent): void {
     // userscript 没有浏览器工具栏 popup，继续使用脚本自己的设置入口。
     if (import.meta.env.BROWSER === 'userscript') {
         void browser.runtime.sendMessage({type: 'openOptionsPage'}).catch((error: unknown) => {
-            console.error('[FluentRead] 打开设置页失败', error);
+            console.error('[Nutqo] 打开设置页失败', error);
         });
         return;
     }
@@ -156,7 +156,7 @@ function openPopup(event: MouseEvent): void {
         onOpenChange: open => floatingBallInstance?.setPopupOpen?.(open),
     });
     void anchoredPopup.toggle(anchor).catch((error: unknown) => {
-        console.error('[FluentRead] 打开扩展快捷面板失败', error);
+        console.error('[Nutqo] 打开扩展快捷面板失败', error);
     });
 }
 
@@ -199,7 +199,7 @@ export function mountFloatingBall(ctx?: ContentScriptContext) {
     const shouldNotify = !retryMountWhenAvailable;
     retryMountWhenAvailable = true;
     if (shouldNotify) {
-      try {announceMountWait();} catch (error) {console.error('[FluentRead] 悬浮球恢复提示失败', error);}
+      try {announceMountWait();} catch (error) {console.error('[Nutqo] 悬浮球恢复提示失败', error);}
     }
     return null;
   }
@@ -270,7 +270,7 @@ export function mountFloatingBall(ctx?: ContentScriptContext) {
     stopManga();
     if (unsubscribeMangaTranslation === stopManga) unsubscribeMangaTranslation = null;
     if (floatingBallPresentation === presentation) floatingBallPresentation = null;
-    console.error('[FluentRead] 悬浮球挂载失败', error);
+    console.error('[Nutqo] 悬浮球挂载失败', error);
     finishMountAttempt();
     return Promise.resolve(null);
   }
@@ -312,7 +312,7 @@ export function mountFloatingBall(ctx?: ContentScriptContext) {
 
     return floatingBallInstance;
   }).catch((error: unknown) => {
-    console.error('[FluentRead] 悬浮球挂载失败', error);
+    console.error('[Nutqo] 悬浮球挂载失败', error);
     return null;
   }).finally(() => {
     if (!floatingBallUi || requestId !== mountRequestId) {

@@ -857,7 +857,7 @@ const configEditor = useConfigEditor({
   flush: 'sync',
   onEdited: () => {pageExitSaveStarted = false;},
   onSaved: () => {},
-  onSaveError: error => console.warn('[FluentRead] 保存设置失败', error),
+  onSaveError: error => console.warn('[Nutqo] 保存设置失败', error),
   onReady: () => {
     // 动态 profile 要等配置水合后解析；同步 watcher 不能把尚未到达的合法直达目标提前清空。
     if (configurationService.value === null && /^(?:chrome|moz)-extension:$/u.test(window.location.protocol) && requestedConfigurationService
@@ -868,7 +868,7 @@ const configEditor = useConfigEditor({
     hydrated = true;
     updateTheme(config.value.theme || 'auto');
   },
-  onReadyError: error => console.warn('[FluentRead] 无法读取本地配置', error),
+  onReadyError: error => console.warn('[Nutqo] 无法读取本地配置', error),
 });
 
 const {
@@ -917,9 +917,9 @@ const customProviderFeedbackActions = computed(() => {
 function persistOnPageExit() {
   if (!hydrated || pageExitSaveStarted) return;
   pageExitSaveStarted = true;
-  void persistConfigPatch(config.value).catch((error) => console.warn('[FluentRead] 设置页关闭前后台保存失败', error));
+  void persistConfigPatch(config.value).catch((error) => console.warn('[Nutqo] 设置页关闭前后台保存失败', error));
   void handoffPendingConfigPatches(sendConfigMessage, sendConfigMessage)
-    .catch((error) => console.warn('[FluentRead] 设置页关闭前交接设置失败', error));
+    .catch((error) => console.warn('[Nutqo] 设置页关闭前交接设置失败', error));
 }
 
 onUnmounted(() => {

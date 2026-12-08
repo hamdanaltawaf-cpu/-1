@@ -45,7 +45,7 @@ function restrictLegacyStorageToTrustedContexts(): void {
     };
     for (const name of ['local', 'session'] as const) {
         const warn = (error: unknown) => {
-            console.warn('[FluentRead] 配置旧存储访问级别收紧失败', error);
+            console.warn('[Nutqo] 配置旧存储访问级别收紧失败', error);
         };
         try {
             const area = browser.storage?.[name] as RestrictedStorageArea | undefined;

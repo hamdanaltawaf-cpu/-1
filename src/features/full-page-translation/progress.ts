@@ -62,7 +62,7 @@ function deliverProgress(listener: FullPageTranslationProgressListener): void {
     // 每个订阅者都获得独立快照，一个 UI 的误修改或异常不会污染其他 UI。
     listener(cloneProgress());
   } catch (error) {
-    console.error('[FluentRead] 全文翻译进度订阅者执行失败', error);
+    console.error('[Nutqo] 全文翻译进度订阅者执行失败', error);
   }
 }
 

@@ -682,7 +682,7 @@ describe('committed cleanup corruption notifications',()=>{
       const {token}=await upload(target.stage,[{note:'private staged note'}]);await target.stage.sessions.update(token.id,{expiresAt:NaN});
       expect(await target.stage.cleanup()).toEqual({sessions:1,receipts:0,corruptSessions:1});
       await vi.waitFor(()=>expect(warn).toHaveBeenCalledOnce());
-      expect(warn).toHaveBeenCalledWith('[FluentRead] 材料恢复清理诊断失败');
+      expect(warn).toHaveBeenCalledWith('[Nutqo] 材料恢复清理诊断失败');
       expect(JSON.stringify(warn.mock.calls)).not.toContain('PRIVATE_DETAILS');expect(await target.stage.frames.count()).toBe(0);
     }finally{warn.mockRestore();}
   });

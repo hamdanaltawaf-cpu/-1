@@ -658,7 +658,7 @@ describe('word dictionary lookup orchestration', () => {
         ], warn});
         await expect(dictionary.lookup('retry', 'free-dictionary')).rejects.toThrow('词典查询暂时不可用');
         expect((await dictionary.lookup('retry', 'free-dictionary'))?.sources[0].id).toBe('free-dictionary');
-        expect(warn).toHaveBeenCalledWith('[FluentRead] word provider free-dictionary unavailable', failure);
+        expect(warn).toHaveBeenCalledWith('[Nutqo] word provider free-dictionary unavailable', failure);
         expect(selected).toHaveBeenCalledTimes(2);expect(other).not.toHaveBeenCalled();
     });
 

@@ -65,7 +65,7 @@ describe('工具栏一键翻译', () => {
         expect(action.setPopup.mock.calls).toEqual([[{popup: ''}], [{popup: 'popup.html'}], [{popup: ''}]]);
         const error = new Error('native popup failed'), log = vi.spyOn(console, 'error').mockImplementation(() => {});
         action.setPopup.mockRejectedValueOnce(error);change({toolbarClickAction: 'popup'});await settle();
-        expect(log).toHaveBeenCalledExactlyOnceWith('[FluentRead] 工具栏点击设置同步失败', error);
+        expect(log).toHaveBeenCalledExactlyOnceWith('[Nutqo] 工具栏点击设置同步失败', error);
         change({toolbarClickAction: 'translate'});await settle();expect(action.setPopup).toHaveBeenLastCalledWith({popup: ''});
     });
     it('同页连续点击按真实状态翻译、恢复、再翻译，其他页互不阻塞', async () => {
@@ -109,7 +109,7 @@ describe('工具栏一键翻译', () => {
     it('无接收者打开面板，面板创建失败保留诊断，下一次仍可使用', async () => {
         const error = new Error('tab unavailable'), log = vi.spyOn(console, 'error').mockImplementation(() => {});
         installToolbarActionRuntime(states);api.tabs.sendMessage.mockRejectedValueOnce(error);api.tabs.create.mockRejectedValueOnce(error);
-        click();await settle();expect(log).toHaveBeenCalledExactlyOnceWith('[FluentRead] 快捷面板打开失败', error);
+        click();await settle();expect(log).toHaveBeenCalledExactlyOnceWith('[Nutqo] 快捷面板打开失败', error);
         click();await settle();expect(commands()).toHaveLength(1);
     });
     it.each(['navigate', 'close', 'mode'])('%s 期间迟到的查询或拒绝不向其他文档发命令或打开面板', async mode => {

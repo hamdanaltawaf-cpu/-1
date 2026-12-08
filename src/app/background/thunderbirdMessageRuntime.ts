@@ -43,7 +43,7 @@ export function installThunderbirdMessageRuntime(
     void api.messageDisplayScripts.register({
         js: [{file: THUNDERBIRD_MESSAGE_CONTENT_SCRIPT}],
         runAt: 'document_start',
-    }).catch((error) => warn('[FluentRead] 注册 Thunderbird 邮件阅读脚本失败', error));
+    }).catch((error) => warn('[Nutqo] 注册 Thunderbird 邮件阅读脚本失败', error));
 
     api.messageDisplayAction.onClicked.addListener((tab) => {
         if (!Number.isInteger(tab.id) || (tab.id ?? -1) < 0) return;
@@ -55,7 +55,7 @@ export function installThunderbirdMessageRuntime(
                 type: 'contextMenuTranslate',
                 action: state.isTranslated ? 'restore' : 'fullPage',
             });
-        })().catch((error) => warn('[FluentRead] Thunderbird 邮件翻译操作失败', error));
+        })().catch((error) => warn('[Nutqo] Thunderbird 邮件翻译操作失败', error));
     });
     return true;
 }

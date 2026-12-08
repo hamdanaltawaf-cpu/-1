@@ -124,7 +124,7 @@ describe('audit48 A controlled public boundaries', () => {
         });
         await installed.ready;
         expect(create).toHaveBeenCalledWith(CONFIG_AUTO_BACKUP_ALARM, {delayInMinutes: 1, periodInMinutes: CONFIG_AUTO_BACKUP_INTERVAL_MINUTES});
-        expect(warn).toHaveBeenCalledWith('[FluentRead] 自动配置备份执行失败', expect.objectContaining({message: 'controlled storage failure'}));
+        expect(warn).toHaveBeenCalledWith('[Nutqo] 自动配置备份执行失败', expect.objectContaining({message: 'controlled storage failure'}));
         fire({name: CONFIG_AUTO_BACKUP_ALARM});
         await flush();
         expect(capture).toHaveBeenCalledTimes(2);
@@ -246,7 +246,7 @@ describe('audit48 A controlled public boundaries', () => {
         installRequestHeaderRuntime();
         state.config.requestHeaderRules = [{domain: 'controlled.example', removeOrigin: true, removeReferer: false}];
         gate.resolve(); await flush();
-        expect(warn).toHaveBeenCalledWith('[FluentRead] 请求头规则更新失败；下次请求将重试。');
+        expect(warn).toHaveBeenCalledWith('[Nutqo] 请求头规则更新失败；下次请求将重试。');
         expect(fetch).not.toHaveBeenCalled();
         await expect(runtimeFetch('https://controlled.example/')).resolves.toHaveProperty('status', 200);
         expect(api.updateDynamicRules).toHaveBeenCalledTimes(2); expect(fetch).toHaveBeenCalledOnce();
