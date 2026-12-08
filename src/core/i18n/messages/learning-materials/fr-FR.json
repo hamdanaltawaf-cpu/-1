@@ -7,7 +7,7 @@
   "文档已重新解析，原段落未匹配或不唯一；已恢复原章节与页码，请核对内容。": "Le document a été réanalysé, mais le paragraphe d’origine n’a pas pu être identifié de façon unique. Le chapitre et la page ont été rétablis ; vérifiez le contenu.",
   "文档已重新解析，原段落未能匹配；已恢复原页码，请核对内容。": "Le document a été réanalysé, mais le paragraphe d’origine est introuvable. La page précédente a été rétablie ; vérifiez le contenu.",
   "材料已移除或文档来源不完整，请从学习工作区检查。": "La ressource a été retirée ou sa source est incomplète. Vérifiez-la dans l’espace d’apprentissage.",
-  "本机文件记录已移除。请选择原文件，FluentRead 会按内容指纹找回阅读位置与学习记录。": "L’enregistrement du fichier local a été retiré. Choisissez le fichier d’origine ; FluentRead utilisera son empreinte pour retrouver votre position de lecture et vos activités.",
+  "本机文件记录已移除。请选择原文件，FluentRead 会按内容指纹找回阅读位置与学习记录。": "L’enregistrement du fichier local a été retiré. Choisissez le fichier d’origine ; Nutqo utilisera son empreinte pour retrouver votre position de lecture et vos activités.",
   "恢复材料失败，请重新打开或选择原文件。": "Impossible de restaurer la ressource. Rouvrez-la ou choisissez le fichier d’origine.",
   "阅读材料": "Ressources de lecture",
   "搜索阅读材料": "Rechercher des ressources",

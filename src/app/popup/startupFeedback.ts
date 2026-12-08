@@ -7,7 +7,7 @@
 type StartupLanguage = 'zh' | 'en' | 'ja' | 'ko' | 'fr' | 'ru' | 'es';
 const startupCopy: Record<StartupLanguage, {waiting: string; failed: string; preferences: string; reopen: string}> = {
   zh: {waiting: '正在读取设置…', failed: '暂时无法打开流畅阅读', preferences: '已保存的偏好会保留，可以重新打开后再试。', reopen: '重新打开'},
-  en: {waiting: 'Still loading your settings…', failed: 'Could not open FluentRead', preferences: 'Saved preferences are preserved. Reopen to try again.', reopen: 'Reopen'},
+  en: {waiting: 'Still loading your settings…', failed: 'Could not open Nutqo', preferences: 'Saved preferences are preserved. Reopen to try again.', reopen: 'Reopen'},
   ja: {waiting: '設定を読み込んでいます…', failed: 'FluentReadを開けませんでした', preferences: '保存した設定は保持されています。開き直して再試行してください。', reopen: '開き直す'},
   ko: {waiting: '설정을 불러오는 중…', failed: 'FluentRead를 열 수 없습니다', preferences: '저장한 설정은 유지됩니다. 다시 열어 시도하세요.', reopen: '다시 열기'},
   fr: {waiting: 'Chargement de vos paramètres…', failed: 'Impossible d’ouvrir FluentRead', preferences: 'Vos préférences sont conservées. Rouvrez pour réessayer.', reopen: 'Rouvrir'},

@@ -1,7 +1,7 @@
 <!--
  @file src/features/image-translation/ui/ImageTranslationSettingsPreview.vue
  文件职责：用本地示意图说明图片和漫画翻译的原图、译图对照方式。
- 主要内容：切换固定英文原图与中文译图样本，分别呈现清晰排版文字和漫画气泡；气泡均衡换行以减少窄屏中的孤立尾字，明确样本不随翻译语言变化。
+ 主要内容：切换固定英文原图与中文译图样本，分别呈现清晰排版文字和漫画气泡；译文样本跟随当前界面语言，明确样本不随翻译目标语言变化。
  模块边界：不运行 OCR、不修补背景、不读取网页图片、不联网；仅供设置效果预览使用。
 -->
 <template>
@@ -11,25 +11,27 @@
       <button type="button" :aria-pressed="translated" @click="translated = true">译图</button>
     </div>
     <div v-if="manga" class="image-example-comic" data-i18n-ignore>
-      <div class="image-example-bubble">{{ translated ? '一起去看看更大的世界吧！' : 'Let’s explore a bigger world!' }}</div>
+      <div class="image-example-bubble">{{ translated ? sample.bubble1 : 'Let’s explore a bigger world!' }}</div>
       <div class="image-example-landscape" aria-hidden="true"><i /><i /><b /></div>
-      <div class="image-example-bubble image-example-reply">{{ translated ? '好呀，我们出发！' : 'Ready? Let’s go!' }}</div>
+      <div class="image-example-bubble image-example-reply">{{ translated ? sample.bubble2 : 'Ready? Let’s go!' }}</div>
     </div>
     <div v-else class="image-example-paper" data-i18n-ignore>
-      <span class="image-example-paper-tag">{{ translated ? '阅读笔记' : 'READING NOTES' }}</span>
-      <strong>{{ translated ? '阅读，发现新的视角' : 'Read. Discover a new perspective.' }}</strong>
-      <p>{{ translated ? '每一种语言，都带来一种看世界的新方式。' : 'Every language offers a new way to see the world.' }}</p>
+      <span class="image-example-paper-tag">{{ translated ? sample.tag : 'READING NOTES' }}</span>
+      <strong>{{ translated ? sample.title : 'Read. Discover a new perspective.' }}</strong>
+      <p>{{ translated ? sample.body : 'Every language offers a new way to see the world.' }}</p>
       <div class="image-example-paper-lines" aria-hidden="true"><i /><i /><i /></div>
     </div>
-    <p class="image-example-note">固定英中示例，仅说明原图与译图的对照方式</p>
+    <p class="image-example-note">{{ sample.note }}</p>
   </div>
 </template>
 <script setup lang="ts">
-import {ref} from 'vue'
+import {computed, ref} from 'vue'
 import {useUiI18n} from '@/src/ui/i18n'
+import {imagePreviewSample} from '@/src/features/settings/ui/previewSamples'
 defineProps<{manga?: boolean}>()
-const {translateLegacy} = useUiI18n()
+const {translateLegacy, language} = useUiI18n()
 const translated = ref(true)
+const sample = computed(() => imagePreviewSample(language.value))
 </script>
 <style scoped>
 .image-example-tabs { display:flex; gap:6px; margin-bottom:16px; }

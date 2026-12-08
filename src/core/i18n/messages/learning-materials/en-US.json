@@ -7,7 +7,7 @@
   "文档已重新解析，原段落未匹配或不唯一；已恢复原章节与页码，请核对内容。": "The document was reparsed, but the original paragraph could not be uniquely matched. The previous chapter and page were restored; please check the content.",
   "文档已重新解析，原段落未能匹配；已恢复原页码，请核对内容。": "The document was reparsed, but the original paragraph was not found. The previous page was restored; please check the content.",
   "材料已移除或文档来源不完整，请从学习工作区检查。": "The material was removed or its document source is incomplete. Check it in the learning workspace.",
-  "本机文件记录已移除。请选择原文件，FluentRead 会按内容指纹找回阅读位置与学习记录。": "The local file record was removed. Select the original file; FluentRead will use its content fingerprint to restore your reading position and learning records.",
+  "本机文件记录已移除。请选择原文件，FluentRead 会按内容指纹找回阅读位置与学习记录。": "The local file record was removed. Select the original file; Nutqo will use its content fingerprint to restore your reading position and learning records.",
   "恢复材料失败，请重新打开或选择原文件。": "Could not restore the material. Reopen it or select the original file.",
   "阅读材料": "Reading materials",
   "搜索阅读材料": "Search reading materials",

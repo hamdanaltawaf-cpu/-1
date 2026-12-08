@@ -105,7 +105,7 @@ import UiSelect from '@/src/ui/components/UiSelect.vue';
 import {ElOption, ElColorPicker} from 'element-plus';
 import 'element-plus/es/components/color-picker/style/css';
 import {useUiI18n as useControlI18n} from '@/src/ui/i18n';
-const {t, translateLegacy: translateControlLabel} = useControlI18n();
+const {t, language, translateLegacy: translateControlLabel} = useControlI18n();
 
 import {computed, nextTick} from 'vue';
 import type {CSSProperties} from 'vue';
@@ -123,6 +123,7 @@ import SettingsGroup from './components/SettingsGroup.vue';
 import SettingsItem from './components/SettingsItem.vue';
 import SegmentedControl from './components/SegmentedControl.vue';
 import SettingsPreviewLayout from './components/SettingsPreviewLayout.vue';
+import {videoPreviewTranslation} from './previewSamples';
 
 const props = defineProps<{config: Config}>();
 // 设置页会整体替换草稿；始终读取最新 prop，避免卡片继续编辑旧配置。
@@ -140,7 +141,7 @@ const previewStyle = computed(() => getVideoSubtitleAppearanceCssVars(config.val
 const previewOrder = computed(() => config.value.videoSubtitleAppearance.bilingualOrder === 'translation-first' ? ['translation', 'original'] : ['original', 'translation']);
 // 固定示例只预览排版；设置页不导入词典、启动 Worker 或发起字幕/翻译请求。
 const previewOriginal = computed(() => config.value.videoSubtitleAppearance.readingAnnotation ? '今日はいい天気ですね。' : 'Video subtitle preview');
-const previewTranslation = computed(() => config.value.videoSubtitleAppearance.readingAnnotation ? t('video.readingAnnotation.previewTranslation') : '视频字幕预览');
+const previewTranslation = computed(() => config.value.videoSubtitleAppearance.readingAnnotation ? t('video.readingAnnotation.previewTranslation') : videoPreviewTranslation(language.value));
 
 async function showReading(event: MouseEvent): Promise<void> {
   if (!readingAvailable.value || !readingNeedsOriginal.value) return;

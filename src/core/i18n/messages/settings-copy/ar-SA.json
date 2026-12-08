@@ -52,7 +52,7 @@
     "learning.collection.exportFailed": "تعذر تصدير العناصر المحفوظة",
     "learning.collection.largeImport": "ملف العناصر المحفوظة هذا كبير وقد يستغرق بعض الوقت لقراءته. هل تريد متابعة الاستيراد؟",
     "learning.collection.continueImport": "متابعة الاستيراد",
-    "learning.collection.fileReadFailed": "لا يمكن قراءة الملف. اختر ملف JSON للعناصر المحفوظة التي تم تصديرها بواسطة FluentRead.",
+    "learning.collection.fileReadFailed": "لا يمكن قراءة الملف. اختر ملف JSON للعناصر المحفوظة التي تم تصديرها بواسطة Nutqo.",
     "learning.collection.importFailed": "تعذر استيراد العناصر المحفوظة",
     "learning.collection.studySteps": "استمع · اقرأ الترجمة · أضف شرحًا",
     "learning.collection.understand": "افهم هذه الجملة",
