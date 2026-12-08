@@ -230,7 +230,7 @@ describe('OptionsApp language recovery search with actual UI messages', () => {
     bundleRevision.value += 1;
     expect(state.query).toBe('Language');
     expect(state.filteredResults.map(result => result.id)).toEqual(['settings-general', ...englishLanguageSuffix]);
-    expect(state.filteredResults[0]).toEqual({id: 'settings-general', sectionId: 'settings-general', label: 'App language / Language', searchDescription: 'Choose the language used across FluentRead.'});
+    expect(state.filteredResults[0]).toEqual({id: 'settings-general', sectionId: 'settings-general', label: 'App language / Language', searchDescription: 'Choose the language used across Nutqo.'});
     language.value = 'zh-CN';
     expect(state.filteredResults).toEqual(fallback);
     language.value = 'en-US';
@@ -256,7 +256,7 @@ describe('OptionsApp language recovery search with actual UI messages', () => {
       expect(state.filteredResults[0]).toEqual({
         id: 'settings-general', sectionId: 'settings-general',
         label: language === 'en-US' ? 'App language / Language' : '软件语言 / Language',
-        searchDescription: language === 'en-US' ? 'Choose the language used across FluentRead.' : '选择流畅阅读所有界面使用的语言',
+        searchDescription: language === 'en-US' ? 'Choose the language used across Nutqo.' : '选择Nutqo所有界面使用的语言',
       });
       await state.selectResult(state.filteredResults[0]);
       expect(state.activeSection).toBe('settings-general');
@@ -905,121 +905,3 @@ describe('OptionsApp actual client localized sidebar brand', () => {
   }, 10000);
 });
 
-// Linkedom/client display-port evidence only: this is not an Element Plus animation,
-// browser image decode, native focus, or JPEG-cache performance test.
-describe('OptionsApp actual client lazy About image ownership', () => {
-  const supportSnapshot = 'data:image/jpeg;base64,c3ludGhldGljLXNldHVwLXN1cHBvcnQ=';
-  const contactPort = 'synthetic-contact-image';
-  const mountAbout = (section = 'settings-general', supportGlobal?: string) =>
-    mountClientOptions(section, 'userscript', {supportGlobal});
-  const assertSupportSnapshot = (h: Awaited<ReturnType<typeof mountAbout>>, expected: string) => {
-    expect(h.images.support).toHaveBeenCalled();
-    expect(h.images.support.mock.calls.every(([url]) => url === expected)).toBe(true);
-  };
-
-  it('does not acquire either image or assign a preview src in General even when the hidden dialog slot renders', async () => {
-    const h = await mountAbout();
-    expect(h.dialogSlotEvaluations()).toBeGreaterThan(0);
-    expect(h.previewState()).toMatchObject({visible: 'false', src: null, kind: 'support'});
-    expect(h.images.support).not.toHaveBeenCalled();
-    expect(h.images.contact).not.toHaveBeenCalled();
-    expect(h.host.querySelector('#settings-about')).toBeNull();
-    await h.choose('settings-about');
-    expect(h.host.querySelector('.about-support-qr')?.getAttribute('src')).toBe('/misc/approve.jpg');
-    assertSupportSnapshot(h, '/misc/approve.jpg');
-    expect(h.images.contact).not.toHaveBeenCalled();
-    expect(h.previewState()).toMatchObject({visible: 'false', src: null});
-    expect(h.hostDocumentState()).toEqual(h.initialHostDocumentState);
-    expect(h.errors).toEqual([]);
-  });
-
-  it('acquires contact only through its public button and retains the setup support snapshot across host global changes', async () => {
-    const h = await mountAbout('settings-general', supportSnapshot);
-    vi.stubGlobal('__FLUENTREAD_APPROVE_DATA__', 'synthetic-later-host-support');
-    await h.choose('settings-about');
-    expect(h.host.querySelector('.about-support-qr')?.getAttribute('src')).toBe(supportSnapshot);
-    expect(h.images.contact).not.toHaveBeenCalled();
-    assertSupportSnapshot(h, supportSnapshot);
-    await h.choose('settings-general');
-    await h.choose('settings-about');
-    expect(h.images.contact).not.toHaveBeenCalled();
-    const contact = h.host.querySelector<HTMLButtonElement>('button.about-wechat-contact')!;
-    expect(contact.getAttribute('type')).toBe('button');
-    expect(contact.getAttribute('aria-haspopup')).toBe('dialog');
-    contact.click();await h.settle();
-    expect(h.images.contact).toHaveBeenCalledTimes(1);
-    expect(h.previewState()).toMatchObject({visible: 'true', kind: 'contact', src: contactPort,
-      alt: h.t('options.aboutWechatContactCodeAlt'), width: '888', height: '1131'});
-    assertSupportSnapshot(h, supportSnapshot);
-    const support = h.host.querySelector<HTMLButtonElement>('button.about-support-wechat')!;
-    support.click();await h.settle();
-    expect(h.images.contact).toHaveBeenCalledTimes(1);
-    expect(h.previewState()).toMatchObject({visible: 'true', kind: 'support', src: supportSnapshot,
-      alt: h.t('popup.donationCodeAlt'), width: '1152', height: '1152'});
-    support.click();await h.settle();
-    expect(h.images.contact).toHaveBeenCalledTimes(1);
-    expect(h.previewState().src).toBe(supportSnapshot);
-    contact.click();await h.settle();
-    expect(h.images.contact).toHaveBeenCalledTimes(2);
-    expect(h.previewState().src).toBe(contactPort);
-    assertSupportSnapshot(h, supportSnapshot);
-    expect(h.hostDocumentState()).toEqual(h.initialHostDocumentState);
-    expect(h.errors).toEqual([]);
-  });
-
-  it.each(['contact', 'support'] as const)('commits no preview state when the selected %s accessor throws', async selected => {
-    const h = await mountAbout('settings-about', supportSnapshot);
-    const previous = selected === 'contact' ? 'support' : 'contact';
-    h.host.querySelector<HTMLButtonElement>(previous === 'contact' ? 'button.about-wechat-contact' : 'button.about-support-wechat')!.click();
-    await h.settle();
-    const before = h.previewState();
-    expect(before.visible).toBe('true');expect(before.kind).toBe(previous);
-    const failure = new Error(`synthetic ${selected} image restoration failed`);
-    if (selected === 'contact') h.images.contact.mockImplementationOnce(() => {throw failure;});
-    else h.images.support.mockImplementationOnce(() => {throw failure;});
-    h.host.querySelector<HTMLButtonElement>(selected === 'contact' ? 'button.about-wechat-contact' : 'button.about-support-wechat')!.click();
-    await h.settle();
-    expect(h.errors).toEqual([failure]);
-    expect(h.previewState()).toEqual(before);
-    expect(h.hostDocumentState()).toEqual(h.initialHostDocumentState);
-  });
-
-  it.each(['contact', 'support'] as const)('retains %s preview src through close update and returns focus only at the closed notification', async selected => {
-    const h = await mountAbout('settings-about', supportSnapshot);
-    const trigger = h.host.querySelector<HTMLButtonElement>(selected === 'contact' ? 'button.about-wechat-contact' : 'button.about-support-wechat')!;
-    const focus = vi.spyOn(trigger, 'focus').mockImplementation(() => undefined);
-    trigger.click();await h.settle();
-    const before = h.previewState();expect(before.visible).toBe('true');
-    const contactCalls = h.images.contact.mock.calls.length;
-    h.host.querySelector<HTMLButtonElement>('[data-about-dialog-close]')!.click();
-    await h.settle();
-    expect(h.previewState()).toEqual({...before, visible: 'false'});
-    expect(focus).not.toHaveBeenCalled();
-    expect(h.images.contact).toHaveBeenCalledTimes(contactCalls);
-    h.notifyDialogClosed();await h.settle();
-    expect(focus).toHaveBeenCalledOnce();
-    expect(focus).toHaveBeenCalledWith({preventScroll: true});
-    expect(h.images.contact).toHaveBeenCalledTimes(contactCalls);
-    assertSupportSnapshot(h, supportSnapshot);
-    expect(h.hostDocumentState()).toEqual(h.initialHostDocumentState);
-    expect(h.errors).toEqual([]);
-  });
-
-  it.each(['leave-about', 'unmount'] as const)('does not restore the old trigger after %s before the delayed closed notification', async outcome => {
-    const h = await mountAbout('settings-about', supportSnapshot);
-    const trigger = h.host.querySelector<HTMLButtonElement>('button.about-wechat-contact')!;
-    const focus = vi.spyOn(trigger, 'focus').mockImplementation(() => undefined);
-    trigger.click();await h.settle();
-    h.host.querySelector<HTMLButtonElement>('[data-about-dialog-close]')!.click();
-    await h.settle();expect(focus).not.toHaveBeenCalled();
-    if (outcome === 'leave-about') await h.choose('settings-general');
-    else h.dispose();
-    const supportCalls = h.images.support.mock.calls.length, contactCalls = h.images.contact.mock.calls.length;
-    h.notifyDialogClosed();await h.settle();
-    expect(focus).not.toHaveBeenCalled();
-    expect(h.images.support).toHaveBeenCalledTimes(supportCalls);
-    expect(h.images.contact).toHaveBeenCalledTimes(contactCalls);
-    expect(h.hostDocumentState()).toEqual(h.initialHostDocumentState);
-    expect(h.errors).toEqual([]);
-  });
-});

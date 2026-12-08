@@ -43,10 +43,10 @@
             class="fluent-read-bilingual-content"
             :class="styleClass"
             :style="appearanceStyle"
-            lang="zh-CN"
+             :lang="previewLang"
             data-testid="bilingual-highlight-preview-translation"
           ><span class="fluent-read-translation-text"><span
-            v-for="(sentence, index) in ['阅读应该轻松、自然。', '将光标移到某个句子上，即可找到对应译文。']"
+            v-for="(sentence, index) in previewSentences"
             :key="index"
             :class="{ 'is-sentence-highlighted': highlightEnabled && activeSentence === index }"
             :tabindex="highlightEnabled ? 0 : -1"
@@ -72,6 +72,7 @@ import {useUiI18n} from '@/src/ui/i18n'
 import {normalizeSentenceHighlightStyle, getSentenceHighlightAppearanceStyle, type SentenceHighlightStyle, type SentenceHighlightAppearance} from '@/src/core/config/sentenceHighlight'
 import '@/src/ui/styles/bilingual-sentence-highlight.css'
 import SegmentedControl from './SegmentedControl.vue'
+import {sentencePreviewSentences} from '../previewSamples'
 
 type PreviewPageTheme = 'light' | 'dark'
 
@@ -93,7 +94,10 @@ const emit = defineEmits<{
   'update:pageTheme': [value: PreviewPageTheme]
 }>()
 
-const {t} = useUiI18n()
+const {t, language} = useUiI18n()
+const previewSentences = computed(() => sentencePreviewSentences(language.value))
+const previewLang = computed(() => language.value)
+
 const activeSentence = ref<number | null>(null)
 const highlightAppearanceStyle = computed(() => getSentenceHighlightAppearanceStyle(props.highlightStyle, props.highlightAppearance))
 watch(() => [props.highlightEnabled, props.initialSentence] as const, ([enabled, sentence]) => {

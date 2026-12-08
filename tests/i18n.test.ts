@@ -951,8 +951,8 @@ describe('界面 i18n 契约', () => {
 
   it('人工校正容易发生语义误判的高频设置文案', () => {
     expect(translateLegacyText('日本語', 'en-US')).toBe('Japanese');
-    expect(translateLegacyText('显示 FluentRead 字幕', 'ja-JP')).toBe('FluentRead 字幕を表示');
-    expect(translateLegacyText('显示 FluentRead 字幕', 'ko-KR')).toBe('FluentRead 자막 표시');
+    expect(translateLegacyText('显示 FluentRead 字幕', 'ja-JP')).toBe('Nutqo 字幕を表示');
+    expect(translateLegacyText('显示 FluentRead 字幕', 'ko-KR')).toBe('Nutqo 자막 표시');
     expect(translateLegacyText('禁用扩展网站', 'fr-FR')).toBe('Sites où désactiver l’extension');
     expect(translateLegacyText('禁用扩展网站', 'ru-RU')).toBe('Сайты с отключённым расширением');
     expect(translateLegacyText('禁用扩展网站', 'es-ES')).toBe('Sitios con la extensión desactivada');
@@ -1304,7 +1304,7 @@ it('localizes word-class labels and learning explanations from the shared regist
     }
 });
 
-it('中文展示使用流畅阅读，首启七语品牌与正式目录一致并保留外部身份和技术路径', () => {
+it('中文展示使用 Nutqo，首启七语品牌与正式目录一致并保留外部身份和技术路径', () => {
     const localizedKeys = [
         'settings.backup.restoreHint', 'options.userscriptUnavailableDescription', 'glossary.builtin.source',
         'language.settingsDescription', 'language.onboardingWelcomeTitle', 'language.onboardingDescription',
@@ -1314,13 +1314,13 @@ it('中文展示使用流畅阅读，首启七语品牌与正式目录一致并�
         'shareCard.showBrand', 'learning.collection.fileReadFailed', 'settings.cloud.privacyWebDavStorage',
     ];
     for (const key of localizedKeys) {
-        expect(translate(key, 'zh-CN'), key).toContain('流畅阅读');
+        expect(translate(key, 'zh-CN'), key).toContain('Nutqo');
         expect(translate(key, 'zh-CN'), key).not.toContain('FluentRead');
     }
-    expect(translate('options.userscriptUnavailableDescription', 'zh-CN')).toBe('此功能需要浏览器扩展的运行环境。请安装流畅阅读浏览器扩展后使用。');
-    expect(translate('metadata.optionsTitle', 'zh-CN')).toBe('流畅阅读 · 设置');
-    expect(translate('metadata.popupTitle', 'zh-CN')).toBe('流畅阅读');
-    expect(translate('metadata.documentTitle', 'zh-CN')).toBe('流畅阅读 · 文档翻译');
+    expect(translate('options.userscriptUnavailableDescription', 'zh-CN')).toBe('此功能需要浏览器扩展的运行环境。请安装Nutqo浏览器扩展后使用。');
+    expect(translate('metadata.optionsTitle', 'zh-CN')).toBe('Nutqo · 设置');
+    expect(translate('metadata.popupTitle', 'zh-CN')).toBe('Nutqo');
+    expect(translate('metadata.documentTitle', 'zh-CN')).toBe('Nutqo · 文档翻译');
     expect(translate('settings.cloud.deleteManualDrive', 'zh-CN')).toBe('请前往 Google Drive 设置 → 管理应用 → FluentRead，清理该应用的数据。');
     expect(translate('settings.cloud.deleteManualWebDav', 'zh-CN')).toBe('请在 WebDAV 服务商页面手动删除 FluentRead/fluentread-config.encrypted.json，保留目录内其他文件。');
     for (const {value} of UI_LANGUAGE_OPTIONS) {

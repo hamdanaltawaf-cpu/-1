@@ -105,42 +105,8 @@
                   <span class="about-link-copy"><strong>{{ t(link.label) }}</strong><small>{{ t(link.description) }}</small></span>
                   <UiIcon name="external" :size="16" />
                 </a>
-                <button
-                  ref="wechatContactTrigger"
-                  class="about-wechat-contact"
-                  type="button"
-                  aria-haspopup="dialog"
-                  @click="openQrPreview('contact')"
-                >
-                  <span class="about-link-icon"><UiIcon name="scan" :size="23" /></span>
-                  <span class="about-link-copy"><strong>{{ t('options.aboutWechatContact') }}</strong><small>{{ t('options.aboutWechatContactDescription') }}</small></span>
-                  <UiIcon name="arrow-right" :size="16" />
-                </button>
               </div>
             </section>
-            <article class="about-panel about-support-panel">
-              <h3>{{ t('popup.donationTitle') }}</h3>
-              <p class="about-panel-description">{{ t('options.aboutThanks') }}</p>
-              <div class="about-support-options">
-                <button
-                  ref="approvePreviewTrigger"
-                  class="about-support-method about-support-wechat"
-                  data-support-method="wechat"
-                  type="button"
-                  :aria-label="t('options.aboutEnlargeCode')"
-                  :title="t('options.aboutEnlargeCode')"
-                  @click="openQrPreview('support')"
-                >
-                  <!-- 绑定表达式让模板编译器保留 public 路径，避免再打包一份带 hash 的同图。 -->
-                  <img class="about-support-qr" :src="getSupportImageUrl(approveUrl)" :alt="t('popup.donationCodeAlt')" width="1152" height="1152" />
-                  <span>{{ t('popup.donationWechat') }}</span>
-                </button>
-                <a class="about-support-method about-support-kofi-link" data-support-method="kofi" href="https://ko-fi.com/thinkstu" target="_blank" rel="noopener noreferrer">
-                  <span class="about-support-mark" aria-hidden="true"><UiIcon name="star" :size="26" /></span>
-                  <span class="about-support-kofi-label">{{ t('popup.donationKofi') }}<UiIcon name="external" :size="15" /></span>
-                </a>
-              </div>
-            </article>
           </div>
 
         </section>
@@ -154,33 +120,12 @@
       </section>
 
     </main>
-    <el-dialog
-      v-model="approvePreviewVisible"
-      class="about-qr-dialog"
-      :class="qrPreviewKind === 'contact' ? 'about-wechat-contact-dialog' : 'about-approve-dialog'"
-      :title="qrPreviewKind === 'contact' ? t('options.aboutWechatContact') : t('popup.donationWechat')"
-      width="min(560px, calc(100vw - 32px))"
-      align-center
-      :close-on-click-modal="true"
-      :close-on-press-escape="true"
-      destroy-on-close
-      @closed="restoreApprovePreviewFocus"
-    >
-      <img
-        class="about-approve-preview"
-        :src="qrPreviewUrl"
-        :alt="qrPreviewKind === 'contact' ? t('options.aboutWechatContactCodeAlt') : t('popup.donationCodeAlt')"
-        :width="qrPreviewKind === 'contact' ? 888 : 1152"
-        :height="qrPreviewKind === 'contact' ? 1131 : 1152"
-      />
-    </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
 import '@/src/features/settings/ui/components/settings-navigation.css'
 import UiIcon from '@/src/ui/components/UiIcon.vue'
-import {getSupportImageUrl, getContactImageUrl} from './aboutImages'
 import {SETTINGS_TABBED_SECTION_IDS, settingsPagePanels, resolveSettingsPanel, filterNavigationItems, filterSettingsSearchTargets, isUiLanguageSearch, settingsSearchTargets} from '@/src/features/settings/model/navigation';
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import SettingsNavigationIcon from '@/src/features/settings/ui/SettingsNavigationIcon.vue'
@@ -214,23 +159,6 @@ let disposed = false
 const version = process.env.VUE_APP_VERSION
 const websiteUrl = 'https://read.thinkstu.com'
 const iconUrl = globalThis.__FLUENTREAD_ICON_DATA__ || '/icon/128.png'
-const approveUrl = globalThis.__FLUENTREAD_APPROVE_DATA__ || '/misc/approve.jpg'
-const approvePreviewVisible = ref(false)
-const qrPreviewUrl = ref<string>()
-const approvePreviewTrigger = ref<HTMLButtonElement | null>(null)
-const wechatContactTrigger = ref<HTMLButtonElement | null>(null)
-const qrPreviewKind = ref<'contact' | 'support'>('support')
-function openQrPreview(kind: 'contact' | 'support') {
-  const nextUrl = kind === 'contact' ? getContactImageUrl() : getSupportImageUrl(approveUrl)
-  qrPreviewKind.value = kind
-  qrPreviewUrl.value = nextUrl
-  approvePreviewVisible.value = true
-}
-function restoreApprovePreviewFocus() {
-  if (disposed || activeSection.value !== 'settings-about') return
-  const trigger = qrPreviewKind.value === 'contact' ? wechatContactTrigger : approvePreviewTrigger
-  trigger.value?.focus({preventScroll: true})
-}
 const aboutLinks = [
   {href: websiteUrl, icon: 'globe', label: 'options.aboutWebsite', description: 'options.aboutWebsiteDescription'},
   {href: 'https://read.thinkstu.com/', icon: 'book', label: 'options.aboutDocs', description: 'options.aboutDocsDescription'},
@@ -509,7 +437,6 @@ async function revealActiveNavigation() {
 }
 
 watch(activeSection, () => {
-  approvePreviewVisible.value = false
   void revealActiveNavigation()
 })
 
