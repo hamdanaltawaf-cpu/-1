@@ -2,7 +2,9 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import BrowserGlyph from './BrowserGlyph.vue'
-defineProps<{ en?: boolean; showDocs?: boolean }>()
+const props = defineProps<{ en?: boolean; ar?: boolean; showDocs?: boolean }>()
+const t = (zh: string, english: string, arabic?: string) =>
+  props.ar && arabic ? arabic : props.en ? english : zh
 const menu = ref<HTMLDetailsElement | null>(null)
 function outside(event: MouseEvent) {
   if (event.target instanceof Node && !menu.value?.contains(event.target) && menu.value)
@@ -28,39 +30,39 @@ onBeforeUnmount(() => {
     <div class="bv-install-actions">
       <a
         class="bv-button bv-primary"
-        href="https://chromewebstore.google.com/detail/djnlaiohfaaifbibleebjggkghlmcpcj"
+        href="https://github.com/hamdanaltawaf-cpu/Nutqo/releases/latest"
         target="_blank"
         rel="noopener noreferrer"
       >
-        <BrowserGlyph browser="Chrome" />{{ en ? 'Add to Chrome' : '安装到 Chrome' }}
+        <BrowserGlyph browser="Chrome" />{{ t('下载 Nutqo', 'Download Nutqo', 'حمّل Nutqo') }}
       </a>
       <details ref="menu" class="bv-browser-menu">
         <summary class="bv-button bv-secondary">
           <span class="bv-browser-pair"
             ><BrowserGlyph browser="Edge" /><BrowserGlyph browser="Firefox"
           /></span>
-          {{ en ? 'Other browsers' : '其他浏览器' }}
+          {{ t('其他浏览器', 'Other browsers', 'متصفحات أخرى') }}
           <svg class="bv-menu-chevron" viewBox="0 0 16 16" aria-hidden="true">
             <path d="m4 6 4 4 4-4" />
           </svg>
         </summary>
         <div class="bv-browser-options">
           <a
-            href="https://microsoftedge.microsoft.com/addons/detail/kakgmllfpjldjhcnkghpplmlbnmcoflp"
+            href="https://github.com/hamdanaltawaf-cpu/Nutqo/releases/latest"
             target="_blank"
             rel="noopener noreferrer"
-            ><BrowserGlyph browser="Edge" /><span>Microsoft Edge</span
+            ><BrowserGlyph browser="Chrome" /><span>Chrome</span
             ><span aria-hidden="true">↗</span></a
           >
           <a
-            href="https://addons.mozilla.org/firefox/addon/%E6%B5%81%E7%95%85%E9%98%85%E8%AF%BB/"
+            href="https://github.com/hamdanaltawaf-cpu/Nutqo/releases/latest"
             target="_blank"
             rel="noopener noreferrer"
             ><BrowserGlyph browser="Firefox" /><span>Firefox</span
             ><span aria-hidden="true">↗</span></a
           >
           <a class="bv-platform-guide" :href="withBase((en ? '/en' : '') + '/guide/getting-started')"
-            >{{ en ? 'More installation options' : '更多安装方式'
+            >{{ t('更多安装方式', 'More installation options', 'خيارات تثبيت إضافية')
             }}<span aria-hidden="true">→</span></a
           >
         </div>
@@ -69,27 +71,18 @@ onBeforeUnmount(() => {
         v-if="showDocs"
         class="bv-button bv-secondary bv-docs-link"
         :href="withBase((en ? '/en' : '') + '/docs/')"
-        >{{ en ? 'Documentation' : '使用文档' }}</a
+        >{{ t('使用文档', 'Documentation', 'الوثائق') }}</a
       >
     </div>
     <div class="bv-install-fallbacks">
-      <span>{{ en ? 'Can’t open the Chrome Web Store?' : 'Chrome 商店打不开？' }}</span>
+      <span>{{ t('发布包', 'Release packages', 'حزم الإصدار') }}</span>
       <div class="bv-install-fallback-links">
         <a
-          href="https://www.crxsoso.com/webstore/detail/djnlaiohfaaifbibleebjggkghlmcpcj"
+          href="https://github.com/hamdanaltawaf-cpu/Nutqo/releases/latest"
           target="_blank"
           rel="noopener noreferrer"
         >
-          {{ en ? 'CRXSOso' : 'CRX搜搜' }}
-          <span v-if="!en" class="bv-domestic-badge">国内可用</span>
-        </a>
-        <span aria-hidden="true">·</span>
-        <a
-          href="https://github.com/Nutqo/Nutqo/releases/latest"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {{ en ? 'Offline download' : '离线下载' }}
+          {{ t('从 GitHub 下载', 'Download from GitHub', 'التنزيل من GitHub') }}
         </a>
       </div>
     </div>

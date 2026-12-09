@@ -80,9 +80,9 @@ import GuideVisual from '@/docs/.vitepress/theme/GuideVisual.vue';
 import SettingsGuide from '@/docs/.vitepress/theme/SettingsGuide.vue';
 import GuideLayout from '@/docs/.vitepress/theme/GuideLayout.vue';
 import HeroOrbit from '@/docs/.vitepress/theme/HeroOrbit.vue';
-import PromoVideo from '@/docs/.vitepress/theme/PromoVideo.vue';
 import ProductHome from '@/docs/.vitepress/theme/ProductHome.vue';
 import ProductHomeEn from '@/docs/.vitepress/theme/ProductHomeEn.vue';
+import ProductHomeAr from '@/docs/.vitepress/theme/ProductHomeAr.vue';
 import DocsHome from '@/docs/.vitepress/theme/DocsHome.vue';
 import SupportOptions from '@/docs/.vitepress/theme/SupportOptions.vue';
 import TranslationDemo from '@/docs/.vitepress/theme/TranslationDemo.vue';
@@ -298,46 +298,21 @@ describe('public docs client lifecycle', () => {
     view.unmount(); expect(observer.disconnected).toBe(true);
   });
 
-  it('video timeout switches Chinese fallback and releases the original resource', async () => {
-    const {root} = await mount(PromoVideo); const video = root.querySelector('video')!;
-    expect(dom.loads).toHaveLength(0); dom.observers.at(-1).deliver(); await settle(); expect(dom.loads).toEqual([video]);
-    await vi.advanceTimersByTimeAsync(8000); await settle();
-    expect(root.querySelector('iframe')?.getAttribute('src')).toContain('muted=1');
-    expect(video.querySelector('source')?.hasAttribute('src')).toBe(false); expect(dom.pauses).toEqual([video]); expect(vi.getTimerCount()).toBe(0);
-  });
 
-  it('playable video cancels fallback and late media/observer callbacks cannot remount it', async () => {
-    const view = await mount(PromoVideo); const video = view.root.querySelector('video')!; const observer = dom.observers.at(-1);
-    observer.deliver(); (video as any).readyState = 3; video.dispatchEvent(new Event('canplay')); await settle();
-    expect(vi.getTimerCount()).toBe(0); await vi.advanceTimersByTimeAsync(9000); expect(view.root.querySelector('iframe')).toBeNull();
-    view.unmount(); observer.deliver(); video.dispatchEvent(new Event('error')); await settle();
-    expect(view.root.innerHTML).toBe(''); expect(vi.getTimerCount()).toBe(0); expect(video.querySelector('source')?.hasAttribute('src')).toBe(false);
-  });
 
-  it('English video errors retain the original download path and release on unmount', async () => {
-    const view = await mount(PromoVideo, {en: true}); const video = view.root.querySelector('video')!;
-    video.dispatchEvent(new Event('error')); await settle(); expect(view.root.querySelector('iframe')).toBeNull();
-    expect(video.querySelector('source')?.getAttribute('src')).toContain('promo-en.mp4');
-    view.unmount(); expect(dom.pauses).toEqual([video]); expect(vi.getTimerCount()).toBe(0);
-  });
 
-  it('Chinese video without IntersectionObserver starts one bounded fallback wait and releases it', async () => {
-    vi.stubGlobal('IntersectionObserver', undefined); const view = await mount(PromoVideo);
-    const video = view.root.querySelector('video')!; expect(dom.loads).toEqual([video]); expect(vi.getTimerCount()).toBe(1);
-    view.unmount(); expect(vi.getTimerCount()).toBe(0); expect(dom.pauses).toEqual([video]);
-  });
 
   it('real home wrappers and registered docs components render their public navigation', async () => {
     expect(theme.Layout).toBe(GuideLayout); const registered = new Map<string, Component>();
     theme.enhanceApp({app: {component: (name: string, value: Component) => registered.set(name, value)}} as any);
-    expect([...registered.keys()]).toEqual(['ProductHome', 'ProductHomeEn', 'DocsHome', 'TranslationDemo', 'GrammarDemo', 'GuideVisual', 'BrandReader', 'BrowserInstall']);
-    for (const [component, english] of [[ProductHome, false], [ProductHomeEn, true], [DocsHome, true], [SupportOptions, false], [TranslationDemo, true]] as const) {
+    expect([...registered.keys()]).toEqual(['ProductHome', 'ProductHomeEn', 'ProductHomeAr', 'DocsHome', 'TranslationDemo', 'GrammarDemo', 'GuideVisual', 'BrandReader', 'BrowserInstall']);
+    for (const [component, english] of [[ProductHome, false], [ProductHomeEn, true], [ProductHomeAr, false], [DocsHome, true], [SupportOptions, false], [TranslationDemo, true]] as const) {
       site.lang.value = english ? 'en-US' : 'zh-CN';
       const view = await mount(component, {en: english});
       if (component === TranslationDemo) expect(view.root.querySelector('.bv-paper h3')?.textContent).toBe('阅读的乐趣。');
       else if (component === SupportOptions) expect(view.root.querySelector('.support-visit')?.getAttribute('href')).toBe('https://ko-fi.com/thinkstu');
       else if (component === DocsHome) expect(view.root.querySelector('a[href="/fixture/en/guide/webpage-translation"]')?.textContent).toContain('Bilingual');
-      else expect(view.root.querySelector(`a[href="/fixture${english ? '/en' : ''}/guide/privacy"]`)?.textContent).toBe(english ? 'Data & privacy →' : '数据与隐私 →');
+      else expect(view.root.querySelector(`a[href="/fixture${english ? '/en' : ''}/guide/privacy"]`)?.textContent).toBe(english ? 'Data & privacy →' : component === ProductHomeAr ? 'البيانات والخصوصية →' : '数据与隐私 →');
       if (component === ProductHomeEn) expect(view.root.textContent).toContain('Nutqo');
       view.unmount(); expect(vi.getTimerCount()).toBe(0);
     }

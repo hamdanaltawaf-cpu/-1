@@ -2,6 +2,7 @@ import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import ProductHome from './ProductHome.vue'
 import ProductHomeEn from './ProductHomeEn.vue'
+import ProductHomeAr from './ProductHomeAr.vue'
 import DocsHome from './DocsHome.vue'
 import TranslationDemo from './TranslationDemo.vue'
 import GrammarDemo from './GrammarDemo.vue'
@@ -18,6 +19,7 @@ export default {
   enhanceApp({ app }) {
     app.component('ProductHome', ProductHome)
     app.component('ProductHomeEn', ProductHomeEn)
+    app.component('ProductHomeAr', ProductHomeAr)
     app.component('DocsHome', DocsHome)
     app.component('TranslationDemo', TranslationDemo)
     app.component('GrammarDemo', GrammarDemo)

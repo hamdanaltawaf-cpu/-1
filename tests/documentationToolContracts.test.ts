@@ -88,32 +88,32 @@ function brandFixture(bilingual = false) {
 const workflow = '<ol class="ds"><li class="ds-current"><button type="button" aria-label="First" aria-current="step">1</button></li><li><button type="button" aria-label="Second">2</button></li><li><button type="button" aria-label="Third">3</button></li></ol>';
 function page(route: string, body: string) {
     const alternate = (route.startsWith('en/') ? route.slice(3) : 'en/' + route).replace(/index\.html$/, '').replace(/\.html$/, '');
-    const productName = route.startsWith('en/') ? 'FluentRead' : '流畅阅读';
+    const productName = route.startsWith('en/') ? 'FluentRead' : 'Nutqo';
     return `<!doctype html><html><head><title>${productName}</title><meta property="og:site_name" content="${productName}"><link rel="canonical" href="https://read.thinkstu.com/${route}"><link rel="alternate" hreflang="en" href="/${alternate}"></head><body><a class="bv-language" href="/${alternate}">Language</a>${body}</body></html>`;
 }
 function home(prefix: string) {
-    const english = Boolean(prefix), slogan = taglines[english ? 'en-US' : 'zh-CN'];
-    return `<div class="bv-site"><header class="bv-home-header"><div class="bv-home-brand"><img src="/brand-icon.webp" width="96" height="96">${english ? 'FluentRead' : '流畅阅读'}</div></header>
-        <section class="bv-hero"><h1 class="bv-hero-slogan">${slogan}</h1><div class="bv-hero-intro"><span>${english ? 'FluentRead is an open-source browser extension for bilingual translation.' : '流畅阅读，一款开源的浏览器双语翻译插件'}</span></div><div class="bv-install-actions"><a class="bv-primary" href="https://example.test/install">Install</a></div><a class="bv-docs-link" href="${prefix}/docs/">${english ? 'Documentation' : '使用文档'}</a><div class="bv-hero-orbit">Hello 你好<i class="bv-orbit-page"></i><i class="bv-orbit-document"></i><i class="bv-orbit-grammar"></i></div></section>
-        <section class="bv-translation-section"><h2>${english ? 'Bilingual' : '双语翻译'}</h2><div class="bv-feature-row"><div data-demo="brand-reader" data-playing="true">${workflow}<div class="fd-sentence-card"></div><div class="fd-structure-card"></div><div class="fd-word-card"></div></div></div></section>
+    const english = Boolean(prefix), slogan = taglines[english ? 'en-US' : 'ar-SA'];
+    return `<div class="bv-site"><header class="bv-home-header"><div class="bv-home-brand"><img src="/brand-icon.webp" width="96" height="96">${english ? 'FluentRead' : 'Nutqo'}</div></header>
+        <section class="bv-hero"><h1 class="bv-hero-slogan">${slogan}</h1><div class="bv-hero-intro"><span>${english ? 'FluentRead is an open-source browser extension for bilingual translation.' : 'Nutqo، إضافة متصفح مفتوحة المصدر للترجمة ثنائية اللغة.'}</span></div><div class="bv-install-actions"><a class="bv-primary" href="https://example.test/install">Install</a></div><a class="bv-docs-link" href="${prefix}/docs/">${english ? 'Documentation' : 'الوثائق'}</a><div class="bv-hero-orbit">Hello 你好<i class="bv-orbit-page"></i><i class="bv-orbit-document"></i><i class="bv-orbit-grammar"></i></div></section>
+        <section class="bv-translation-section"><h2>${english ? 'Bilingual' : 'ترجمة صفحات ثنائية اللغة'}</h2><div class="bv-feature-row"><div data-demo="brand-reader" data-playing="true">${workflow}<div class="fd-sentence-card"></div><div class="fd-structure-card"></div><div class="fd-word-card"></div></div></div></section>
         ${['document', 'image', 'video', 'selection'].map(kind => `<div class="bv-feature-row"><div data-visual="${kind}" data-playing="true">${workflow}</div></div>`).join('')}
         <div class="bv-video-platforms">YouTube X Google Meet Teams Zoom</div><div class="bv-browser-options"><a>1</a><a>2</a><a>3</a></div>
-        <div class="fd-selection"><button aria-label="${english ? 'Preview reading the original' : '演示朗读原文'}"></button><button aria-label="${english ? 'Preview reading the translation' : '演示朗读译文'}"></button></div>
-        <div class="bv-promo"><video controls preload="none" poster="/videos/fluentread-promo-${english ? 'en' : 'zh'}-poster.webp"><source src="/videos/fluentread-promo-${english ? 'en' : 'zh'}.mp4"></video><p class="bv-promo-more"><a href="https://www.bilibili.com/video/BV1qhHJ6uEiF/" target="_blank" rel="noopener">Official introduction</a></p></div></div>`;
+        <div class="fd-selection"><button aria-label="${english ? 'Preview reading the original' : 'معاينة قراءة النص الأصلي'}"></button><button aria-label="${english ? 'Preview reading the translation' : 'معاينة قراءة الترجمة'}"></button></div>
+        </div>`;
 }
 function docsFixture(extra = '') {
     const root = fixture(), dist = 'docs/.vitepress/dist';
     write(root, 'src/core/i18n/messages/brand-taglines.json', JSON.stringify(taglines));
     for (const prefix of ['', 'en/']) {
         write(root, `${dist}/${prefix}index.html`, page(`${prefix}index.html`, home(prefix ? '/en' : '') + extra));
-        write(root, `${dist}/${prefix}docs/index.html`, page(`${prefix}docs/index.html`, `<h1>Documentation</h1><div class="VPNavBarTitle"><div class="title"><strong>${prefix ? 'FluentRead' : '流畅阅读'}</strong></div></div><div class="fr-docs-start"><a href="/docs/">Start</a></div><div class="fr-docs-links">${'<a href="/docs/">Guide</a>'.repeat(20)}</div>`));
+        write(root, `${dist}/${prefix}docs/index.html`, page(`${prefix}docs/index.html`, `<h1>Documentation</h1><div class="VPNavBarTitle"><div class="title"><strong>${prefix ? 'FluentRead' : 'Nutqo'}</strong></div></div><div class="fr-docs-start"><a href="/docs/">Start</a></div><div class="fr-docs-links">${'<a href="/docs/">Guide</a>'.repeat(20)}</div>`));
         write(root, `${dist}/${prefix}config/translation-engines.html`, page(`${prefix}config/translation-engines.html`, '<h1>Engines</h1><div class="vp-doc">{{apiKey}}</div>'));
         write(root, `${dist}/${prefix}guide/input-translation.html`, page(`${prefix}guide/input-translation.html`, '<h1>Input</h1><div class="vp-doc">{{origin}} {{to}}</div>'));
         write(root, `docs/${prefix}guide/input-translation.md`, 'Fixture');
         write(root, `docs/${prefix}config/translation-engines.md`, 'Fixture');
     }
     write(root, `${dist}/404.html`, '<meta name="robots" content="noindex">');
-    for (const name of ['brand-icon.webp', 'sitemap.xml', 'videos/fluentread-promo-en.mp4', 'videos/fluentread-promo-zh.mp4', 'videos/fluentread-promo-en-poster.webp', 'videos/fluentread-promo-zh-poster.webp']) write(root, `${dist}/${name}`, 'fixture asset');
+    for (const name of ['brand-icon.webp', 'sitemap.xml']) write(root, `${dist}/${name}`, 'fixture asset');
     return root;
 }
 
