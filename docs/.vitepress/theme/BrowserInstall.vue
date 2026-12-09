@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { withBase } from 'vitepress'
+import { useData, withBase } from 'vitepress'
 import BrowserGlyph from './BrowserGlyph.vue'
 const props = defineProps<{ en?: boolean; ar?: boolean; showDocs?: boolean }>()
+const { lang } = useData()
+const isAr = () => props.ar || (!props.en && lang.value.startsWith('ar'))
+const isEn = () => props.en || (!props.ar && lang.value.startsWith('en'))
 const t = (zh: string, english: string, arabic?: string) =>
-  props.ar && arabic ? arabic : props.en ? english : zh
+  isAr() && arabic ? arabic : isEn() ? english : zh
 const menu = ref<HTMLDetailsElement | null>(null)
 function outside(event: MouseEvent) {
   if (event.target instanceof Node && !menu.value?.contains(event.target) && menu.value)
@@ -61,7 +64,7 @@ onBeforeUnmount(() => {
             ><BrowserGlyph browser="Firefox" /><span>Firefox</span
             ><span aria-hidden="true">↗</span></a
           >
-          <a class="bv-platform-guide" :href="withBase((en ? '/en' : '') + '/guide/getting-started')"
+          <a class="bv-platform-guide" :href="withBase((isEn() ? '/en' : '') + '/guide/getting-started')"
             >{{ t('更多安装方式', 'More installation options', 'خيارات تثبيت إضافية')
             }}<span aria-hidden="true">→</span></a
           >
@@ -70,7 +73,7 @@ onBeforeUnmount(() => {
       <a
         v-if="showDocs"
         class="bv-button bv-secondary bv-docs-link"
-        :href="withBase((en ? '/en' : '') + '/docs/')"
+        :href="withBase((isEn() ? '/en' : '') + '/docs/')"
         >{{ t('使用文档', 'Documentation', 'الوثائق') }}</a
       >
     </div>
