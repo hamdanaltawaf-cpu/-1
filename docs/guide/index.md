@@ -1,6 +1,6 @@
 ---
-title: 使用文档
-description: 流畅阅读的安装、网页与文档翻译、视频字幕、学习和设置指南。
+title: الوثائق
+description: أدلة Nutqo للتثبيت وترجمة صفحات الويب والمستندات والترجمة المرئية للفيديو والتعلم والإعدادات.
 sidebar: true
 outline: false
 next: false
