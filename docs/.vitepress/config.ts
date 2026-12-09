@@ -1,15 +1,58 @@
 import brandTaglines from '../../src/core/i18n/messages/brand-taglines.json'
 import { defineConfig, type DefaultTheme } from 'vitepress'
 
-const guide = (en = false): DefaultTheme.SidebarItem[] => {
+const arSidebarLabels: Record<string, string> = {
+  '/docs/': 'الوثائق',
+  '/guide/getting-started': 'البدء السريع',
+  '/guide/offline-install': 'التنزيل والتثبيت دون اتصال',
+  '/guide/features': 'نظرة عامة على الميزات',
+  '/guide/webpage-translation': 'ترجمة الصفحة والأقسام',
+  '/guide/deepseek-harness': 'الترجمة بتحديد النص',
+  '/guide/hover-translation': 'ترجمة التمرير فوق الفقرات',
+  '/guide/input-translation': 'ترجمة مربعات الإدخال',
+  '/guide/translation-center': 'مركز الترجمة',
+  '/guide/information-highlight': 'التمييز الذكي',
+  '/guide/image-translation': 'ترجمة الصور والمانغا',
+  '/guide/area-translation': 'ترجمة المنطقة',
+  '/guide/document-translation': 'ترجمة المستندات',
+  '/guide/video-subtitles': 'ترجمة الفيديو والاجتماعات',
+  '/guide/vocabulary-book': 'مركز التعلم',
+  '/guide/sentence-analysis': 'بنية الجملة',
+  '/guide/share-cards': 'بطاقات المشاركة',
+  '/guide/writing-assistant': 'مساعد الكتابة',
+  '/config/': 'نظرة عامة على الإعدادات',
+  '/config/privacy-protection': 'خصوصية الترجمة',
+  '/config/translation-engines': 'خدمات الترجمة',
+  '/config/chatgpt-plan': 'حالة اتصال خطة ChatGPT',
+  '/config/appearance': 'المظهر ومساعدات القراءة',
+  '/guide/glossary': 'قواميس المصطلحات',
+  '/guide/custom-hotkey': 'الاختصارات والمشغلات',
+  '/config/site-adaptation': 'قواعد المواقع ومنطقة القراءة',
+  '/config/backup-sync': 'النسخ الاحتياطي والمزامنة',
+  '/guide/webdav': 'النسخ الاحتياطي السحابي عبر WebDAV',
+  '/guide/translation-stats': 'إحصائيات الترجمة',
+  '/guide/model-usage': 'استخدام نماذج الذكاء الاصطناعي',
+  '/guide/chrome-translator': 'ترجمة Chrome المحلية',
+  '/guide/userscript': 'سكربت المستخدم',
+  '/guide/mobile-safari': 'الجوال وSafari',
+  '/guide/thunderbird': 'ترجمة بريد Thunderbird',
+  '/guide/zotero': 'ترجمة أدبيات Zotero',
+  '/guide/design-system': 'نظام التصميم ومعاينة المكونات',
+  '/guide/chatgpt-application': 'للمشرفين: طلب اتصال ChatGPT',
+  '/guide/faq': 'الأسئلة الشائعة واستكشاف الأخطاء',
+  '/guide/privacy': 'سياسة الخصوصية',
+  '/guide/support': 'الدعم',
+}
+const guide = (en = false, ar = false): DefaultTheme.SidebarItem[] => {
   const p = en ? '/en' : ''
   const item = (zh: string, english: string, path: string) => ({
-    text: en ? english : zh,
+    text: ar ? (arSidebarLabels[path] ?? english) : en ? english : zh,
     link: p + path,
   })
+  const group = (zh: string, english: string, arabic: string) => (ar ? arabic : en ? english : zh)
   return [
     {
-      text: en ? 'Start here' : '快速开始',
+      text: group('快速开始', 'Start here', 'ابدأ من هنا'),
       items: [
         item('文档首页', 'Documentation', '/docs/'),
         item('快速开始', 'Quick start', '/guide/getting-started'),
@@ -19,7 +62,7 @@ const guide = (en = false): DefaultTheme.SidebarItem[] => {
     },
     {
       collapsed: true,
-      text: en ? 'Webpage translation' : '网页翻译',
+      text: group('网页翻译', 'Webpage translation', 'ترجمة صفحات الويب'),
       items: [
         item('全文与局部翻译', 'Page & section translation', '/guide/webpage-translation'),
         item('划词翻译', 'Selection translation', '/guide/deepseek-harness'),
@@ -31,7 +74,7 @@ const guide = (en = false): DefaultTheme.SidebarItem[] => {
     },
     {
       collapsed: true,
-      text: en ? 'Images, documents & video' : '图片、文档与视频',
+      text: group('图片、文档与视频', 'Images, documents & video', 'الصور والمستندات والفيديو'),
       items: [
         item('图片与漫画翻译', 'Image & comic translation', '/guide/image-translation'),
         item('圈选翻译', 'Area translation', '/guide/area-translation'),
@@ -41,7 +84,7 @@ const guide = (en = false): DefaultTheme.SidebarItem[] => {
     },
     {
       collapsed: true,
-      text: en ? 'Learning & expression' : '学习与表达',
+      text: group('学习与表达', 'Learning & expression', 'التعلم والتعبير'),
       items: [
         item('学习中心', 'Learning center', '/guide/vocabulary-book'),
         item('词性与句法', 'Sentence structure', '/guide/sentence-analysis'),
@@ -50,7 +93,7 @@ const guide = (en = false): DefaultTheme.SidebarItem[] => {
       ],
     },
     {
-      text: en ? 'Providers & settings' : '服务与设置',
+      text: group('服务与设置', 'Providers & settings', 'الخدمات والإعدادات'),
       collapsed: true,
       items: [
         item('设置概览', 'Settings overview', '/config/'),
@@ -68,7 +111,7 @@ const guide = (en = false): DefaultTheme.SidebarItem[] => {
       ],
     },
     {
-      text: en ? 'More platforms' : '更多平台',
+      text: group('更多平台', 'More platforms', 'منصات أخرى'),
       collapsed: true,
       items: [
         item('Chrome 本地翻译', 'Chrome local translation', '/guide/chrome-translator'),
@@ -80,7 +123,7 @@ const guide = (en = false): DefaultTheme.SidebarItem[] => {
     },
     {
       collapsed: true,
-      text: en ? 'Design & contribution' : '设计与贡献',
+      text: group('设计与贡献', 'Design & contribution', 'التصميم والمساهمة'),
       items: [
         item('设计系统与组件预览', 'Design system & component previews', '/guide/design-system'),
         item('维护者申请 ChatGPT 接入', 'Maintainers: ChatGPT application', '/guide/chatgpt-application'),
@@ -88,7 +131,7 @@ const guide = (en = false): DefaultTheme.SidebarItem[] => {
     },
     {
       collapsed: true,
-      text: en ? 'Help' : '帮助',
+      text: group('帮助', 'Help', 'المساعدة'),
       items: [
         item('常见问题', 'Troubleshooting', '/guide/faq'),
         item('隐私政策', 'Privacy policy', '/guide/privacy'),
@@ -109,12 +152,12 @@ const theme = (en = false, ar = false): DefaultTheme.Config => ({
     { text: en ? 'Help' : ar ? 'المساعدة' : '帮助', link: en ? '/en/guide/faq' : '/guide/faq' },
     {
       text: en ? 'Install' : ar ? 'التثبيت' : '安装',
-      link: en ? '/en/guide/getting-started#install' : '/guide/getting-started#安装',
+      link: en ? '/en/guide/getting-started#install' : '/guide/getting-started#التثبيت',
     },
   ],
   sidebar: en
     ? { '/en/docs/': guide(true), '/en/guide/': guide(true), '/en/config/': guide(true) }
-    : { '/docs/': guide(), '/guide/': guide(), '/config/': guide() },
+    : { '/docs/': guide(false, ar), '/guide/': guide(false, ar), '/config/': guide(false, ar) },
   outline: {
     level: [2, 3] as [number, number],
     label: en ? 'On this page' : ar ? 'في هذه الصفحة' : '本页目录',

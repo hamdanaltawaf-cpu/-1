@@ -256,7 +256,7 @@ pnpm build
 
 打包会自动清理输出目录中同版本的旧 `fluent-read-版本-chrome-store.zip`。这不会重写其他历史安装包，也不会合并已经重复安装的扩展数据。用 `pnpm verify:extension-manifests -- --require-chrome-archive` 校验统一 Chrome 包、构建目录和固定身份。Edge 商店仍使用 `pnpm zip:edge` 生成的独立无 `key` 包；Firefox 安装包与审核源码包流程不变。
 
-离线更新应覆盖原目录并点击重新加载；拖拽 ZIP 会重新解压，不能保证覆盖已有版本。固定公钥不授予商店发布权限，也不保证手动包能够替换商店安装。若已出现重复扩展，先停用新 ID，保留旧 ID 的配置并导出备份，再按[离线更新说明](/guide/offline-install#更新离线安装的版本)处理。
+离线更新应覆盖原目录并点击重新加载；拖拽 ZIP 会重新解压，不能保证覆盖已有版本。固定公钥不授予商店发布权限，也不保证手动包能够替换商店安装。若已出现重复扩展，先停用新 ID，保留旧 ID 的配置并导出备份，再按[离线更新说明](/guide/offline-install#update-offline-installation)处理。
 
 manifest 由 WXT 回调在加载环境变量后生成，包含 `identity` 权限与唯一的 `oauth2.scopes`：`drive.appdata`。Firefox/Edge 专用构建不会声明这个 Chrome OAuth 客户端；Chrome 包在 Edge 中也会显示支持范围提示。
 
