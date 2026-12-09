@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-defineProps<{ en?: boolean }>()
+defineProps<{ en?: boolean; ar?: boolean }>()
 const root = ref<HTMLElement | null>(null)
 const active = ref(false)
 let visible = false
@@ -26,17 +26,17 @@ onBeforeUnmount(() => {
     <div class="bv-orbit-card bv-orbit-page">
       <div class="bv-orbit-window"><i></i><i></i><i></i></div>
       <p>Stay curious.</p>
-      <p class="bv-orbit-translation">保持好奇。</p>
-      <small>{{ en ? 'Bilingual webpages' : '网页双语翻译' }}</small>
+      <p class="bv-orbit-translation">{{ ar ? "حافظ على فضولك." : "保持好奇。" }}</p>
+      <small>{{ ar ? 'صفحات ثنائية اللغة' : en ? 'Bilingual webpages' : '网页双语翻译' }}</small>
     </div>
     <div class="bv-orbit-card bv-orbit-document">
       <div><span>PDF</span><small>explore.pdf</small></div>
       <i></i><i></i><i></i>
-      <p>{{ en ? 'Read side by side' : '原文与译文，对照读' }}</p>
+      <p>{{ ar ? 'اقرأ النص والترجمة جنبًا إلى جنب' : en ? 'Read side by side' : '原文与译文，对照读' }}</p>
     </div>
     <div class="bv-orbit-card bv-orbit-grammar">
-      <span>offers</span><small>{{ en ? 'Verb · predicate' : '动词 · 谓语' }}</small>
-      <p>{{ en ? 'Understand each phrase' : '难句，拆开理解' }}</p>
+      <span>offers</span><small>{{ ar ? 'فعل · مسند' : en ? 'Verb · predicate' : '动词 · 谓语' }}</small>
+      <p>{{ ar ? 'افهم كل عبارة' : en ? 'Understand each phrase' : '难句，拆开理解' }}</p>
     </div>
     <span class="bv-orbit-greeting bv-greeting-en" lang="en">Hello</span>
     <span class="bv-orbit-greeting bv-greeting-zh" lang="zh-CN">你好</span>

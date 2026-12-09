@@ -202,7 +202,7 @@ for (const prefix of ['', '/en']) {
   )
   const docsAction = home.querySelector('.bv-hero .bv-docs-link')
   assert.equal(docsAction?.getAttribute('href'), `${siteBase}${prefix}/docs/`)
-  assert.equal(docsAction?.textContent.trim(), prefix ? 'Documentation' : '使用文档')
+  assert.equal(docsAction?.textContent.trim(), prefix ? 'Documentation' : 'الوثائق')
   const workflows = [...home.querySelectorAll('.bv-feature-row .ds')]
   assert.equal(workflows.length, 5, 'Each feature demo needs a workflow')
   assert(
@@ -254,13 +254,13 @@ for (const prefix of ['', '/en']) {
   assert(
     home
       .querySelector('.bv-translation-section h2')
-      ?.textContent.includes(prefix ? 'Bilingual' : '双语翻译'),
+      ?.textContent.includes(prefix ? 'Bilingual' : 'ثنائية اللغة'),
     'Primary feature needs a visible bilingual translation heading'
   )
   assert(
     home.querySelector('.bv-hero-intro > span')?.textContent.trim().startsWith(productName) &&
       home.querySelector('.bv-hero h1.bv-hero-slogan')?.textContent.trim() ===
-        (prefix ? brandTaglines['en-US'] : brandTaglines['zh-CN']),
+        (prefix ? brandTaglines['en-US'] : brandTaglines['ar-SA']),
     'Canonical slogan must be the headline, with the product name in the localized introduction'
   )
   assert(
@@ -286,47 +286,26 @@ for (const prefix of ['', '/en']) {
   assert(
     home.querySelector(
       '.fd-selection button[aria-label="' +
-        (prefix ? 'Preview reading the original' : '演示朗读原文') +
+        (prefix ? 'Preview reading the original' : 'معاينة قراءة النص الأصلي') +
         '"]'
     ) &&
       home.querySelector(
         '.fd-selection button[aria-label="' +
-          (prefix ? 'Preview reading the translation' : '演示朗读译文') +
+          (prefix ? 'Preview reading the translation' : 'معاينة قراءة الترجمة') +
           '"]'
       ),
     'Selection card needs original and translation read-aloud previews'
   )
   assert.equal(
     home.querySelectorAll('.bv-promo video,.bv-promo iframe').length,
-    1,
-    'Homepage carries one introduction video'
+    0,
+    'Homepage must not carry the removed upstream introduction video'
   )
   assert(
-    !home.querySelector('.bv-hero video,.bv-hero iframe'),
-    'Introduction video belongs below the hero'
+    !home.querySelector('a[href*="bilibili.com"]'),
+    'Homepage must not link to the upstream Bilibili introduction'
   )
-  const promo = home.querySelector('.bv-promo video')
-  assert(promo, 'Homepage must initially show the original introduction video')
-  assert(
-    promo.hasAttribute('controls') &&
-      !promo.hasAttribute('autoplay') &&
-      promo.getAttribute('preload') === 'none',
-    'Introduction video must stay visitor-controlled and avoid loading before it is needed'
-  )
-  for (const src of [
-    promo.getAttribute('poster'),
-    promo.querySelector('source')?.getAttribute('src'),
-  ])
-    assert(
-      src?.includes(`fluentread-promo-${prefix ? 'en' : 'zh'}`) && resolve(src),
-      `Missing introduction video asset ${src}`
-    )
-  assert(!home.querySelector('.bv-promo iframe'), 'Bilibili must only load after the original fails')
-  assert(!home.querySelector('.bv-promo-link'), 'Homepage should not repeat the short-video link')
-  const officialIntroduction = home.querySelector('.bv-promo-more a')
-  assert.equal(officialIntroduction?.getAttribute('href'), 'https://www.bilibili.com/video/BV1qhHJ6uEiF/')
-  assert.equal(officialIntroduction?.getAttribute('target'), '_blank')
-  assert(officialIntroduction?.getAttribute('rel')?.includes('noopener'))
+  assert(!home.querySelector('.bv-sponsors'), 'Homepage must not carry an upstream sponsors section')
   assert(
     !home.querySelector('.bv-pointer,.bv-end'),
     'Confusing cursor paths and repeated installation section must be removed'

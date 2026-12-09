@@ -6,18 +6,19 @@ const props = defineProps<{
   playing: boolean
   reduced?: boolean
   en?: boolean
+  ar?: boolean
   runStages?: readonly number[]
 }>()
 defineEmits<{ select: [index: number] }>()
 function action(index: number) {
   if (props.runStages?.includes(index)) {
-    if (props.reduced) return props.en ? 'View the translation result' : '查看翻译结果'
-    return props.en ? 'Play the translation' : '演示翻译过程'
+    if (props.reduced) return props.ar ? 'عرض نتيجة الترجمة' : props.en ? 'View the translation result' : '查看翻译结果'
+    return props.ar ? 'تشغيل عملية الترجمة' : props.en ? 'Play the translation' : '演示翻译过程'
   }
-  if (props.reduced) return props.en ? 'View this step' : '查看此步骤'
-  if (index !== props.active) return props.en ? 'Go to this step and pause' : '跳转到此步骤并暂停'
-  if (props.playing) return props.en ? 'Pause at this step' : '暂停在此步骤'
-  return props.en ? 'Resume autoplay' : '继续自动播放'
+  if (props.reduced) return props.ar ? 'عرض هذه الخطوة' : props.en ? 'View this step' : '查看此步骤'
+  if (index !== props.active) return props.ar ? 'الانتقال إلى هذه الخطوة والإيقاف' : props.en ? 'Go to this step and pause' : '跳转到此步骤并暂停'
+  if (props.playing) return props.ar ? 'إيقاف عند هذه الخطوة' : props.en ? 'Pause at this step' : '暂停在此步骤'
+  return props.ar ? 'استئناف التشغيل التلقائي' : props.en ? 'Resume autoplay' : '继续自动播放'
 }
 </script>
 <template>
@@ -31,7 +32,7 @@ function action(index: number) {
       <button
         type="button"
         :title="action(index)"
-        :aria-label="`${text}${en ? ': ' : '，'}${action(index)}`"
+        :aria-label="`${text}${ar ? ': ' : en ? ': ' : '，'}${action(index)}`"
         @click="$emit('select', index)"
       >
         <span aria-hidden="true">{{ index < active ? '✓' : index + 1 }}</span>

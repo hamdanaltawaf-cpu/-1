@@ -7,8 +7,10 @@ import DemoSteps from './DemoSteps.vue'
 const props = defineProps<{
   kind: 'webpage' | 'selection' | 'document' | 'image' | 'video'
   en?: boolean
+  ar?: boolean
 }>()
-const t = (zh: string, english: string) => (props.en ? english : zh)
+const t = (zh: string, english: string, arabic?: string) =>
+  props.ar && arabic ? arabic : props.en ? english : zh
 const root = ref<HTMLElement | null>(null)
 const translationDemo = props.kind === 'webpage' || props.kind === 'image'
 const { step, playing, running, reduced, choose, select, playThrough, replay } = useDemoPlayback(
@@ -31,25 +33,25 @@ const workflow = computed(
   () =>
     ({
       webpage: [
-        t('打开网页', 'Open a page'),
-        t('翻译网页', 'Translate'),
-        t('双语阅读', 'Read both'),
+        t('打开网页', 'Open a page', 'افتح صفحة'),
+        t('翻译网页', 'Translate', 'ترجم'),
+        t('双语阅读', 'Read both', 'اقرأ باللغتين'),
       ],
       selection: [
-        t('选中文字', 'Select text'),
-        t('查看译文', 'See translation'),
-        t('查词与朗读', 'Look up & listen'),
+        t('选中文字', 'Select text', 'حدّد النص'),
+        t('查看译文', 'See translation', 'اعرض الترجمة'),
+        t('查词与朗读', 'Look up & listen', 'ابحث واستمع'),
       ],
       document: [],
       image: [
-        t('打开图片', 'Open an image'),
-        t('识别并翻译', 'Read & translate'),
-        t('查看译图', 'See the result'),
+        t('打开图片', 'Open an image', 'افتح صورة'),
+        t('识别并翻译', 'Read & translate', 'تعرّف وترجم'),
+        t('查看译图', 'See the result', 'اعرض النتيجة'),
       ],
       video: [
-        t('播放视频', 'Play a video'),
-        t('翻译字幕', 'Translate captions'),
-        t('双语观看', 'Watch both'),
+        t('播放视频', 'Play a video', 'شغّل فيديو'),
+        t('翻译字幕', 'Translate captions', 'ترجم الترجمة المرئية'),
+        t('双语观看', 'Watch both', 'شاهد باللغتين'),
       ],
     }[props.kind])
 )
@@ -81,38 +83,40 @@ const audioPreview = computed(() => {
 const parts = [
   {
     text: 'A good book',
-    role: t('主语', 'Subject'),
-    type: t('名词短语', 'Noun phrase'),
-    meaning: t('一本好书', 'a good book'),
-    explanation: t('这句话在说什么？在说“一本好书”。', 'What is the sentence about? A good book.'),
+    role: t('主语', 'Subject', 'الفاعل'),
+    type: t('名词短语', 'Noun phrase', 'عبارة اسمية'),
+    meaning: t('一本好书', 'a good book', 'كتاب جيد'),
+    explanation: t('这句话在说什么？在说“一本好书”。', 'What is the sentence about? A good book.', 'عمّ تتحدث الجملة؟ عن «كتاب جيد».'),
   },
   {
     text: 'opens',
-    role: t('谓语', 'Predicate'),
-    type: t('动词', 'Verb'),
-    meaning: t('打开', 'opens'),
+    role: t('谓语', 'Predicate', 'المسند'),
+    type: t('动词', 'Verb', 'فعل'),
+    meaning: t('打开', 'opens', 'يفتح'),
     explanation: t(
       '这本书做了什么？为你“打开”新的世界。',
-      'What does the book do? It opens something new.'
+      'What does the book do? It opens something new.',
+      'ماذا يفعل الكتاب؟ يفتح لك شيئًا جديدًا.'
     ),
   },
   {
     text: 'a new world.',
-    role: t('宾语', 'Object'),
-    type: t('名词短语', 'Noun phrase'),
-    meaning: t('一个新世界', 'a new world'),
-    explanation: t('打开什么？“一个新世界”。', 'What does it open? A new world.'),
+    role: t('宾语', 'Object', 'المفعول به'),
+    type: t('名词短语', 'Noun phrase', 'عبارة اسمية'),
+    meaning: t('一个新世界', 'a new world', 'عالم جديد'),
+    explanation: t('打开什么？“一个新世界”。', 'What does it open? A new world.', 'ماذا يفتح؟ «عالمًا جديدًا».'),
   },
 ]
 const contexts = {
-  webpage: t('阅读一篇英文文章', 'Read an article'),
-  selection: t('选中词句，查看卡片', 'Select text, see a card'),
+  webpage: t('阅读一篇英文文章', 'Read an article', 'اقرأ مقالًا'),
+  selection: t('选中词句，查看卡片', 'Select text, see a card', 'حدّد نصًا واعرض البطاقة'),
   document: t(
     '文档翻译 · 从文件到双语阅读',
-    'Document translation · from file to bilingual reading'
+    'Document translation · from file to bilingual reading',
+    'ترجمة المستندات · من الملف إلى القراءة ثنائية اللغة'
   ),
-  image: t('翻译漫画中的气泡', 'Translate a comic bubble'),
-  video: t('视频字幕，双语呈现', 'Bilingual video captions'),
+  image: t('翻译漫画中的气泡', 'Translate a comic bubble', 'ترجم فقاعة مانغا'),
+  video: t('视频字幕，双语呈现', 'Bilingual video captions', 'ترجمة فيديو مرئية ثنائية اللغة'),
 }
 </script>
 <template>
@@ -143,33 +147,34 @@ const contexts = {
       v-if="kind !== 'document'"
       :labels="workflow"
       :active="activeStage"
-      :label="t('操作流程', 'Workflow')"
+      :label="t('操作流程', 'Workflow', 'سير العمل')"
       :playing="playing"
       :reduced="reduced"
       :en="en"
+      :ar="ar"
       :run-stages="translationDemo ? [1] : undefined"
       @select="selectStage"
     />
     <div class="fd-stage" :aria-busy="loading">
       <template v-if="kind === 'webpage'">
         <div class="fd-meta">
-          <span>{{ t('英语 → 简体中文', 'Chinese → English') }}</span>
+          <span>{{ t('英语 → 简体中文', 'Chinese → English', 'الإنجليزية ← العربية') }}</span>
           <span class="fd-status" role="status">
             <i v-if="loading" class="fd-spinner" aria-hidden="true"></i>
             {{
               loading
-                ? t('正在翻译…', 'Translating…')
+                ? t('正在翻译…', 'Translating…', 'جارٍ الترجمة…')
                 : revealed
-                ? t('双语对照', 'Bilingual result')
-                : t('等待翻译', 'Ready to translate')
+                ? t('双语对照', 'Bilingual result', 'نتيجة ثنائية اللغة')
+                : t('等待翻译', 'Ready to translate', 'جاهز للترجمة')
             }}
           </span>
         </div>
         <article class="fd-article">
-          <h3>{{ t('The joy of reading.', '阅读的乐趣。') }}</h3>
+          <h3>{{ t('The joy of reading.', '阅读的乐趣。', 'متعة القراءة.') }}</h3>
           <div class="fd-paragraph">
             <p>
-              {{ t('Reading opens a window to the world.', '阅读为我们打开一扇了解世界的窗。') }}
+              {{ t('Reading opens a window to the world.', '阅读为我们打开一扇了解世界的窗。', 'القراءة تفتح نافذة على العالم.') }}
             </p>
             <p
               class="fd-translation fd-reveal"
@@ -182,13 +187,13 @@ const contexts = {
                 aria-hidden="true"
               ></span>
               <template v-else>
-                {{ t('阅读为我们打开一扇了解世界的窗。', 'Reading opens a window to the world.') }}
+                {{ t('阅读为我们打开一扇了解世界的窗。', 'Reading opens a window to the world.', 'القراءة تفتح لنا نافذة على العالم.') }}
               </template>
             </p>
           </div>
           <div class="fd-paragraph">
             <p>
-              {{ t('A good book can take you somewhere new.', '一本好书能带你发现新的天地。') }}
+              {{ t('A good book can take you somewhere new.', '一本好书能带你发现新的天地。', 'الكتاب الجيد قد يأخذك إلى مكان جديد.') }}
             </p>
             <p
               class="fd-translation fd-reveal fd-second"
@@ -197,7 +202,7 @@ const contexts = {
             >
               <span v-if="loading" class="fd-loading-bar" aria-hidden="true"></span>
               <template v-else>
-                {{ t('一本好书能带你发现新的天地。', 'A good book can take you somewhere new.') }}
+                {{ t('一本好书能带你发现新的天地。', 'A good book can take you somewhere new.', 'الكتاب الجيد قد يأخذك لاكتشاف آفاق جديدة.') }}
               </template>
             </p>
           </div>
@@ -217,36 +222,36 @@ const contexts = {
             class="fd-selection-card fd-sentence-card fd-reveal"
             :class="{ 'fd-hidden': word || structure }"
             :aria-hidden="!revealed || word || structure"
-            :aria-label="t('句子翻译卡片示例', 'Sentence translation card example')"
+            :aria-label="t('句子翻译卡片示例', 'Sentence translation card example', 'مثال بطاقة ترجمة جملة')"
           >
             <div class="fd-card-bar">
-              <strong>{{ t('简体中文', 'Simplified Chinese') }}</strong>
-              <span>{{ t('卡片模式', 'Card mode') }}</span>
+              <strong>{{ t('简体中文', 'Simplified Chinese', 'العربية') }}</strong>
+              <span>{{ t('卡片模式', 'Card mode', 'وضع البطاقة') }}</span>
             </div>
             <div class="fd-study-bar">
-              {{ t('词性与句法 · 用法 · 练习', 'Sentence structure · Usage · Practice') }}
+              {{ t('词性与句法 · 用法 · 练习', 'Sentence structure · Usage · Practice', 'بنية الجملة · الاستخدام · تدريب') }}
             </div>
             <div class="fd-card-body">
-              <small>{{ t('原文', 'Original') }}</small>
+              <small>{{ t('原文', 'Original', 'النص الأصلي') }}</small>
               <p>A good book opens a new world.</p>
-              <small>{{ t('译文', 'Translation') }}</small>
-              <p class="fd-card-translation">一本好书为你打开一个新世界。</p>
+              <small>{{ t('译文', 'Translation', 'الترجمة') }}</small>
+              <p class="fd-card-translation">{{ ar ? 'كتاب جيد يفتح لك عالمًا جديدًا.' : '一本好书为你打开一个新世界。' }}</p>
             </div>
           </section>
           <section
             class="fd-selection-card fd-structure-card"
             :class="{ 'fd-hidden': !structure }"
             :aria-hidden="!structure"
-            :aria-label="t('句子结构卡片示例', 'Sentence structure card example')"
+            :aria-label="t('句子结构卡片示例', 'Sentence structure card example', 'مثال بطاقة بنية الجملة')"
           >
             <div class="fd-card-bar">
-              <strong>{{ t('词性与句法', 'Sentence structure') }}</strong>
-              <span>{{ t('卡片模式', 'Card mode') }}</span>
+              <strong>{{ t('词性与句法', 'Sentence structure', 'بنية الجملة') }}</strong>
+              <span>{{ t('卡片模式', 'Card mode', 'وضع البطاقة') }}</span>
             </div>
             <div class="fd-card-body">
               <div
                 class="fd-structure-parts"
-                :aria-label="t('句子的三个部分', 'Three sentence parts')"
+                :aria-label="t('句子的三个部分', 'Three sentence parts', 'أجزاء الجملة الثلاثة')"
               >
                 <button
                   v-for="(part, index) in parts"
@@ -262,7 +267,7 @@ const contexts = {
                   <small>{{ part.type }}</small>
                 </button>
               </div>
-              <p class="fd-structure-translation">一本好书为你打开一个新世界。</p>
+              <p class="fd-structure-translation">{{ ar ? 'كتاب جيد يفتح لك عالمًا جديدًا.' : '一本好书为你打开一个新世界。' }}</p>
               <div class="fd-structure-explanation" aria-live="polite">
                 <p>
                   <b>{{ parts[activePart].text }}</b>
@@ -276,11 +281,11 @@ const contexts = {
             class="fd-selection-card fd-word-card"
             :class="{ 'fd-hidden': !word }"
             :aria-hidden="!word"
-            :aria-label="t('单词学习卡片示例', 'Word learning card example')"
+            :aria-label="t('单词学习卡片示例', 'Word learning card example', 'مثال بطاقة تعلّم كلمة')"
           >
             <div class="fd-card-bar">
-              <strong>{{ t('简体中文', 'Simplified Chinese') }}</strong>
-              <span>{{ t('卡片模式', 'Card mode') }}</span>
+              <strong>{{ t('简体中文', 'Simplified Chinese', 'العربية') }}</strong>
+              <span>{{ t('卡片模式', 'Card mode', 'وضع البطاقة') }}</span>
             </div>
             <div class="fd-card-body">
               <h3>curious</h3>
@@ -293,16 +298,16 @@ const contexts = {
               </div>
               <p class="fd-word-meaning">
                 <b>adj.</b>
-                好奇的；求知欲强的
+                {{ ar ? 'فضولي؛ توّاق إلى المعرفة' : '好奇的；求知欲强的' }}
               </p>
               <p class="fd-definition">Eager to know or learn.</p>
-              <small>{{ t('例句', 'Example') }}</small>
+              <small>{{ t('例句', 'Example', 'مثال') }}</small>
               <p>Stay curious about the world.</p>
-              <p class="fd-card-translation">对世界保持好奇。</p>
+              <p class="fd-card-translation">{{ ar ? 'حافظ على فضولك تجاه العالم.' : '对世界保持好奇。' }}</p>
             </div>
           </section>
         </div>
-        <div class="fd-audio-actions" :aria-label="t('朗读动作示意', 'Read-aloud preview')">
+        <div class="fd-audio-actions" :aria-label="t('朗读动作示意', 'Read-aloud preview', 'معاينة القراءة بصوت')">
           <button
             v-for="target in (['original', 'translation'] as const)"
             :key="target"
@@ -311,8 +316,8 @@ const contexts = {
             :aria-pressed="audioPreview === target"
             :aria-label="
               target === 'original'
-                ? t('演示朗读原文', 'Preview reading the original')
-                : t('演示朗读译文', 'Preview reading the translation')
+                ? t('演示朗读原文', 'Preview reading the original', 'معاينة قراءة النص الأصلي')
+                : t('演示朗读译文', 'Preview reading the translation', 'معاينة قراءة الترجمة')
             "
             @click="choose(target === 'original' ? 3 : 4)"
           >
@@ -322,8 +327,8 @@ const contexts = {
             </svg>
             {{
               target === 'original'
-                ? t('朗读原文', 'Read original')
-                : t('朗读译文', 'Read translation')
+                ? t('朗读原文', 'Read original', 'اقرأ النص الأصلي')
+                : t('朗读译文', 'Read translation', 'اقرأ الترجمة')
             }}
             <span class="fd-sound-wave" aria-hidden="true">
               <i></i>
@@ -333,28 +338,29 @@ const contexts = {
           </button>
         </div>
         <p class="fd-audio-note">
-          {{ t('朗读动作示意，不播放声音', 'Read-aloud preview · no sound') }}
+          {{ t('朗读动作示意，不播放声音', 'Read-aloud preview · no sound', 'معاينة قراءة · بلا صوت') }}
         </p>
       </template>
       <DocumentDemo
         v-else-if="kind === 'document'"
         :step="step"
         :en="en"
+        :ar="ar"
         :playing="playing"
         :reduced="reduced"
         @select="select($event, stageStarts)"
       />
       <template v-else-if="kind === 'image'">
         <div class="fd-meta">
-          <span>{{ t('漫画原图', 'Comic image') }}</span>
+          <span>{{ t('漫画原图', 'Comic image', 'صورة المانغا') }}</span>
           <span class="fd-status" role="status">
             <i v-if="loading" class="fd-spinner" aria-hidden="true"></i>
             {{
               loading
-                ? t('识别并翻译中…', 'Reading & translating…')
+                ? t('识别并翻译中…', 'Reading & translating…', 'جارٍ التعرّف والترجمة…')
                 : revealed
-                ? t('译文回到原图', 'Translation on the image')
-                : t('等待识别', 'Ready to read the text')
+                ? t('译文回到原图', 'Translation on the image', 'الترجمة على الصورة')
+                : t('等待识别', 'Ready to read the text', 'جاهز لقراءة النص')
             }}
           </span>
         </div>
@@ -364,12 +370,12 @@ const contexts = {
             <span class="fd-layer" :class="{ 'fd-hidden': revealed }" :aria-hidden="revealed">
               Let's explore the world!
             </span>
-            <span class="fd-layer fd-reveal" :aria-hidden="!revealed">一起探索世界吧！</span>
+            <span class="fd-layer fd-reveal" :aria-hidden="!revealed">{{ ar ? 'لنستكشف العالم معًا!' : '一起探索世界吧！' }}</span>
           </div>
           <svg
             viewBox="0 0 380 160"
             role="img"
-            :aria-label="t('一个正在读书的漫画人物', 'A comic character reading a book')"
+            :aria-label="t('一个正在读书的漫画人物', 'A comic character reading a book', 'شخصية مانغا تقرأ كتابًا')"
           >
             <path d="M20 138h340M30 45h76v80M44 63h47M44 83h47M302 62h42v64M306 79h32M305 99h32" />
             <circle cx="190" cy="61" r="27" />
@@ -382,10 +388,10 @@ const contexts = {
       </template>
       <template v-else>
         <div class="fd-meta">
-          <span>YouTube · X · {{ t('网页会议', 'Web meetings') }}</span>
+          <span>YouTube · X · {{ t('网页会议', 'Web meetings', 'اجتماعات الويب') }}</span>
           <span>
             {{
-              revealed ? t('双语字幕', 'Bilingual captions') : t('读取字幕…', 'Reading captions…')
+              revealed ? t('双语字幕', 'Bilingual captions', 'ترجمة مرئية ثنائية اللغة') : t('读取字幕…', 'Reading captions…', 'جارٍ قراءة الترجمة المرئية…')
             }}
           </span>
         </div>
@@ -398,7 +404,7 @@ const contexts = {
           </svg>
           <div class="fd-captions">
             <p>There is so much to discover.</p>
-            <p class="fd-reveal" :aria-hidden="!revealed">还有那么多值得发现的事。</p>
+            <p class="fd-reveal" :aria-hidden="!revealed">{{ ar ? 'ما زال هناك الكثير مما يستحق الاكتشاف.' : '还有那么多值得发现的事。' }}</p>
           </div>
         </div>
       </template>
@@ -407,8 +413,8 @@ const contexts = {
       <small>
         {{
           reduced
-            ? t('示例内容', 'Sample content')
-            : t('自动演示 · 示例内容', 'Auto demo · sample content')
+            ? t('示例内容', 'Sample content', 'محتوى تجريبي')
+            : t('自动演示 · 示例内容', 'Auto demo · sample content', 'عرض تلقائي · محتوى تجريبي')
         }}
       </small>
       <div>
@@ -418,14 +424,14 @@ const contexts = {
           @click="playing = !playing"
           :aria-label="
             playing
-              ? t('暂停自动演示', 'Pause automatic demo')
-              : t('播放自动演示', 'Play automatic demo')
+              ? t('暂停自动演示', 'Pause automatic demo', 'إيقاف العرض التلقائي')
+              : t('播放自动演示', 'Play automatic demo', 'تشغيل العرض التلقائي')
           "
         >
-          {{ playing ? t('Ⅱ 暂停', 'Ⅱ Pause') : t('▷ 播放', '▷ Play') }}
+          {{ playing ? t('Ⅱ 暂停', 'Ⅱ Pause', 'Ⅱ إيقاف') : t('▷ 播放', '▷ Play', '▷ تشغيل') }}
         </button>
         <button type="button" @click="replay">
-          {{ t('↻ 重播', '↻ Replay') }}
+          {{ t('↻ 重播', '↻ Replay', '↻ إعادة') }}
         </button>
       </div>
     </div>

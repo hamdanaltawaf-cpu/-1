@@ -3,15 +3,16 @@
 import { computed } from 'vue'
 import DemoSteps from './DemoSteps.vue'
 
-const props = defineProps<{ step: number; en?: boolean; playing: boolean; reduced?: boolean }>()
+const props = defineProps<{ step: number; en?: boolean; ar?: boolean; playing: boolean; reduced?: boolean }>()
 defineEmits<{ select: [index: number] }>()
-const t = (zh: string, english: string) => (props.en ? english : zh)
+const t = (zh: string, english: string, arabic?: string) =>
+  props.ar && arabic ? arabic : props.en ? english : zh
 const complete = computed(() => props.step >= 4)
 const progress = computed(() => [0, 18, 46, 78, 100, 100][props.step] ?? 0)
 const stages = computed(() => [
-  t('导入文件', 'Import file'),
-  t('翻译文档', 'Translate'),
-  t('对照阅读', 'Read both'),
+  t('导入文件', 'Import file', 'استيراد ملف'),
+  t('翻译文档', 'Translate', 'ترجمة'),
+  t('对照阅读', 'Read both', 'قراءة مقارنة'),
 ])
 const activeStage = computed(() => (props.step === 0 ? 0 : complete.value ? 2 : 1))
 const report = {
@@ -44,17 +45,17 @@ const pages = computed(() =>
       <span class="dd-file-icon" aria-hidden="true">PDF</span>
       <div class="dd-file-info">
         <strong>energy-report.pdf</strong>
-        <small>{{ t('示例文档 · 3 页', 'Sample document · 3 pages') }}</small>
+        <small>{{ t('示例文档 · 3 页', 'Sample document · 3 pages', 'مستند تجريبي · 3 صفحات') }}</small>
       </div>
-      <span class="dd-language">{{ t('英语 → 简体中文', 'Chinese → English') }}</span>
+      <span class="dd-language">{{ t('英语 → 简体中文', 'Chinese → English', 'الإنجليزية ← العربية') }}</span>
     </div>
     <DemoSteps
       :labels="stages"
       :active="activeStage"
-      :label="t('文档翻译流程', 'Document translation workflow')"
+      :label="t('文档翻译流程', 'Document translation workflow', 'سير ترجمة المستند')"
       :playing="playing"
       :reduced="reduced"
-      :en="en"
+      :en="en" :ar="ar"
       @select="$emit('select', $event)"
     />
 
@@ -63,21 +64,21 @@ const pages = computed(() =>
         <svg viewBox="0 0 48 56" aria-hidden="true">
           <path d="M7 2h22l12 12v38H7Z M29 2v12h12 M15 26h18 M15 33h18 M15 40h11" />
         </svg>
-        <strong>{{ t('把文件拖到这里', 'Drop files here') }}</strong>
+        <strong>{{ t('把文件拖到这里', 'Drop files here', 'أسقط الملفات هنا') }}</strong>
         <span class="dd-import-file">
           <span class="dd-file-icon" aria-hidden="true">PDF</span>
           energy-report.pdf
         </span>
-        <small>{{ t('支持 PDF、Word、ePub 等格式', 'PDF, Word, ePub and more') }}</small>
+        <small>{{ t('支持 PDF、Word、ePub 等格式', 'PDF, Word, ePub and more', 'PDF وWord وePub والمزيد') }}</small>
       </div>
       <template v-else>
         <div
           class="dd-spread"
-          :aria-label="t('报告原文与译文对照示例', 'Original and translated report example')"
+          :aria-label="t('报告原文与译文对照示例', 'Original and translated report example', 'مثال مقارنة نص وترجمته')"
         >
           <section v-for="(page, index) in pages" :key="index" class="dd-page-column">
             <div class="dd-page-label">
-              <span>{{ index === 0 ? t('原文', 'Original') : t('译文', 'Translation') }}</span>
+              <span>{{ index === 0 ? t('原文', 'Original', 'الأصلي') : t('译文', 'Translation', 'الترجمة') }}</span>
               <small>{{ page.language === 'en' ? 'EN' : '中文' }}</small>
             </div>
             <article class="dd-paper" :lang="page.language">
@@ -134,22 +135,22 @@ const pages = computed(() =>
       <template v-if="complete">
         <span class="dd-complete">
           <span aria-hidden="true">✓</span>
-          {{ t('翻译完成 · 可校订、下载', 'Translated · edit or download') }}
+          {{ t('翻译完成 · 可校订、下载', 'Translated · edit or download', 'اكتملت الترجمة · حرّر أو حمّل') }}
         </span>
-        <span class="dd-page-count">{{ t('第 1 / 3 页', 'Page 1 / 3') }}</span>
+        <span class="dd-page-count">{{ t('第 1 / 3 页', 'Page 1 / 3', 'صفحة 1 / 3') }}</span>
       </template>
       <template v-else>
         <span>
           {{
             step === 0
-              ? t('等待导入示例文件', 'Ready to import the sample')
-              : t('正在逐段翻译…', 'Translating passages…')
+              ? t('等待导入示例文件', 'Ready to import the sample', 'جاهز لاستيراد العيّنة')
+              : t('正在逐段翻译…', 'Translating passages…', 'جارٍ ترجمة الفقرات…')
           }}
         </span>
         <div
           class="dd-progress"
           role="progressbar"
-          :aria-label="t('示例翻译进度', 'Sample translation progress')"
+          :aria-label="t('示例翻译进度', 'Sample translation progress', 'تقدّم الترجمة التجريبية')"
           :aria-valuenow="progress"
           aria-valuemin="0"
           aria-valuemax="100"

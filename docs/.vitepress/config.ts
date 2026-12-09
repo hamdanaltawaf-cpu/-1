@@ -97,18 +97,18 @@ const guide = (en = false): DefaultTheme.SidebarItem[] => {
     },
   ]
 }
-const theme = (en = false): DefaultTheme.Config => ({
+const theme = (en = false, ar = false): DefaultTheme.Config => ({
   siteTitle: false,
   nav: [
-    { text: en ? 'Features' : '功能', link: en ? '/en/#features' : '/#features' },
+    { text: en ? 'Features' : ar ? 'الميزات' : '功能', link: en ? '/en/#features' : '/#features' },
     {
-      text: en ? 'Documentation' : '使用文档',
+      text: en ? 'Documentation' : ar ? 'الوثائق' : '使用文档',
       link: en ? '/en/docs/' : '/docs/',
       activeMatch: '^/(en/)?(docs|guide|config)/',
     },
-    { text: en ? 'Help' : '帮助', link: en ? '/en/guide/faq' : '/guide/faq' },
+    { text: en ? 'Help' : ar ? 'المساعدة' : '帮助', link: en ? '/en/guide/faq' : '/guide/faq' },
     {
-      text: en ? 'Install' : '安装',
+      text: en ? 'Install' : ar ? 'التثبيت' : '安装',
       link: en ? '/en/guide/getting-started#install' : '/guide/getting-started#安装',
     },
   ],
@@ -117,27 +117,29 @@ const theme = (en = false): DefaultTheme.Config => ({
     : { '/docs/': guide(), '/guide/': guide(), '/config/': guide() },
   outline: {
     level: [2, 3] as [number, number],
-    label: en ? 'On this page' : '本页目录',
+    label: en ? 'On this page' : ar ? 'في هذه الصفحة' : '本页目录',
   },
-  docFooter: { prev: en ? 'Previous' : '上一篇', next: en ? 'Next' : '下一篇' },
-  sidebarMenuLabel: en ? 'Menu' : '目录',
-  returnToTopLabel: en ? 'Back to top' : '回到顶部',
-  darkModeSwitchLabel: en ? 'Appearance' : '外观',
-  lightModeSwitchTitle: en ? 'Switch to light theme' : '切换浅色',
-  darkModeSwitchTitle: en ? 'Switch to dark theme' : '切换深色',
-  langMenuLabel: en ? 'Language' : '切换语言',
-  lastUpdated: { text: en ? 'Last updated' : '最后更新' },
+  docFooter: { prev: en ? 'Previous' : ar ? 'السابق' : '上一篇', next: en ? 'Next' : ar ? 'التالي' : '下一篇' },
+  sidebarMenuLabel: en ? 'Menu' : ar ? 'القائمة' : '目录',
+  returnToTopLabel: en ? 'Back to top' : ar ? 'العودة إلى الأعلى' : '回到顶部',
+  darkModeSwitchLabel: en ? 'Appearance' : ar ? 'المظهر' : '外观',
+  lightModeSwitchTitle: en ? 'Switch to light theme' : ar ? 'التبديل إلى السمة الفاتحة' : '切换浅色',
+  darkModeSwitchTitle: en ? 'Switch to dark theme' : ar ? 'التبديل إلى السمة الداكنة' : '切换深色',
+  langMenuLabel: en ? 'Language' : ar ? 'اللغة' : '切换语言',
+  lastUpdated: { text: en ? 'Last updated' : ar ? 'آخر تحديث' : '最后更新' },
   footer: {
     message: en
       ? `${brandTaglines['en-US']} · <a href="/en/guide/privacy">Privacy policy</a>`
-      : `${brandTaglines['zh-CN']} · <a href="/guide/privacy">隐私政策</a>`,
+      : ar
+        ? `${brandTaglines['ar-SA']} · <a href="/guide/privacy">سياسة الخصوصية</a>`
+        : `${brandTaglines['zh-CN']} · <a href="/guide/privacy">隐私政策</a>`,
     copyright: '© Nutqo · GPL-3.0',
   },
 })
 export default defineConfig({
   title: 'Nutqo',
-  description: `${brandTaglines['zh-CN']} 一款开源的浏览器双语翻译插件。`,
-  lang: 'zh-CN',
+  description: `${brandTaglines['ar-SA']} إضافة متصفح مفتوحة المصدر للترجمة ثنائية اللغة.`,
+  lang: 'ar-SA',
   appearance: false,
   base: '/Nutqo/',
   sitemap: { hostname: 'https://hamdanaltawaf-cpu.github.io/Nutqo' },
@@ -155,13 +157,13 @@ export default defineConfig({
       ['link', { rel: 'canonical', href: canonical }],
       [
         'link',
-        { rel: 'alternate', hreflang: route.startsWith('en/') ? 'en' : 'zh-CN', href: canonical },
+        { rel: 'alternate', hreflang: route.startsWith('en/') ? 'en' : 'ar', href: canonical },
       ],
       [
         'link',
         {
           rel: 'alternate',
-          hreflang: route.startsWith('en/') ? 'zh-CN' : 'en',
+          hreflang: route.startsWith('en/') ? 'ar' : 'en',
           href: `https://hamdanaltawaf-cpu.github.io/Nutqo/${opposite}`,
         },
       ],
@@ -189,10 +191,12 @@ export default defineConfig({
     // GuideLayout provides a stable page-level switch; translated headings have different hashes.
     root: {
       label: '',
-      lang: 'zh-CN',
+      lang: 'ar-SA',
+      dir: 'rtl',
       title: 'Nutqo',
+      description: `${brandTaglines['ar-SA']} إضافة متصفح مفتوحة المصدر للترجمة ثنائية اللغة.`,
       head: [['meta', { property: 'og:site_name', content: 'Nutqo' }]],
-      themeConfig: theme(),
+      themeConfig: theme(false, true),
     },
     en: {
       label: '',
@@ -213,14 +217,14 @@ export default defineConfig({
         locales: {
           root: {
             translations: {
-              button: { buttonText: '搜索', buttonAriaLabel: '搜索使用指南' },
+              button: { buttonText: 'بحث', buttonAriaLabel: 'بحث في دليل الاستخدام' },
               modal: {
-                noResultsText: '没有找到相关内容',
-                resetButtonTitle: '清空搜索',
+                noResultsText: 'لا توجد نتائج مطابقة',
+                resetButtonTitle: 'مسح البحث',
                 footer: {
-                  selectText: '选择',
-                  navigateText: '切换',
-                  closeText: '关闭',
+                  selectText: 'اختيار',
+                  navigateText: 'تنقّل',
+                  closeText: 'إغلاق',
                 },
               },
             },
