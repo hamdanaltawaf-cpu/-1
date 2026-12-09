@@ -5,16 +5,18 @@ import { withBase } from 'vitepress'
 const props = defineProps<{
   kind: 'sync' | 'backup' | 'privacy'
   en?: boolean
+  ar?: boolean
   running: boolean
 }>()
-const t = (zh: string, english: string) => (props.en ? english : zh)
+const t = (zh: string, english: string, arabic?: string) =>
+  props.ar && arabic ? arabic : props.en ? english : zh
 const privacy = computed(() => props.kind === 'privacy')
 const destination = computed(() =>
   privacy.value
-    ? t('所选翻译服务', 'Translation provider')
+    ? t('所选翻译服务', 'Translation provider', 'خدمة الترجمة المختارة')
     : props.kind === 'backup'
-    ? t('本地备份文件', 'Backup file')
-    : t('已连接的云存储', 'Connected cloud storage')
+    ? t('本地备份文件', 'Backup file', 'ملف نسخ احتياطي محلي')
+    : t('已连接的云存储', 'Connected cloud storage', 'تخزين سحابي متصل')
 )
 </script>
 <template>
@@ -22,13 +24,13 @@ const destination = computed(() =>
     <div class="tf-endpoint">
       <img :src="withBase('/brand-icon.webp')" width="44" height="44" alt="" />
       <b>
-        {{ privacy ? t('待译文字', 'Text to translate') : t('浏览器配置', 'Browser settings') }}
+        {{ privacy ? t('待译文字', 'Text to translate', 'نص للترجمة') : t('浏览器配置', 'Browser settings', 'إعدادات المتصفح') }}
       </b>
       <small>
         {{
           privacy
-            ? t('你主动使用的翻译功能', 'Your translation request')
-            : t('当前设备上的设置', 'Settings on this device')
+            ? t('你主动使用的翻译功能', 'Your translation request', 'طلب الترجمة الخاص بك')
+            : t('当前设备上的设置', 'Settings on this device', 'إعدادات هذا الجهاز')
         }}
       </small>
     </div>
@@ -36,13 +38,13 @@ const destination = computed(() =>
       class="tf-paths"
       :aria-label="
         privacy
-          ? t('文字发送与译文返回', 'Text sent and translation returned')
-          : t('配置保存与恢复', 'Save and restore settings')
+          ? t('文字发送与译文返回', 'Text sent and translation returned', 'إرسال النص وإرجاع الترجمة')
+          : t('配置保存与恢复', 'Save and restore settings', 'حفظ الإعدادات واستعادتها')
       "
     >
       <div class="tf-direction tf-outgoing">
         <span
-          >② {{ privacy ? t('发送待译文字', 'Send text') : t('保存配置', 'Save settings') }}</span
+          >② {{ privacy ? t('发送待译文字', 'Send text', 'إرسال النص') : t('保存配置', 'Save settings', 'حفظ الإعدادات') }}</span
         >
         <div class="tf-track" aria-hidden="true">
           <i></i>
@@ -57,8 +59,8 @@ const destination = computed(() =>
         <span>
           {{
             privacy
-              ? t('③ 返回译文', '③ Return translation')
-              : t('③ 恢复或合并配置', '③ Restore or merge')
+              ? t('③ 返回译文', '③ Return translation', '③ إرجاع الترجمة')
+              : t('③ 恢复或合并配置', '③ Restore or merge', '③ استعادة أو دمج')
           }}
         </span>
       </div>
@@ -73,9 +75,9 @@ const destination = computed(() =>
       <small>
         {{
           privacy
-            ? t('处理请求并生成译文', 'Processes your request')
+            ? t('处理请求并生成译文', 'Processes your request', 'معالجة طلبك وتوليد الترجمة')
             : kind === 'backup'
-            ? t('导出后请妥善保存', 'Keep the exported file safe')
+            ? t('导出后请妥善保存', 'Keep the exported file safe', 'احتفظ بالملف المُصدَّر بأمان')
             : 'Google Drive / WebDAV'
         }}
       </small>

@@ -12,6 +12,7 @@ import { useDemoPlayback } from './useDemoPlayback'
 const props = defineProps<{ kind: string; en?: boolean; compact?: boolean }>()
 const { lang } = useData()
 const english = computed(() => props.en ?? lang.value.startsWith('en'))
+const arabic = computed(() => lang.value.startsWith('ar'))
 const t = (zh: string, en: string) => (english.value ? en : zh)
 const root = ref<HTMLElement | null>(null)
 const { step, playing, running, reduced, select, replay } = useDemoPlayback(
@@ -237,10 +238,11 @@ const activeStage = computed(() => (step.value === 0 ? 0 : step.value < 3 ? 1 : 
     :key="kind"
     :kind="kind"
     :en="english"
+    :ar="arabic"
   />
   <HighlightGuide v-else-if="kind === 'highlight'" :en="english" />
   <BrandReader v-else-if="kind === 'webpage'" :en="english" />
-  <FeatureDemo v-else-if="kind === 'document'" kind="document" :en="english" />
+  <FeatureDemo v-else-if="kind === 'document'" kind="document" :en="english" :ar="arabic" />
   <SettingsGuide
     v-else-if="
       [
@@ -284,7 +286,7 @@ const activeStage = computed(() => (step.value === 0 ? 0 : step.value < 3 ? 1 : 
     />
     <div class="gv-stage">
       <template v-if="kind === 'sync'">
-        <TransferFlow kind="sync" :en="english" :running="running" />
+        <TransferFlow kind="sync" :en="english" :ar="arabic" :running="running" />
         <p class="gv-flow-note">
           {{
             changed
@@ -500,7 +502,7 @@ const activeStage = computed(() => (step.value === 0 ? 0 : step.value < 3 ? 1 : 
       </template>
       <template v-else-if="['backup', 'privacy'].includes(kind)">
         <TransferFlow
-          :kind="kind === 'backup' ? 'backup' : 'privacy'"
+          :kind="kind === 'backup' ? 'backup' : 'privacy'" :ar="arabic"
           :en="english"
           :running="running"
         />

@@ -5,16 +5,18 @@ import { withBase } from 'vitepress'
 import captures from './guide-ui.json'
 const props = defineProps<{
   en?: boolean
+  ar?: boolean
   mode?: 'main' | 'welcome' | 'language' | 'hover' | 'selection'
   target?: 'hover' | 'selection' | 'translate' | 'language'
   number?: number
 }>()
-const t = (zh: string, en: string) => props.en ? en : zh
+const t = (zh: string, en: string, arabic?: string) =>
+  props.ar && arabic ? arabic : props.en ? en : zh
 const capture = computed(() => {
   const name = props.mode === 'welcome' ? 'popup-language-initial'
     : props.mode === 'language' ? 'popup-language'
     : props.mode === 'hover' || props.mode === 'selection' ? `popup-${props.mode}` : 'popup'
-  return captures[props.en ? 'en-US' : 'zh-CN'][name as keyof typeof captures['zh-CN']]
+  return captures[props.en || props.ar ? 'en-US' : 'zh-CN'][name as keyof typeof captures['zh-CN']]
 })
 const point = computed(() => {
   const index = props.mode === 'language' ? 1
@@ -24,8 +26,8 @@ const point = computed(() => {
 })
 </script>
 <template>
-  <a class="em" :class="{ 'em-drawer': mode === 'hover' || mode === 'selection' }" :href="withBase(capture.src)" target="_blank" rel="noopener" :aria-label="t('查看扩展界面原图', 'Open the original extension screenshot')">
-    <img :src="withBase(capture.src)" :width="capture.width" :height="capture.height" :alt="t('Nutqo菜单的真实界面', 'Actual Nutqo menu')" loading="lazy" />
+  <a class="em" :class="{ 'em-drawer': mode === 'hover' || mode === 'selection' }" :href="withBase(capture.src)" target="_blank" rel="noopener" :aria-label="t('查看扩展界面原图', 'Open the original extension screenshot', 'فتح لقطة واجهة الإضافة الأصلية')">
+    <img :src="withBase(capture.src)" :width="capture.width" :height="capture.height" :alt="t('Nutqo菜单的真实界面', 'Actual Nutqo menu', 'واجهة قائمة Nutqo الفعلية')" loading="lazy" />
     <span v-if="point" class="em-focus" :style="{ left: point.x + '%', top: point.y + '%', width: point.width + '%', height: point.height + '%' }" aria-hidden="true"><b>{{ number ?? 1 }}</b></span>
   </a>
 </template>

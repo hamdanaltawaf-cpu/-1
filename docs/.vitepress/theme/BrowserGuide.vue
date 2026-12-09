@@ -10,66 +10,72 @@ import ExtensionMenuPreview from './ExtensionMenuPreview.vue'
 const props = defineProps<{
   kind: 'install' | 'pin' | 'first-translation' | 'hover' | 'selection' | 'chrome-local'
   en?: boolean
+  ar?: boolean
 }>()
-const t = (zh: string, english: string) => (props.en ? english : zh)
+const t = (zh: string, english: string, arabic?: string) =>
+  props.ar && arabic ? arabic : props.en ? english : zh
 const root = ref<HTMLElement | null>(null)
 const instructions = computed(
   () =>
     ({
       install: [
-        t('在 Chrome 应用商店打开Nutqo的详情页', 'Open Nutqo in the Chrome Web Store'),
-        t('点击“添加至 Chrome”', 'Click “Add to Chrome”'),
-        t('在浏览器提示中点击“添加扩展程序”', 'Confirm with “Add extension”'),
+        t('在 Chrome 应用商店打开Nutqo的详情页', 'Open Nutqo in the Chrome Web Store', 'افتح صفحة Nutqo في متجر Chrome'),
+        t('点击“添加至 Chrome”', 'Click “Add to Chrome”', 'اضغط «إضافة إلى Chrome»'),
+        t('在浏览器提示中点击“添加扩展程序”', 'Confirm with “Add extension”', 'أكّد بـ«إضافة الإضافة» في موجّه المتصفح'),
         t(
           '安装完成后可以在扩展程序菜单中找到Nutqo',
-          'Find Nutqo in the extensions menu after installation'
+          'Find Nutqo in the extensions menu after installation',
+          'بعد التثبيت ستجد Nutqo في قائمة الإضافات'
         ),
       ],
       pin: [
-        t('点击地址栏右侧的扩展程序图标', 'Click the extensions icon beside the address bar'),
-        t('找到Nutqo并点击右侧的固定图标', 'Find Nutqo and click its pin icon'),
-        t('Nutqo图标已显示在工具栏中', 'Nutqo now appears in the toolbar'),
-        t('点击工具栏中的Nutqo图标打开菜单', 'Click Nutqo in the toolbar to open its menu'),
+        t('点击地址栏右侧的扩展程序图标', 'Click the extensions icon beside the address bar', 'اضغط أيقونة الإضافات بجانب شريط العناوين'),
+        t('找到Nutqo并点击右侧的固定图标', 'Find Nutqo and click its pin icon', 'ابحث عن Nutqo واضغط أيقونة تثبيتها'),
+        t('Nutqo图标已显示在工具栏中', 'Nutqo now appears in the toolbar', 'أصبحت أيقونة Nutqo ظاهرة في شريط الأدوات'),
+        t('点击工具栏中的Nutqo图标打开菜单', 'Click Nutqo in the toolbar to open its menu', 'اضغط أيقونة Nutqo في شريط الأدوات لفتح قائمتها'),
       ],
       'first-translation': [
-        t('打开外语文章并点击Nutqo图标', 'Open an article and click Nutqo'),
-        t('首次打开时，直接选择界面语言', 'On first use, choose your interface language'),
-        t('选择界面语言并点击“确认”', 'Choose your language and click “Confirm”'),
-        t('确认目标语言和翻译服务', 'Check your target language and translation provider'),
-        t('点击“翻译”按钮', 'Click Translate'),
-        t('译文会显示在每段原文下方', 'Read the translation below each original paragraph'),
+        t('打开外语文章并点击Nutqo图标', 'Open an article and click Nutqo', 'افتح مقالًا بلغة أجنبية واضغط أيقونة Nutqo'),
+        t('首次打开时，直接选择界面语言', 'On first use, choose your interface language', 'عند أول استخدام، اختر لغة الواجهة'),
+        t('选择界面语言并点击“确认”', 'Choose your language and click “Confirm”', 'اختر لغة الواجهة واضغط «تأكيد»'),
+        t('确认目标语言和翻译服务', 'Check your target language and translation provider', 'تحقق من لغتك المستهدفة وخدمة الترجمة'),
+        t('点击“翻译”按钮', 'Click Translate', 'اضغط زر «ترجمة»'),
+        t('译文会显示在每段原文下方', 'Read the translation below each original paragraph', 'اقرأ الترجمة أسفل كل فقرة أصلية'),
         t(
           '需要回到原文时，打开菜单点击“还原”',
-          'Open the menu and choose Restore to return to the original'
+          'Open the menu and choose Restore to return to the original',
+          'للعودة إلى الأصل، افتح القائمة واختر «استعادة»'
         ),
-        t('网页已恢复为原文', 'The original webpage is restored'),
+        t('网页已恢复为原文', 'The original webpage is restored', 'عادت الصفحة إلى نصها الأصلي'),
       ],
       hover: [
-        t('点击扩展菜单中的“鼠标悬停翻译”卡片', 'Open the Hover translation card'),
-        t('确认“默认悬浮快捷键”已开启', 'Check that the default hover shortcut is enabled'),
-        t('将鼠标停在段落上并按下 Control', 'Move the pointer over a paragraph and press Control'),
-        t('只有鼠标所指的段落会显示译文', 'Only the paragraph under the pointer is translated'),
-        t('再次按下 Control 即可恢复这一段的原文', 'Press Control again to restore that paragraph'),
+        t('点击扩展菜单中的“鼠标悬停翻译”卡片', 'Open the Hover translation card', 'افتح بطاقة «ترجمة التمرير» في قائمة الإضافة'),
+        t('确认“默认悬浮快捷键”已开启', 'Check that the default hover shortcut is enabled', 'تحقق من تفعيل اختصار التمرير الافتراضي'),
+        t('将鼠标停在段落上并按下 Control', 'Move the pointer over a paragraph and press Control', 'مرّر المؤشر فوق فقرة واضغط Control'),
+        t('只有鼠标所指的段落会显示译文', 'Only the paragraph under the pointer is translated', 'تُترجم فقط الفقرة الواقعة تحت المؤشر'),
+        t('再次按下 Control 即可恢复这一段的原文', 'Press Control again to restore that paragraph', 'اضغط Control مجددًا لاستعادة تلك الفقرة'),
       ],
       selection: [
-        t('点击扩展菜单中的“划词翻译”卡片', 'Open the Selection translation card'),
-        t('在划词翻译设置中开启开关', 'Enable selection translation in its settings'),
-        t('拖动鼠标选中需要翻译的文字', 'Drag to select the text you want to translate'),
-        t('点击选中文字旁的Nutqo图标', 'Click Nutqo beside the selected text'),
-        t('在弹窗中查看译文或朗读结果', 'Read the translation or use the read-aloud controls'),
+        t('点击扩展菜单中的“划词翻译”卡片', 'Open the Selection translation card', 'افتح بطاقة «الترجمة بتحديد النص» في قائمة الإضافة'),
+        t('在划词翻译设置中开启开关', 'Enable selection translation in its settings', 'فعّل الترجمة بتحديد النص من إعداداتها'),
+        t('拖动鼠标选中需要翻译的文字', 'Drag to select the text you want to translate', 'اسحب لتحديد النص الذي تريد ترجمته'),
+        t('点击选中文字旁的Nutqo图标', 'Click Nutqo beside the selected text', 'اضغط أيقونة Nutqo بجانب النص المحدد'),
+        t('在弹窗中查看译文或朗读结果', 'Read the translation or use the read-aloud controls', 'اقرأ الترجمة أو استخدم أدوات القراءة بصوت'),
       ],
       'chrome-local': [
         t(
           '在通用设置中将默认网页翻译服务设为“Chrome内置AI翻译”',
-          'Choose Chrome built-in AI as the default webpage provider'
+          'Choose Chrome built-in AI as the default webpage provider',
+          'اختر ذكاء Chrome المدمج كخدمة افتراضية لترجمة الصفحات من الإعدادات العامة'
         ),
         t(
           '点击“配置服务”并在连接设置中点击“检查连接”',
-          'Open Configure provider, then click Check connection'
+          'Open Configure provider, then click Check connection',
+          'افتح «تهيئة الخدمة» ثم اضغط «فحص الاتصال» في إعدادات الاتصال'
         ),
-        t('首次使用需要联网下载相应的语言模型', 'Download the language model before first use'),
-        t('等待当前语言组合准备完成', 'Wait until the selected language pair is ready'),
-        t('回到网页后使用 Chrome 内置翻译', 'Return to the webpage and translate with Chrome'),
+        t('首次使用需要联网下载相应的语言模型', 'Download the language model before first use', 'نزّل نموذج اللغة عبر الإنترنت قبل أول استخدام'),
+        t('等待当前语言组合准备完成', 'Wait until the selected language pair is ready', 'انتظر حتى يصبح زوج اللغات المختار جاهزًا'),
+        t('回到网页后使用 Chrome 内置翻译', 'Return to the webpage and translate with Chrome', 'عُد إلى الصفحة وترجم بذكاء Chrome المدمج'),
       ],
     }[props.kind])
 )
@@ -82,12 +88,12 @@ const { step, playing, running, reduced, select, replay } = useDemoPlayback(
 const title = computed(
   () =>
     ({
-      install: t('安装浏览器扩展', 'Install the extension'),
-      pin: t('将扩展图标固定到工具栏', 'Pin Nutqo to the toolbar'),
-      'first-translation': t('翻译网页并恢复原文', 'Translate a webpage and restore the original'),
-      hover: t('悬浮段落翻译', 'Hover translation'),
-      selection: t('划词翻译', 'Selection translation'),
-      'chrome-local': t('准备并使用 Chrome 本地翻译', 'Prepare and use Chrome translation'),
+      install: t('安装浏览器扩展', 'Install the extension', 'تثبيت الإضافة'),
+      pin: t('将扩展图标固定到工具栏', 'Pin Nutqo to the toolbar', 'تثبيت أيقونة Nutqo في شريط الأدوات'),
+      'first-translation': t('翻译网页并恢复原文', 'Translate a webpage and restore the original', 'ترجمة صفحة ويب واستعادة أصلها'),
+      hover: t('悬浮段落翻译', 'Hover translation', 'ترجمة التمرير فوق الفقرات'),
+      selection: t('划词翻译', 'Selection translation', 'الترجمة بتحديد النص'),
+      'chrome-local': t('准备并使用 Chrome 本地翻译', 'Prepare and use Chrome translation', 'إعداد ترجمة Chrome المحلية واستخدامها'),
     }[props.kind])
 )
 const isLocalSettings = computed(() => props.kind === 'chrome-local' && step.value < 4)
@@ -95,34 +101,34 @@ const workflow = computed(
   () =>
     ({
       install: [
-        t('打开应用商店', 'Open the store'),
-        t('添加扩展', 'Add extension'),
-        t('安装完成', 'Installed'),
+        t('打开应用商店', 'Open the store', 'افتح المتجر'),
+        t('添加扩展', 'Add extension', 'أضف الإضافة'),
+        t('安装完成', 'Installed', 'تم التثبيت'),
       ],
       pin: [
-        t('打开扩展菜单', 'Open extensions'),
-        t('固定图标', 'Pin the icon'),
-        t('打开Nutqo', 'Open Nutqo'),
+        t('打开扩展菜单', 'Open extensions', 'افتح الإضافات'),
+        t('固定图标', 'Pin the icon', 'ثبّت الأيقونة'),
+        t('打开Nutqo', 'Open Nutqo', 'افتح Nutqo'),
       ],
       'first-translation': [
-        t('打开扩展菜单', 'Open Nutqo'),
-        t('翻译网页', 'Translate'),
-        t('恢复原文', 'Restore'),
+        t('打开扩展菜单', 'Open Nutqo', 'افتح Nutqo'),
+        t('翻译网页', 'Translate', 'ترجم الصفحة'),
+        t('恢复原文', 'Restore', 'استعد الأصل'),
       ],
       hover: [
-        t('开启悬停翻译', 'Enable hover'),
-        t('悬停并翻译', 'Hover & translate'),
-        t('恢复原文', 'Restore'),
+        t('开启悬停翻译', 'Enable hover', 'فعّل ترجمة التمرير'),
+        t('悬停并翻译', 'Hover & translate', 'مرّر وترجم'),
+        t('恢复原文', 'Restore', 'استعد الأصل'),
       ],
       selection: [
-        t('开启划词翻译', 'Enable selection'),
-        t('选中文字', 'Select text'),
-        t('查看译文', 'Read translation'),
+        t('开启划词翻译', 'Enable selection', 'فعّل الترجمة بالتحديد'),
+        t('选中文字', 'Select text', 'حدّد النص'),
+        t('查看译文', 'Read translation', 'اقرأ الترجمة'),
       ],
       'chrome-local': [
-        t('选择本地翻译', 'Choose Chrome'),
-        t('准备语言模型', 'Prepare models'),
-        t('翻译网页', 'Translate'),
+        t('选择本地翻译', 'Choose Chrome', 'اختر ترجمة Chrome'),
+        t('准备语言模型', 'Prepare models', 'جهّز النماذج'),
+        t('翻译网页', 'Translate', 'ترجم الصفحة'),
       ],
     }[props.kind])
 )
@@ -154,10 +160,10 @@ const translated = computed(
     (props.kind === 'chrome-local' && step.value === 4)
 )
 const original = computed(() =>
-  t('Reading opens a window to the world.', '阅读为我们打开一扇了解世界的窗。')
+  t('Reading opens a window to the world.', '阅读为我们打开一扇了解世界的窗。', 'Reading opens a window to the world.')
 )
 const translation = computed(() =>
-  t('阅读为我们打开一扇了解世界的窗。', 'Reading opens a window to the world.')
+  t('阅读为我们打开一扇了解世界的窗。', 'Reading opens a window to the world.', 'القراءة تفتح نافذة على العالم.')
 )
 </script>
 
@@ -173,15 +179,16 @@ const translation = computed(() =>
   >
     <div class="bg-heading">
       <strong>{{ title }}</strong>
-      <small>{{ t('以 Chrome 为例', 'Chrome example') }}</small>
+      <small>{{ t('以 Chrome 为例', 'Chrome example', 'مثال على Chrome') }}</small>
     </div>
     <DemoSteps
       :labels="workflow"
       :active="activeStage"
-      :label="t('操作流程', 'Workflow')"
+      :label="t('操作流程', 'Workflow', 'سير العمل')"
       :playing="playing"
       :reduced="reduced"
       :en="en"
+      :ar="ar"
       @select="select($event, stageStarts)"
     />
     <div class="bg-instruction" :aria-live="playing ? 'off' : 'polite'">
@@ -200,8 +207,8 @@ const translation = computed(() =>
             kind === 'install'
               ? 'Chrome Web Store'
               : isLocalSettings
-              ? t('Nutqo设置', 'Nutqo settings')
-              : t('阅读的乐趣', 'The joy of reading')
+              ? t('Nutqo设置', 'Nutqo settings', 'إعدادات Nutqo')
+              : t('阅读的乐趣', 'The joy of reading', 'متعة القراءة')
           }}
           <i>×</i>
         </span>
@@ -215,7 +222,7 @@ const translation = computed(() =>
             kind === 'install'
               ? 'chromewebstore.google.com'
               : isLocalSettings
-              ? t('Nutqo · 设置', 'Nutqo · Settings')
+              ? t('Nutqo · 设置', 'Nutqo · Settings', 'Nutqo · الإعدادات')
               : 'example.com/article'
           }}
         </span>
@@ -228,7 +235,7 @@ const translation = computed(() =>
           <StepCallout
             v-if="kind === 'pin' && step === 0"
             :number="1"
-            :text="t('点击扩展程序', 'Open extensions')"
+            :text="t('点击扩展程序', 'Open extensions', 'اضغط الإضافات')"
           />
         </span>
         <span
@@ -246,14 +253,14 @@ const translation = computed(() =>
             :number="step + 1"
             :text="
               step === 2
-                ? t('图标已固定', 'Icon pinned')
-                : t('点击图标打开菜单', 'Click to open the menu')
+                ? t('图标已固定', 'Icon pinned', 'تم تثبيت الأيقونة')
+                : t('点击图标打开菜单', 'Click to open the menu', 'اضغط الأيقونة لفتح القائمة')
             "
           />
           <StepCallout
             v-if="kind === 'first-translation' && step === 0"
             :number="1"
-            :text="t('点击Nutqo图标', 'Click Nutqo')"
+            :text="t('点击Nutqo图标', 'Click Nutqo', 'اضغط أيقونة Nutqo')"
           />
         </span>
         <span aria-hidden="true">⋮</span>
@@ -268,123 +275,125 @@ const translation = computed(() =>
               <div>
                 <h3>{{ t('Nutqo', 'Nutqo') }}</h3>
                 <p>
-                  {{ t('网页双语翻译扩展', 'Bilingual translation for your browser') }}
+                  {{ t('网页双语翻译扩展', 'Bilingual translation for your browser', 'ترجمة ثنائية اللغة لمتصفحك') }}
                 </p>
               </div>
             </div>
             <span class="bg-store-button" :class="{ 'bg-target': step === 1 }">
               {{
                 step === 3
-                  ? t('已添加至 Chrome', 'Added to Chrome')
-                  : t('添加至 Chrome', 'Add to Chrome')
+                  ? t('已添加至 Chrome', 'Added to Chrome', 'أُضيفت إلى Chrome')
+                  : t('添加至 Chrome', 'Add to Chrome', 'إضافة إلى Chrome')
               }}
               <StepCallout
                 v-if="step === 1"
                 :number="2"
-                :text="t('点击添加至 Chrome', 'Click Add to Chrome')"
+                :text="t('点击添加至 Chrome', 'Click Add to Chrome', 'اضغط إضافة إلى Chrome')"
                 align="start"
               />
             </span>
             <div class="bg-store-description">
-              <b>{{ t('轻松阅读外语网页', 'Read across languages') }}</b>
+              <b>{{ t('轻松阅读外语网页', 'Read across languages', 'اقرأ بلغات متعددة بسهولة') }}</b>
               <p>
                 {{
                   t(
                     '支持网页、划词、文档和图片翻译。',
-                    'Translate webpages, selections, documents and images.'
+                    'Translate webpages, selections, documents and images.',
+                    'ترجم الصفحات والنصوص المحددة والمستندات والصور.'
                   )
                 }}
               </p>
               <div class="bg-store-preview">
                 <span>Reading opens a window to the world.</span>
-                <span>阅读为我们打开一扇了解世界的窗。</span>
+                <span>{{ ar ? 'القراءة تفتح نافذة على العالم.' : '阅读为我们打开一扇了解世界的窗。' }}</span>
               </div>
             </div>
           </div>
           <div v-if="step === 2" class="bg-dialog">
-            <strong>{{ t('要添加“Nutqo”吗？', 'Add “Nutqo”?') }}</strong>
+            <strong>{{ t('要添加“Nutqo”吗？', 'Add “Nutqo”?', 'إضافة «Nutqo»؟') }}</strong>
             <p>
-              {{ t('请核对浏览器列出的扩展权限。', 'Review the permissions shown by Chrome.') }}
+              {{ t('请核对浏览器列出的扩展权限。', 'Review the permissions shown by Chrome.', 'راجع الأذونات التي يعرضها Chrome.') }}
             </p>
             <div>
-              <span>{{ t('取消', 'Cancel') }}</span>
+              <span>{{ t('取消', 'Cancel', 'إلغاء') }}</span>
               <span class="bg-target bg-action">
-                {{ t('添加扩展程序', 'Add extension') }}
-                <StepCallout :number="3" :text="t('确认安装扩展', 'Confirm installation')" />
+                {{ t('添加扩展程序', 'Add extension', 'إضافة الإضافة') }}
+                <StepCallout :number="3" :text="t('确认安装扩展', 'Confirm installation', 'أكّد التثبيت')" />
               </span>
             </div>
           </div>
           <div v-if="step === 3" class="bg-install-success">
-            ✓ {{ t('Nutqo已安装', 'Nutqo is installed') }}
+            ✓ {{ t('Nutqo已安装', 'Nutqo is installed', 'تم تثبيت Nutqo') }}
           </div>
         </template>
         <template v-else-if="isLocalSettings">
           <div class="bg-settings">
             <aside aria-hidden="true">
               <img :src="withBase('/brand-icon.webp')" width="28" height="28" alt="" />
-              <b>{{ t('设置', 'Settings') }}</b>
-              <span :class="{ active: step === 0 }">{{ t('通用设置', 'General') }}</span>
-              <span :class="{ active: step > 0 }">{{ t('翻译服务', 'Providers') }}</span>
-              <span>{{ t('界面风格', 'Appearance') }}</span>
+              <b>{{ t('设置', 'Settings', 'الإعدادات') }}</b>
+              <span :class="{ active: step === 0 }">{{ t('通用设置', 'General', 'عام') }}</span>
+              <span :class="{ active: step > 0 }">{{ t('翻译服务', 'Providers', 'خدمات الترجمة') }}</span>
+              <span>{{ t('界面风格', 'Appearance', 'المظهر') }}</span>
             </aside>
             <div class="bg-settings-content">
               <h3>
                 {{
                   step === 0
-                    ? t('基础配置', 'Basic settings')
-                    : t('Chrome内置AI翻译', 'Chrome built-in AI translation')
+                    ? t('基础配置', 'Basic settings', 'الإعدادات الأساسية')
+                    : t('Chrome内置AI翻译', 'Chrome built-in AI translation', 'ترجمة ذكاء Chrome المدمج')
                 }}
               </h3>
               <template v-if="step === 0">
                 <p>
-                  {{ t('为网页翻译选择服务', 'Choose a provider for webpage translation') }}
+                  {{ t('为网页翻译选择服务', 'Choose a provider for webpage translation', 'اختر خدمة لترجمة صفحات الويب') }}
                 </p>
                 <div class="bg-setting-row">
-                  <span>{{ t('默认网页翻译服务', 'Default webpage provider') }}</span>
-                  <b>{{ t('Chrome内置AI翻译', 'Chrome built-in AI translation') }}⌄</b>
+                  <span>{{ t('默认网页翻译服务', 'Default webpage provider', 'خدمة ترجمة الصفحات الافتراضية') }}</span>
+                  <b>{{ t('Chrome内置AI翻译', 'Chrome built-in AI translation', 'ترجمة ذكاء Chrome المدمج') }}⌄</b>
                 </div>
                 <div class="bg-provider-list">
-                  <span>{{ t('免费翻译服务', 'Free translation') }}</span>
+                  <span>{{ t('免费翻译服务', 'Free translation', 'الترجمة المجانية') }}</span>
                   <span class="bg-target bg-provider-selected">
-                    ✓ {{ t('Chrome内置AI翻译', 'Chrome built-in AI translation') }}
+                    ✓ {{ t('Chrome内置AI翻译', 'Chrome built-in AI translation', 'ترجمة ذكاء Chrome المدمج') }}
                     <StepCallout
                       :number="1"
-                      :text="t('选择 Chrome 内置翻译', 'Choose Chrome translation')"
+                      :text="t('选择 Chrome 内置翻译', 'Choose Chrome translation', 'اختر ترجمة Chrome')"
                     />
                   </span>
                 </div>
               </template>
               <template v-else>
                 <small class="bg-local-badge">
-                  {{ t('在本机翻译 · 无需密钥', 'On-device translation · no API key') }}
+                  {{ t('在本机翻译 · 无需密钥', 'On-device translation · no API key', 'ترجمة على الجهاز · بلا مفتاح API') }}
                 </small>
                 <div class="bg-setting-row">
-                  <span>{{ t('本次检查', 'Language pair') }}</span>
-                  <b>{{ t('英语 → 简体中文', 'Chinese → English') }}</b>
+                  <span>{{ t('本次检查', 'Language pair', 'زوج اللغات') }}</span>
+                  <b>{{ t('英语 → 简体中文', 'Chinese → English', 'الإنجليزية ← العربية') }}</b>
                 </div>
                 <span class="bg-action bg-prepare" :class="{ 'bg-target': step === 1 }">
-                  {{ step === 2 ? t('准备中…', 'Preparing…') : t('检查连接', 'Check connection') }}
+                  {{ step === 2 ? t('准备中…', 'Preparing…', 'جارٍ الإعداد…') : t('检查连接', 'Check connection', 'فحص الاتصال') }}
                   <StepCallout
                     v-if="step === 1"
                     :number="2"
-                    :text="t('点击检查连接', 'Check the connection')"
+                    :text="t('点击检查连接', 'Check the connection', 'اضغط فحص الاتصال')"
                     align="start"
                   />
                 </span>
                 <div v-if="step === 2" class="bg-download">
                   <span>
-                    {{ t('正在准备当前语言组合…', 'Preparing the language pair…') }}
+                    {{ t('正在准备当前语言组合…', 'Preparing the language pair…', 'جارٍ إعداد زوج اللغات…') }}
                   </span>
                   <i><b></b></i>
                 </div>
                 <p v-if="step === 3" class="bg-ready">
-                  ✓ {{ t('本次语言对已就绪', 'The language pair is ready') }}
+                  ✓ {{ t('本次语言对已就绪', 'The language pair is ready', 'زوج اللغات جاهز') }}
                 </p>
                 <p>
                   {{
                     t(
                       '首次准备需要联网。完成后回到网页翻译。',
-                      'Connect to download the model, then return to your webpage.'
+                      'Connect to download the model, then return to your webpage.',
+                      'اتصل بالإنترنت لتنزيل النموذج، ثم عُد إلى صفحتك.'
                     )
                   }}
                 </p>
@@ -395,7 +404,7 @@ const translation = computed(() =>
         <template v-else>
           <article class="bg-article">
             <small>EXAMPLE JOURNAL</small>
-            <h3>{{ t('The joy of reading', '阅读的乐趣') }}</h3>
+            <h3>{{ t('The joy of reading', '阅读的乐趣', 'متعة القراءة') }}</h3>
             <div class="bg-paragraph" :class="{ 'bg-hovered': kind === 'hover' && step > 1 }">
               <p>
                 <mark :class="{ 'bg-selected': kind === 'selection' && step > 1 }">
@@ -403,7 +412,7 @@ const translation = computed(() =>
                   <StepCallout
                     v-if="kind === 'selection' && step === 2"
                     :number="3"
-                    :text="t('拖动选中文字', 'Drag to select text')"
+                    :text="t('拖动选中文字', 'Drag to select text', 'اسحب لتحديد النص')"
                   />
                 </mark>
               </p>
@@ -413,10 +422,10 @@ const translation = computed(() =>
                   :number="step + 1"
                   :text="
                     step === 2
-                      ? t('悬停后按 Control', 'Hover and press Control')
+                      ? t('悬停后按 Control', 'Hover and press Control', 'مرّر واضغط Control')
                       : step === 3
-                      ? t('查看这一段的译文', 'Read this translation')
-                      : t('再按 Control 恢复', 'Press Control to restore')
+                      ? t('查看这一段的译文', 'Read this translation', 'اقرأ ترجمة هذه الفقرة')
+                      : t('再按 Control 恢复', 'Press Control to restore', 'اضغط Control للاستعادة')
                   "
                 />
               </span>
@@ -424,34 +433,34 @@ const translation = computed(() =>
                 <img :src="withBase('/brand-icon.webp')" width="24" height="24" :alt="t('Nutqo', 'Nutqo')" />
                 <StepCallout
                   :number="4"
-                  :text="t('点击图标查看译文', 'Click to see the translation')"
+                  :text="t('点击图标查看译文', 'Click to see the translation', 'اضغط الأيقونة لعرض الترجمة')"
                 />
               </span>
             </div>
             <div class="bg-paragraph">
               <p>
-                {{ t('A good book can take you somewhere new.', '一本好书能带你发现新的天地。') }}
+                {{ t('A good book can take you somewhere new.', '一本好书能带你发现新的天地。', 'A good book can take you somewhere new.') }}
               </p>
               <p v-if="translated && kind !== 'hover'" class="bg-translation">
-                {{ t('一本好书能带你发现新的天地。', 'A good book can take you somewhere new.') }}
+                {{ t('一本好书能带你发现新的天地。', 'A good book can take you somewhere new.', 'الكتاب الجيد قد يأخذك إلى مكان جديد.') }}
               </p>
             </div>
             <span v-if="kind === 'hover' && step > 1" class="bg-keypress">
               <kbd>Control</kbd>
               {{
                 step === 2
-                  ? t('按下快捷键', 'Press the key')
+                  ? t('按下快捷键', 'Press the key', 'اضغط المفتاح')
                   : step === 3
-                  ? t('显示译文', 'Translation shown')
-                  : t('再次按下以恢复原文', 'Press again to restore')
+                  ? t('显示译文', 'Translation shown', 'ظهرت الترجمة')
+                  : t('再次按下以恢复原文', 'Press again to restore', 'اضغط مجددًا للاستعادة')
               }}
             </span>
             <span v-if="kind === 'chrome-local'" class="bg-local-badge">
-              {{ t('由 Chrome 本地模型翻译', 'Translated by Chrome on your device') }}
+              {{ t('由 Chrome 本地模型翻译', 'Translated by Chrome on your device', 'مترجمة بنموذج Chrome على جهازك') }}
             </span>
           </article>
           <div v-if="kind === 'pin' && step === 1" class="bg-extension-menu">
-            <strong>{{ t('扩展程序', 'Extensions') }}</strong>
+            <strong>{{ t('扩展程序', 'Extensions', 'الإضافات') }}</strong>
             <div>
               <img :src="withBase('/brand-icon.webp')" width="26" height="26" alt="" />
               <b>{{ t('Nutqo', 'Nutqo') }}</b>
@@ -459,19 +468,21 @@ const translation = computed(() =>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="m8 3 8 0-1 7 3 4v2H6v-2l3-4ZM12 16v6" />
                 </svg>
-                <StepCallout :number="2" :text="t('点击固定图标', 'Click the pin icon')" />
+                <StepCallout :number="2" :text="t('点击固定图标', 'Click the pin icon', 'اضغط أيقونة التثبيت')" />
               </span>
             </div>
           </div>
           <ExtensionMenuPreview
             v-if="kind === 'first-translation' && [1, 2].includes(step)"
             :en="en"
+            :ar="ar"
             :mode="step === 1 ? 'welcome' : 'language'"
             :number="step + 1"
           />
           <ExtensionMenuPreview
             v-if="menuVisible"
             :en="en"
+            :ar="ar"
             :mode="
               ['hover', 'selection'].includes(kind) && step === 1
                 ? kind === 'hover'
@@ -495,15 +506,15 @@ const translation = computed(() =>
             :number="step + 1"
           />
           <div v-if="kind === 'selection' && step === 4" class="bg-selection-result">
-            <small>{{ t('译文', 'Translation') }}</small>
+            <small>{{ t('译文', 'Translation', 'الترجمة') }}</small>
             <p>{{ translation }}</p>
-            <span>{{ t('朗读原文 · 朗读译文', 'Read original · Read translation') }}</span>
+            <span>{{ t('朗读原文 · 朗读译文', 'Read original · Read translation', 'قراءة الأصلي · قراءة الترجمة') }}</span>
           </div>
         </template>
       </div>
     </div>
     <div class="bg-controls">
-      <small>{{ t('自动演示 · 示例界面', 'Auto demo · example interface') }}</small>
+      <small>{{ t('自动演示 · 示例界面', 'Auto demo · example interface', 'عرض تلقائي · واجهة تجريبية') }}</small>
       <div>
         <button
           v-if="!reduced"
@@ -511,14 +522,14 @@ const translation = computed(() =>
           @click="playing = !playing"
           :aria-label="
             playing
-              ? t('暂停自动演示', 'Pause automatic demo')
-              : t('播放自动演示', 'Play automatic demo')
+              ? t('暂停自动演示', 'Pause automatic demo', 'إيقاف العرض التلقائي')
+              : t('播放自动演示', 'Play automatic demo', 'تشغيل العرض التلقائي')
           "
         >
-          {{ playing ? t('Ⅱ 暂停', 'Ⅱ Pause') : t('▷ 播放', '▷ Play') }}
+          {{ playing ? t('Ⅱ 暂停', 'Ⅱ Pause', 'Ⅱ إيقاف') : t('▷ 播放', '▷ Play', '▷ تشغيل') }}
         </button>
         <button type="button" @click="replay">
-          {{ t('↻ 重播', '↻ Replay') }}
+          {{ t('↻ 重播', '↻ Replay', '↻ إعادة') }}
         </button>
       </div>
     </div>
