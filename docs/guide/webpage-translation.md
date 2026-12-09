@@ -29,7 +29,7 @@
 <details class="guide-details">
 <summary>查看真实网页翻译界面</summary>
 
-<figure class="doc-figure"><a href="/screenshots/translation.webp" target="_blank" rel="noopener"><img class="doc-screenshot" src="/screenshots/translation.webp" width="2560" height="1600" alt="文章中的英文原文与中文译文逐段对照" loading="lazy" /></a><figcaption>原文与译文逐段显示。点击图片可查看高清原图。</figcaption></figure>
+<figure class="doc-figure"><a href="/screenshots/translation.webp" target="_blank" rel="noopener"><img class="doc-screenshot" src="/screenshots/translation.webp" width="1214" height="660" alt="صفحة مقال بالإنجليزية مع ترجمتها العربية أسفل كل فقرة في Nutqo" loading="lazy" /></a><figcaption>تظهر النصوص الأصلية وترجماتها فقرةً فقرة. اضغط الصورة لعرضها بالحجم الكامل.</figcaption></figure>
 
 </details>
 
