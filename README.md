@@ -16,6 +16,8 @@ Nutqo displays translations alongside the original webpage and provides selectio
 
 Nutqo is free to use and open source under GPL-3.0. Settings and learning records stay in your browser.
 
+![Nutqo translating an English article into Arabic, paragraph by paragraph](./docs/public/screenshots/translation.webp)
+
 ## Features
 
 | Feature | Description |
