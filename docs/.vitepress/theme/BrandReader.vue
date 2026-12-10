@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { useDemoPlayback } from './useDemoPlayback'
 import DemoSteps from './DemoSteps.vue'
-const props = withDefaults(defineProps<{ en?: boolean; autoplay?: boolean }>(), { autoplay: true })
+const props = withDefaults(defineProps<{ en?: boolean; ar?: boolean; autoplay?: boolean }>(), { autoplay: true })
 const root = ref<HTMLElement | null>(null)
 const { step, playing, running, reduced, select, replay } = useDemoPlayback(
   root,
@@ -11,7 +11,30 @@ const { step, playing, running, reduced, select, replay } = useDemoPlayback(
   props.autoplay,
   [350, 350, 550, 3800]
 )
-const t = (zh: string, english: string) => (props.en ? english : zh)
+const AR: Record<string, string> = {
+  '网页双语翻译 · 示例文章': 'ترجمة صفحات ثنائية اللغة · مقال تجريبي',
+  '英语 → 简体中文': 'English ← العربية',
+  '原文': 'الأصلي',
+  '双语对照': 'النتيجة الثنائية',
+  '正在添加译文…': 'جارٍ إضافة الترجمة…',
+  '打开网页': 'افتح صفحة',
+  '翻译网页': 'ترجم',
+  '双语阅读': 'اقرأ باللغتين',
+  '网页翻译流程': 'سير ترجمة الصفحات',
+  '阅读示例 · 原文始终保留': 'مثال قراءة · يبقى الأصلي دائمًا',
+  'The joy of reading.': 'متعة القراءة.',
+  'Reading opens a window to the world.': 'تفتح القراءة نافذة على العالم.',
+  '阅读为我们打开一扇了解世界的窗。': 'تفتح القراءة نافذة على العالم.',
+  'A good book can take you somewhere new.': 'يمكن لكتاب جيد أن يأخذك إلى مكان جديد.',
+  '一本好书能带你发现新的天地。': 'يمكن لكتاب جيد أن يأخذك إلى مكان جديد.',
+  '自动演示 · 译文出现在原文下方': 'عرض تلقائي · تظهر الترجمة تحت الأصلي',
+  '暂停自动演示': 'إيقاف العرض التلقائي',
+  '播放自动演示': 'تشغيل العرض التلقائي',
+  'Ⅱ 暂停': 'Ⅱ إيقاف مؤقت',
+  '▷ 播放': '▷ تشغيل',
+  '↻ 重播': '↻ إعادة'
+}
+const t = (zh: string, english: string) => (props.ar ? (AR[zh] ?? english) : props.en ? english : zh)
 const translated = computed(() => step.value >= 2)
 </script>
 <template>
@@ -50,7 +73,7 @@ const translated = computed(() => step.value >= 2)
       :label="t('网页翻译流程', 'Webpage translation workflow')"
       :playing="playing"
       :reduced="reduced"
-      :en="en"
+      :en="en" :ar="ar"
       @select="select($event, [0, 1, 3])"
     />
     <article class="bv-paper" :class="{ translated, scanning: step === 1 }">

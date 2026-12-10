@@ -25,6 +25,14 @@ const report = {
     caption: '02  Renewable energy growth',
     footer: 'ENERGY REPORT · 2026',
   },
+  arabic: {
+    language: 'ar',
+    title: 'مستقبل الطاقة النظيفة',
+    section: '01  نظرة عامة',
+    paragraph: 'تغيّر الطاقة النظيفة كيفية تزويد عالمنا بالطاقة. تجلب الشمس والرياح إمكانات جديدة.',
+    caption: '02  نمو الطاقة المتجددة',
+    footer: 'تقرير الطاقة · 2026',
+  },
   chinese: {
     language: 'zh-CN',
     title: '清洁能源的未来',
@@ -35,7 +43,7 @@ const report = {
   },
 }
 const pages = computed(() =>
-  props.en ? [report.chinese, report.english] : [report.english, report.chinese]
+  props.ar ? [report.english, report.arabic] : props.en ? [report.chinese, report.english] : [report.english, report.chinese]
 )
 </script>
 
@@ -79,7 +87,7 @@ const pages = computed(() =>
           <section v-for="(page, index) in pages" :key="index" class="dd-page-column">
             <div class="dd-page-label">
               <span>{{ index === 0 ? t('原文', 'Original', 'الأصلي') : t('译文', 'Translation', 'الترجمة') }}</span>
-              <small>{{ page.language === 'en' ? 'EN' : '中文' }}</small>
+              <small>{{ page.language === 'en' ? 'EN' : page.language === 'ar' ? 'عربي' : '中文' }}</small>
             </div>
             <article class="dd-paper" :lang="page.language">
               <div
@@ -111,7 +119,8 @@ const pages = computed(() =>
                   :aria-label="
                     t(
                       '示例图表：2023 至 2025 年可再生能源增长',
-                      'Sample chart: renewable energy growth from 2023 to 2025'
+                      'Sample chart: renewable energy growth from 2023 to 2025',
+                      'مخطط تجريبي: نمو الطاقة المتجددة من 2023 إلى 2025'
                     )
                   "
                 >
@@ -123,7 +132,7 @@ const pages = computed(() =>
                 </svg>
               </div>
               <footer>
-                <span>{{ page.language === 'en' ? 'CLEAN ENERGY' : '清洁能源' }}</span>
+                <span>{{ page.language === 'en' ? 'CLEAN ENERGY' : page.language === 'ar' ? 'الطاقة النظيفة' : '清洁能源' }}</span>
                 <span>01</span>
               </footer>
             </article>

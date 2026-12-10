@@ -1,27 +1,27 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
-defineProps<{ en?: boolean; languageLink: string }>()
+defineProps<{ en?: boolean; ar?: boolean; languageLink: string }>()
 </script>
 <template>
-  <a class="bv-home-skip" href="#VPContent">{{ en ? 'Skip to content' : '跳到正文' }}</a>
+  <a class="bv-home-skip" href="#VPContent">{{ en ? 'Skip to content' : ar ? 'تخطَّ إلى المحتوى' : '跳到正文' }}</a>
   <header class="bv-home-header">
-    <nav :aria-label="en ? 'Main navigation' : '主导航'">
+    <nav  :aria-label="en ? 'Main navigation' : ar ? 'التنقل الرئيسي' : '主导航'">
       <a
         class="bv-home-brand"
         :href="withBase(en ? '/en/' : '/')"
         :aria-label="en ? 'Nutqo' : 'Nutqo'"
         ><img :src="withBase('/brand-icon.webp')" width="38" height="38" alt="" />
         <span class="bv-home-brand-text"
-          ><strong :lang="en ? 'en' : 'zh-CN'">{{ en ? 'Nutqo' : 'Nutqo' }}</strong></span
+          ><strong :lang="en ? 'en' : ar ? 'ar' : 'zh-CN'">{{ en ? 'Nutqo' : 'Nutqo' }}</strong></span
         ></a
       >
       <div class="bv-home-links">
         <a class="bv-home-features" :href="withBase((en ? '/en/' : '/') + '#features')">{{
-          en ? 'Features' : '功能'
+          en ? 'Features' : ar ? 'الميزات' : '功能'
         }}</a>
-        <a :href="withBase((en ? '/en' : '') + '/docs/')">{{ en ? 'Docs' : '使用文档' }}</a>
+        <a :href="withBase((en ? '/en' : '') + '/docs/')">{{ en ? 'Docs' : ar ? 'الوثائق' : '使用文档' }}</a>
         <a
-          href="https://github.com/Nutqo/Nutqo"
+          href="https://github.com/hamdanaltawaf-cpu/Nutqo"
           aria-label="GitHub"
           target="_blank"
           rel="noopener noreferrer"
@@ -34,7 +34,7 @@ defineProps<{ en?: boolean; languageLink: string }>()
           class="bv-home-language bv-language"
           :href="languageLink"
           :hreflang="en ? 'zh-CN' : 'en'"
-          :aria-label="en ? '切换到简体中文' : 'Switch to English'"
+           :aria-label="en ? '切换到简体中文' : 'Switch to English'"
           >{{ en ? '中文' : 'EN' }}</a
         >
       </div>

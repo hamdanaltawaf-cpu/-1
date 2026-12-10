@@ -55,13 +55,13 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <div v-if="landing" class="bv-home-shell">
-    <LandingHeader :en="english" :language-link="languageLink" />
+    <LandingHeader :en="english" :ar="!english" :language-link="languageLink" />
     <main id="VPContent"><Content /></main>
   </div>
   <DefaultTheme.Layout v-else>
     <template #nav-bar-title-after>
       <span class="bv-home-brand-text">
-        <strong :lang="english ? 'en' : 'zh-CN'">{{ english ? 'Nutqo' : 'Nutqo' }}</strong>
+        <strong :lang="english ? 'en' : 'ar'">{{ english ? 'Nutqo' : 'Nutqo' }}</strong>
       </span>
     </template>
     <template #nav-bar-content-after>

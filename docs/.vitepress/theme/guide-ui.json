@@ -742,5 +742,45 @@
         }
       ]
     }
+  },
+  "ar-SA": {
+    "settings-general": {
+      "src": "/screenshots/ui/ar-SA/settings-general.webp",
+      "width": 1198,
+      "height": 951,
+      "points": [
+        {
+          "x": 91,
+          "y": 16
+        },
+        {
+          "x": 22,
+          "y": 38
+        },
+        {
+          "x": 22,
+          "y": 31
+        }
+      ]
+    },
+    "settings-translation-center": {
+      "src": "/screenshots/ui/ar-SA/translation-center.webp",
+      "width": 1200,
+      "height": 943,
+      "points": [
+        {
+          "x": 84,
+          "y": 20
+        },
+        {
+          "x": 86,
+          "y": 37
+        },
+        {
+          "x": 84,
+          "y": 31
+        }
+      ]
+    }
   }
 }

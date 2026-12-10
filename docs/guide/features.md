@@ -2,94 +2,111 @@
 outline: false
 ---
 
-# 功能概览
+# نظرة عامة على الميزات
 
-按你想做的事找到功能入口。首次使用流畅阅读，请先看[快速开始](/guide/getting-started)。
+اعثر على الميزة المناسبة لما تريد فعله. جديد على Nutqo؟ ابدأ بـ[دليل البدء السريع](/guide/getting-started).
 
 <GuideVisual kind="webpage" />
 
-<span id="页面悬浮球"></span>
-<span id="按钮和操作文字只显示译文"></span>
-<span id="补充翻译菜单和动态界面"></span>
-<span id="时间数字与持续变化的内容"></span>
-<span id="调整段落处理方式"></span>
-<span id="右键翻译"></span>
+<span id="page-floating-button"></span>
+<span id="buttons-and-action-text-translation-only"></span>
+<span id="translate-menus-and-dynamic-ui"></span>
+<span id="time-numbers-and-changing-content"></span>
+<span id="adjust-paragraph-processing"></span>
+<span id="right-click-translation"></span>
+<span id="page-floating-ball"></span>
+<span id="buttons-show-the-translation-only"></span>
+<span id="missing-menus-or-interface-text"></span>
+<span id="times-numbers-and-changing-content"></span>
+<span id="tune-how-paragraphs-are-handled"></span>
 
-## 页面翻译
+## ترجمة الصفحة
 
-在原文下方显示译文，或只显示译文。 [查看操作指南](/guide/webpage-translation)
+اقرأ الترجمات أسفل النص الأصلي أو اعرض الترجمات فقط. [افتح الدليل](/guide/webpage-translation)
 
-## 局部翻译
+<span id="局部翻译"></span>
 
-从菜单点击局部，选择网页中的一块区域，确认后翻译。 [查看操作指南](/guide/webpage-translation)
+## ترجمة الأقسام
 
-## 选中即译
+اختر «قسم» في القائمة، وحدد منطقة، ثم أكّد الترجمة. [افتح الدليل](/guide/webpage-translation)
 
-选中词句，点击附近的流畅阅读图标，查看译文。卡片显示在选区上方或下方；空间不足时保留滚动，内容和页面缩放变化后会重新避让。拖动或调整尺寸后保留手动位置。 [查看操作指南](/guide/deepseek-harness)
+## الترجمة بالتحديد
 
-## 悬浮翻译
+حدّد نصًا واضغط أيقونة Nutqo القريبة لرؤية ترجمته. [افتح الدليل](/guide/deepseek-harness)
 
-鼠标停在段落上，按 Control 翻译，再按一次恢复。 [查看操作指南](/guide/hover-translation)
+## ترجمة التمرير
 
-## 输入框翻译
+مرّر المؤشر فوق فقرة واضغط Control لترجمتها أو استعادتها. [افتح الدليل](/guide/hover-translation)
 
-输入自己的文字，再用设置中的触发方式翻译，不会自动发送。 [查看操作指南](/guide/input-translation)
+## ترجمة مربعات الإدخال
 
-## 图片、文件与字幕
+اكتب نصك، ثم ترجمه بالمشغّل الذي اخترته. لا تُرسل الرسالة نيابة عنك. [افتح الدليل](/guide/input-translation)
 
-- [图片与漫画](/guide/image-translation)：在图片上读译文，或随滚动连续翻译漫画。
-- [圈选翻译](/guide/area-translation)：框住截图、图表或视频画面中的文字。
-- [文档翻译](/guide/document-translation)：导入、翻译、校订并下载文件。
-- [视频与会议字幕](/guide/video-subtitles)：对照阅读支持平台提供的字幕。
+<span id="images-files-and-subtitles"></span>
 
-## 翻译中心：多服务对比
+## الصور والملفات والترجمات المصاحبة
 
-输入同一段文字，对照多个翻译服务的结果。 [查看操作指南](/guide/translation-center)
+- [الصور والمانغا](/guide/image-translation): اقرأ الترجمات فوق الصورة أو ترجم المانغا أثناء التمرير.
+- [ترجمة المنطقة](/guide/area-translation): حدّد النصوص المرسومة في لقطات الشاشة أو الرسوم البيانية أو إطارات الفيديو.
+- [المستندات](/guide/document-translation): استورد الملفات وترجمها وحرّرها ونزّلها.
+- [ترجمات الفيديو والاجتماعات المصاحبة](/guide/video-subtitles): قارن الترجمات المصاحبة التي تقدمها المنصات المدعومة.
 
-## 英文单词查词
+<span id="translation-center-compare-services"></span>
 
-在划词卡片中查看英文词典释义或朗读。 [查看操作指南](/guide/deepseek-harness)
+## مركز الترجمة: مقارنة مقدمي الخدمة
 
-## 划词学习与学习中心
+قارن ترجمات عدة مقدمي خدمة للنص نفسه. [افتح الدليل](/guide/translation-center)
 
-按需请求 AI 讲解，或收藏词句，在学习中心查找、朗读和复习。 [查看操作指南](/guide/vocabulary-book)
+<span id="english-word-lookup"></span>
 
-## 双语分享卡片
+## البحث في قاموس الإنجليزية
 
-把原文、译文和来源排成图片，保存后分享。 [查看操作指南](/guide/share-cards)
+اقرأ تعريفات القاموس الإنجليزي أو استمع إليها في بطاقة التحديد. [افتح الدليل](/guide/deepseek-harness)
 
-## 译文样式
+<span id="ai-reading-card-and-learning-center"></span>
 
-选择译文颜色、字号和显示方式。 [查看操作指南](/config/appearance)
+## التعلم بالتحديد ومركز التعلم
 
-## 双语逐句高亮
+اطلب شرحًا بالذكاء الاصطناعي عند الحاجة، أو احفظ الكلمات والجمل لتجدها وتستمع إليها وتراجعها في مركز التعلم. [افتح الدليل](/guide/vocabulary-book)
 
-开启后指向一句话，同步强调原文和译文中的对应句。 [查看操作指南](/config/appearance)
+## بطاقات المشاركة ثنائية اللغة
 
-## 智能高亮
+حوّل نصًا أصليًا وترجمته ومصدره إلى صورة يمكنك مشاركتها. [افتح الدليل](/guide/share-cards)
 
-在正文中标出关键词或较难预测的词，辅助扫读。 [查看操作指南](/guide/information-highlight)
+## أسلوب الترجمة
 
-## 写作助手
+اختر ألوان الترجمة وحجمها ومظهرها. [افتح الدليل](/config/appearance)
 
-在 Gmail、GitHub 中起草或完善回复，检查后插入，由你手动发送。 [查看操作指南](/guide/writing-assistant)
+## تمييز الجمل ثنائي اللغة
 
-## 多种翻译服务
+فعّل تمييز الجمل، ثم مرّر المؤشر فوق جملة لتمييز مقابلها الأصلي أو المترجم. [افتح الدليل](/config/appearance)
 
-直接使用免费翻译，或配置自己的服务和模型。 [查看操作指南](/config/translation-engines)
+## التمييز الذكي
 
-## 自动翻译与网站规则
+ميّز الكلمات المفتاحية أو الكلمات الأصعب توقعًا في سياقها لمساعدتك على مسح النص. [افتح الدليل](/guide/information-highlight)
 
-为常用网站设置自动翻译、目标语言或禁用规则。 [查看操作指南](/config/site-adaptation)
+## مساعد الكتابة
 
-## 恢复、样式和主题
+اصغ ردود Gmail وGitHub أو حسّنها، وراجعها وأدرجها، ثم أرسلها يدويًا. [افتح الدليل](/guide/writing-assistant)
 
-调整[界面与阅读效果](/config/appearance)，或[导出备份、在其他设备恢复配置](/config/backup-sync)。
+<span id="your-service-and-settings"></span>
 
-## 更多翻译语言
+## مقدمو ترجمة متعددون
 
-在菜单中选择原语言和目标语言，不必改变界面语言。 [查看操作指南](/guide/webpage-translation)
+ابدأ بالترجمة المجانية أو هيّئ مقدم الخدمة والنموذج الخاصين بك. [افتح الدليل](/config/translation-engines)
 
-### 请求限制
+## الترجمة التلقائية وقواعد المواقع
 
-服务提示请求过于频繁时，在[请求限制](/config/#请求限制)中降低并发或请求速率。
+عيّن الترجمة التلقائية أو اللغات أو الاستثناءات لموقع ما. [افتح الدليل](/config/site-adaptation)
+
+## الاستعادة والأنماط والسمات
+
+خصّص [إعدادات القراءة والواجهة](/config/appearance)، أو [صدّر نسخة احتياطية واستعد الإعدادات على جهاز آخر](/config/backup-sync).
+
+## مزيد من لغات الترجمة
+
+اختر لغتي المصدر والهدف بمعزل عن لغة الواجهة. [افتح الدليل](/guide/webpage-translation)
+
+### حدود الطلبات
+
+إذا أبلغ مقدم خدمة عن طلبات مفرطة، فاخفض تزامنه أو معدل طلباته في [حدود الطلبات](/config/#request-limits).

@@ -3,8 +3,28 @@
 import { computed, ref } from 'vue'
 import DemoSteps from './DemoSteps.vue'
 import { useDemoPlayback } from './useDemoPlayback'
-const props = defineProps<{ en?: boolean }>()
-const t = (zh: string, en: string) => props.en ? en : zh
+const props = defineProps<{ en?: boolean; ar?: boolean }>()
+const AR: Record<string, string> = {
+  '阅读原文': 'اقرأ الأصلي',
+  '开启高亮': 'فعّل التمييز',
+  '对照外观': 'قارن الأساليب',
+  '这是一段示例文章。先读一遍原文。': 'ابدأ بهذا المقال التجريبي القصير.',
+  '高亮帮助找到部分词语，阅读时仍要留意条件与否定。': 'يساعدك التمييز على إيجاد بعض الكلمات. واصل الانتباه للشروط والنفي أيضًا.',
+  '点击下方按钮切换底色和下划线，选择适合自己的阅读方式。': 'بدّل بين خلفية وتسطير لمقارنة سهولة القراءة.',
+  '看看高亮前后的正文': 'قارن النص قبل التمييز وبعده',
+  '交互示例': 'مثال تفاعلي',
+  '操作步骤': 'الخطوات',
+  '阅读示例': 'مثال قراءة',
+  'A greener neighbourhood': 'حيٌّ أكثر خضرة',
+  '示例外观': 'أسلوب تجريبي',
+  '柔和底色': 'خلفية ناعمة',
+  '细下划线': 'تسطير رفيع',
+  '示例标记仅用于说明外观': 'علامات تجريبية لتوضيح المظهر فقط',
+  '暂停': 'إيقاف مؤقت',
+  '播放': 'تشغيل',
+  '重播': 'إعادة'
+}
+const t = (zh: string, en: string) => (props.ar ? (AR[zh] ?? en) : props.en ? en : zh)
 const root = ref<HTMLElement | null>(null)
 const { step, playing, running, reduced, select, replay } = useDemoPlayback(root, 3, true, 4500)
 const underline = ref(false)
@@ -18,11 +38,12 @@ const notes = computed(() => [
 <template>
   <section ref="root" class="hg" data-visual="highlight" :data-step="step" :data-playing="playing" :data-running="running">
     <header><strong>{{ t('看看高亮前后的正文', 'Compare the original and highlighted text') }}</strong><small>{{ t('交互示例', 'Interactive example') }}</small></header>
-    <DemoSteps :labels="labels" :active="step" :label="t('操作步骤', 'Steps')" :playing="playing" :reduced="reduced" :en="en" @select="select" />
+    <DemoSteps :labels="labels" :active="step" :label="t('操作步骤', 'Steps')" :playing="playing" :reduced="reduced" :en="en" :ar="ar" @select="select" />
     <article :class="{ highlighted: step > 0, underline }">
       <small>FIELD NOTES · {{ t('阅读示例', 'Reading sample') }}</small>
       <h3>{{ t('A greener neighbourhood', '更绿的社区') }}</h3>
       <p v-if="!en">A small <mark>community garden</mark> can change the way people use a neighbourhood. Trees provide <mark>shade</mark>, and shared paths bring neighbours together. But planting alone does not guarantee success: the garden needs <mark>regular care</mark> and enough water.</p>
+      <p v-else-if="ar">يمكن لحديقة مجتمعية صغيرة أن تغيّر طريقة استخدام الناس لحيّهم. تمنح الأشجار <mark>الظل</mark>، وتجمع المسارات المشتركة الجيران معًا. لكنّ الزرع وحده لا يضمن النجاح: تحتاج الحديقة إلى <mark>رعاية منتظمة</mark> وماء كافٍ.</p>
       <p v-else>一座小小的<mark>社区花园</mark>，能改变人们使用社区空间的方式。树木带来<mark>阴凉</mark>，共享步道让邻居相聚。但种下植物并不保证成功：花园还需要<mark>持续照料</mark>和足够的水。</p>
     </article>
     <div v-if="step === 2" class="hg-style" role="group" :aria-label="t('示例外观', 'Example style')">

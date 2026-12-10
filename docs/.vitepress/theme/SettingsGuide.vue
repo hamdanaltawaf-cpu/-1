@@ -5,8 +5,88 @@ import { withBase } from 'vitepress'
 import DemoSteps from './DemoSteps.vue'
 import captures from './guide-ui.json'
 import { useDemoPlayback } from './useDemoPlayback'
-const props = defineProps<{ kind: string; en?: boolean }>()
-const t = (zh: string, en: string) => (props.en ? en : zh)
+const props = defineProps<{ kind: string; en?: boolean; ar?: boolean }>()
+const AR: Record<string, string> = {
+  '设置翻译语言和默认服务': 'ضع لغتك وخدمتك الافتراضية',
+  '打开通用设置': 'افتح العام',
+  '设置目标语言': 'اختر لغة',
+  '选择默认服务': 'اختر خدمة',
+  '点击通用设置': 'افتح الإعدادات العامة',
+  '在翻译语言中选择目标语言': 'اختر لغتك المستهدفة',
+  '选择默认网页翻译服务': 'اختر خدمة صفحات الويب الافتراضية',
+  '配置翻译服务：API Key 示例': 'هيّئ خدمة: مثال مفتاح API',
+  '选择服务': 'اختر خدمة',
+  '填写连接信息': 'هيّئ الاتصال',
+  '设为默认服务': 'عيّن الافتراضية',
+  '选择要配置的服务': 'اختر خدمة لتهيئتها',
+  '此图以需要 API Key 的服务为例；填写所选服务要求的连接信息': 'يستخدم هذا المثال خدمة بمفتاح API. أدخل بيانات الاتصال التي تتطلبها خدمتك المختارة.',
+  '返回通用设置选择默认服务': 'عُد إلى العام لاختيار افتراضيتك',
+  '调整译文样式': 'غيّر مظهر الترجمة',
+  '打开界面风格': 'افتح المظهر',
+  '选择样式': 'اختر أسلوبًا',
+  '查看预览': 'عاين',
+  '点击界面风格': 'افتح المظهر',
+  '选择一种译文样式': 'اختر أسلوب ترجمة',
+  '在左侧查看原文和译文预览': 'عاين الأصل والترجمة',
+  '在翻译中心对比译文': 'قارن الخدمات في مركز الترجمة',
+  '输入原文': 'أدخل النص',
+  '管理服务': 'أدر الخدمات',
+  '开始翻译': 'ترجم',
+  '输入或粘贴需要翻译的文字': 'أدخل أو الصق النص المراد ترجمته',
+  '选择需要参与对比的服务': 'اختر خدمات لهذه المقارنة',
+  '点击开始翻译后查看右侧结果': 'ابدأ الترجمة لرؤية النتائج',
+  '导出备份和恢复数据': 'صدّر نسخة احتياطية واستعد البيانات',
+  '打开备份与恢复': 'افتح النسخ الاحتياطي والاستعادة',
+  '导出备份': 'صدّر نسخة احتياطية',
+  '从备份恢复': 'استعد من نسخة احتياطية',
+  '点击备份与恢复': 'افتح النسخ الاحتياطي والاستعادة',
+  '导出后妥善保存备份文件': 'صدّر واحتفظ بنسختك بأمان',
+  '选择备份文件并核对恢复内容': 'اختر نسخة وراجع ما سيُستعاد',
+  '设置术语的固定译法': 'ضع ترجمات ثابتة للمصطلحات',
+  '打开术语库': 'افتح القاموس',
+  '添加词条': 'أضف مصطلحًا',
+  '开启术语库': 'فعّل القاموس',
+  '点击术语库': 'افتح القاموس',
+  '添加原词和希望使用的译法': 'أضف مصطلحًا وترجمته المفضلة',
+  '开启术语库总开关，让已启用的词库参与翻译': 'فعّل القاموس لتسري المكتبات المفعّلة على الترجمات',
+  '设置网站偏好': 'ضع تفضيلات لموقع',
+  '打开网站规则': 'افتح قواعد المواقع',
+  '添加网站': 'أضف موقعًا',
+  '查看生效预览': 'عاين القواعد المطبَّقة',
+  '点击网站规则': 'افتح قواعد المواقع',
+  '填写域名并选择初始偏好': 'أدخل نطاقًا واختر تفضيلاته',
+  '打开生效预览，输入完整网址检查规则': 'افتح معاينة القواعد المطبَّقة وأدخل عنوان URL كاملًا',
+  '查看翻译统计': 'راجع إحصائيات الترجمة',
+  '打开翻译统计': 'افتح الإحصائيات',
+  '选择时间范围': 'اختر فترة',
+  '查看请求与耗时': 'راجع النشاط',
+  '点击翻译统计': 'افتح إحصائيات الترجمة',
+  '切换今日、7 天或 30 天': 'اختر اليوم أو 7 أيام أو 30 يومًا',
+  '查看请求量、文本量和耗时': 'راجع الطلبات وحجم النص والأزمنة',
+  '用坚果云连接 WebDAV': 'صِل Nutstore عبر WebDAV',
+  '填写目录地址': 'أدخل عنوان الدليل',
+  '填写账号': 'أدخل حسابك',
+  '测试并保存连接': 'اختبر الاتصال واحفظه',
+  '用户名填坚果云账号邮箱': 'استخدم بريد حساب Nutstore الخاص بك',
+  '在学习中心查看收藏': 'راجع المحفوظة في مركز التعلم',
+  '打开学习中心': 'افتح مركز التعلم',
+  '选择收藏类型': 'صفِّ المحفوظة',
+  '查看收藏内容': 'راجع مجموعتك',
+  '点击学习中心': 'افتح مركز التعلم',
+  '按单词或句子筛选收藏': 'صفِّ كلماتك وجملك المحفوظة',
+  '在这里查看收藏和复习内容': 'راجع العناصر المحفوظة هنا',
+  '放大操作位置': 'كبّر عنصر التحكم',
+  '查看整个页面': 'اعرض الصفحة كاملة',
+  '操作步骤': 'الخطوات',
+  '在新标签页查看界面原图': 'افتح اللقطة الأصلية في تبويب جديد',
+  '真实界面 · 示例账号': 'واجهة حقيقية · حساب تجريبي',
+  '真实扩展界面': 'واجهة الإضافة الحقيقية',
+  '暂停': 'إيقاف مؤقت',
+  '播放': 'تشغيل',
+  '重播': 'إعادة',
+  '目录地址填 https://dav.jianguoyun.com/dav/': 'استخدم https://dav.jianguoyun.com/dav/ لـ Nutstore'
+}
+const t = (zh: string, en: string) => (props.ar ? (AR[zh] ?? en) : props.en ? en : zh)
 const root = ref<HTMLElement | null>(null)
 const { step, playing, running, reduced, select, replay } = useDemoPlayback(root, 3, true, 4500)
 const plans = computed<
@@ -147,7 +227,9 @@ const plans = computed<
 }))
 const plan = computed(() => plans.value[props.kind])
 const capture = computed(
-  () => captures[props.en ? 'en-US' : 'zh-CN'][plan.value.image as keyof (typeof captures)['zh-CN']]
+  () =>
+    (props.ar && captures['ar-SA'][plan.value.image as keyof (typeof captures)['ar-SA']]) ||
+    captures[props.en || props.ar ? 'en-US' : 'zh-CN'][plan.value.image as keyof (typeof captures)['zh-CN']]
 )
 const point = computed(() => capture.value.points[step.value])
 const fullPage = ref(false)
@@ -177,7 +259,7 @@ const crop = computed(() => {
         {{ fullPage ? t('放大操作位置', 'Zoom to the control') : t('查看整个页面', 'Show the full page') }}
       </button>
     </header>
-    <DemoSteps :labels="plan.steps" :active="step" :label="t('操作步骤', 'Steps')" :playing="playing" :reduced="reduced" :en="en" @select="select" />
+    <DemoSteps :labels="plan.steps" :active="step" :label="t('操作步骤', 'Steps')" :playing="playing" :reduced="reduced" :en="en" :ar="ar" @select="select" />
     <a class="sg-frame" :class="{'sg-full': fullPage}" :href="withBase(capture.src)" target="_blank" rel="noopener" :aria-label="t('在新标签页查看界面原图', 'Open the original screenshot in a new tab')">
       <img v-if="fullPage" :src="withBase(capture.src)" :width="capture.width" :height="capture.height" :alt="plan.title" loading="lazy" />
       <svg v-else :viewBox="crop" role="img" :aria-label="plan.descriptions[step]" class="sg-zoom">
